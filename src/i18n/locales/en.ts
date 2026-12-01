@@ -74,7 +74,7 @@ export const en: Locale = {
   apps: {
     travelbuddy: {
       title: 'TravelBuddy: Map and Documents',
-      summary: 'Trips, tickets, documents and memories in one app, even offline, with a map of the countries you’ve visited. On TestFlight.',
+      summary: 'Trips, tickets, documents and memories in one app, even offline, with a map of the countries you’ve visited.',
       lead: 'Plan your trips, keep tickets and documents at hand and scratch off the countries you’ve visited on the map. No account, no ads.',
       features: [
         { title: 'Trips with days and stops', text: 'Plan, places, expenses, checklists, calendar export and reminders for every trip.' },
@@ -83,8 +83,8 @@ export const en: Locale = {
         { title: 'Map of visited countries', text: 'A scratch-off world map, with memories, recap and statistics.' },
       ],
       notes: [
-        'The app is being tested on TestFlight, for iPhone and iPad with iOS 18 or later.',
-        'Free for up to 3 trips. TravelBuddy Pro is a one-time purchase, no subscription.',
+        'Available on the App Store for iPhone and iPad with iOS 18 or later.',
+        'Free for up to 3 trips. TravelBuddy Pro is a one-time purchase, no subscription: on offer at €9.99 until 31 January 2027.',
       ],
     },
     minitv: {

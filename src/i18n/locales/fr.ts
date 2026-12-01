@@ -74,7 +74,7 @@ export const fr: Locale = {
   apps: {
     travelbuddy: {
       title: 'TravelBuddy : carte et documents',
-      summary: 'Voyages, billets, documents et souvenirs dans une seule app, même hors ligne, avec la carte des pays visités. Sur TestFlight.',
+      summary: 'Voyages, billets, documents et souvenirs dans une seule app, même hors ligne, avec la carte des pays visités.',
       lead: 'Préparez vos voyages, gardez billets et documents à portée de main et grattez sur la carte les pays visités. Sans compte ni publicité.',
       features: [
         { title: 'Voyages, jours et étapes', text: 'Programme, lieux, dépenses, listes, calendrier et rappels pour chaque voyage.' },
@@ -83,8 +83,8 @@ export const fr: Locale = {
         { title: 'Carte des pays visités', text: 'Une carte du monde à gratter, avec souvenirs, récapitulatif et statistiques.' },
       ],
       notes: [
-        'L’app est en test sur TestFlight, pour iPhone et iPad avec iOS 18 ou ultérieur. Interface en italien et en anglais.',
-        'Gratuite jusqu’à 3 voyages. TravelBuddy Pro est un achat unique, sans abonnement.',
+        'Disponible sur l’App Store pour iPhone et iPad avec iOS 18 ou ultérieur. Interface en italien et en anglais.',
+        'Gratuite jusqu’à 3 voyages. TravelBuddy Pro est un achat unique, sans abonnement : en promotion à 9,99 € jusqu’au 31 janvier 2027.',
       ],
     },
     minitv: {
