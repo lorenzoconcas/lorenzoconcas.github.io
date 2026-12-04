@@ -6,7 +6,7 @@
 //   true  → come prima.
 // Si puo' forzare dalla riga di comando senza modificare il file: ITALIAN_PLAYLISTS=on|off npm run build
 // (android.json, usato dall'app Android per gli aggiornamenti, e la cartella demo restano sempre).
-const DEFAULT_ITALIAN_PLAYLISTS = false
+const DEFAULT_ITALIAN_PLAYLISTS = true
 const fromEnv = process.env.ITALIAN_PLAYLISTS
 export const ITALIAN_PLAYLISTS: boolean =
   fromEnv === 'on' ? true : fromEnv === 'off' ? false : DEFAULT_ITALIAN_PLAYLISTS
