@@ -1,4 +1,4 @@
-import hsbIcon from '../assets/projects/hsb.png'
+import hsbIcon from '../assets/projects/hsb.svg'
 import xcemIcon from '../assets/projects/xcem.png'
 import genialogicIcon from '../assets/projects/genialogic.svg'
 
