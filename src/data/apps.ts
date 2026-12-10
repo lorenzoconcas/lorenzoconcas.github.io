@@ -81,8 +81,8 @@ export const apps: AppInfo[] = [
     lead: "Aggiungi le tue playlist M3U/M3U8 o JSON, organizza i canali a modo tuo e guarda in modo fluido con un'interfaccia pulita e veloce.",
     icon: minitvIcon,
     color: '#ef4d44',
-    platforms: ['iOS', 'macOS', 'tvOS', 'Android'],
-    version: '2.0.1',
+    platforms: ['iOS', 'iPadOS', 'macOS', 'tvOS', 'Android'],
+    version: '3.2',
     features: [
       { title: 'Import facile', text: 'Supporto a URL remoti e file locali. Riconosce M3U/M3U8 e il formato JSON.' },
       { title: 'Riproduzione stabile', text: 'Player di sistema con VLC come alternativa automatica su iPhone, iPad e Mac; su Android ExoPlayer con HLS e DASH, Picture-in-Picture e Google Cast.' },
@@ -144,7 +144,7 @@ export const apps: AppInfo[] = [
     lead: 'CuraLink aiuta a preparare messaggi da inviare al proprio medico riguardo farmaci e terapie, mantenendo tutti i dati esclusivamente sul dispositivo.',
     icon: curalinkIcon,
     color: '#3b9cf0',
-    platforms: ['iOS'],
+    platforms: ['iOS', 'iPadOS'],
     version: '1.0.0',
     features: [
       { title: 'Messaggi pronti in pochi secondi', text: 'Organizza i farmaci e prepara facilmente richieste da inviare al medico.' },
@@ -164,7 +164,7 @@ export const apps: AppInfo[] = [
     lead: 'Spese, quote e vendita di immobili in comproprietà: chi ha pagato, chi deve soldi a chi e come dividere il prezzo di vendita tra i proprietari.',
     icon: speseIcon,
     color: '#3aa384',
-    platforms: ['iOS', 'Web', 'Android in arrivo'],
+    platforms: ['iOS', 'iPadOS', 'Web', 'Android in arrivo'],
     features: [
       { title: 'Funziona anche senza account', text: 'Senza accedere, i dati restano esclusivamente sul tuo dispositivo.' },
       { title: 'Sincronizzazione e condivisione facoltative', text: 'Con l’accesso Google o Apple puoi usare più dispositivi e condividere una casa con altre persone, in modifica o sola lettura.' },
