@@ -20,7 +20,7 @@ import spesePrivacyDe from '../content/privacy/spese-immobili.de.html?raw'
 import spesePrivacyEs from '../content/privacy/spese-immobili.es.html?raw'
 import spesePrivacyPt from '../content/privacy/spese-immobili.pt.html?raw'
 
-export const CONTACT_EMAIL = 'lore.appstore@outlook.com'
+export const CONTACT_EMAIL = 'contact@lorenzoconcas.it'
 const base = import.meta.env.BASE_URL
 
 export type StoreKind = 'ios' | 'mac' | 'apk' | 'web' | 'testflight'
