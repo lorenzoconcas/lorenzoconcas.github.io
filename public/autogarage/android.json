@@ -1,8 +1,9 @@
 {
-  "versionCode": 3,
-  "versionName": "1.0.2",
+  "versionCode": 4,
+  "versionName": "1.0.3",
   "apkUrl": "https://lorenzoconcas.it/autogarage/AutoGarage.apk",
   "notes": [
-    "In Altro, «Copia diagnostica»: l’elenco dei dati che la tua auto trasmette, senza posizione né numero di telaio."
+    "Le spie accese compaiono nella Home, accanto all’auto.",
+    "«Trovami» ora fa scegliere: solo lampeggio, oppure clacson e luci, anche più a lungo."
   ]
 }
