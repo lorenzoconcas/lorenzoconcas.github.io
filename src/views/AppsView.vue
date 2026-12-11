@@ -55,10 +55,10 @@ const linkLabel = (label: string) =>
     <p v-if="!shown.length" role="status" class="text-muted">{{ p.appsPage.empty }}</p>
 
     <div class="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-5">
-      <article v-for="a in shown" :key="a.slug" class="group relative flex flex-col gap-4 rounded-2xl bg-surface p-7 border border-line transition hover:-translate-y-1 hover:border-fg/20 hover:shadow-lg">
+      <article v-for="a in shown" :key="a.slug" v-reveal class="group relative flex flex-col gap-4 rounded-2xl bg-surface p-7 border border-line transition hover:-translate-y-1 hover:border-fg/20 hover:shadow-lg">
         <CardReflection :src="a.icon" :size="96" :padding="28" />
         <div class="flex items-start justify-between gap-4">
-          <img :src="a.icon" alt="" width="96" height="96" class="size-24 rounded-[22px] ring-1 ring-line" />
+          <img :src="a.icon" alt="" width="96" height="96" class="size-24 rounded-[22px] ring-1 ring-line" :style="{ viewTransitionName: `icon-${a.slug}` }" />
           <CardArrow />
         </div>
         <h2 class="m-0 font-display text-2xl font-semibold">

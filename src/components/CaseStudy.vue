@@ -7,6 +7,7 @@ import { screen as src } from '../lib/screens'
 type Shape = 'phone' | 'small' | 'wide' | 'diagram'
 const props = defineProps<{
   name: string
+  slug: string // per la transizione dell'icona verso la pagina dell'app
   icon?: string
   text: { claim: string; meta: string; problem: string; choices: string; result: string }
   shots: { file: string; shape: Shape }[]
@@ -29,7 +30,7 @@ const shapes: Record<Shape, string> = {
   <article class="flex flex-wrap gap-12 border-t border-fg py-14">
     <div class="flex min-w-0 flex-[1_1_400px] flex-col gap-5">
       <div class="flex items-center gap-3.5">
-        <img v-if="icon" :src="icon" alt="" width="48" height="48" class="size-12 rounded-xl" />
+        <img v-if="icon" :src="icon" alt="" width="48" height="48" class="size-12 rounded-xl" :style="{ viewTransitionName: `icon-${slug}` }" />
         <span v-else aria-hidden="true" class="flex size-12 items-center justify-center rounded-xl bg-fg font-mono text-lg text-bg">&gt;_</span>
         <div>
           <div class="font-display text-[22px] font-semibold">{{ name }}</div>

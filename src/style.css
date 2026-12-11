@@ -57,6 +57,12 @@ a { color: color-mix(in srgb, var(--accent) 85%, var(--text)); }
 ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, .4); border-radius: 9999px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, .6); }
 
+/* passaggio tra pagine: dissolvenza, con l'icona dell'app che si sposta; l'intestazione resta ferma sopra */
+::view-transition-old(*), ::view-transition-new(*) { animation-duration: .25s; }
+::view-transition-old(*):only-child { animation-duration: .12s; } /* le icone delle altre app escono subito */
+::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
+.glass-nav { view-transition-name: site-header; }
+
 .glass-nav { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 
 /* testi delle informative (HTML importato) */

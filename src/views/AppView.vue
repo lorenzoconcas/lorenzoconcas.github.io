@@ -63,7 +63,7 @@ const h2 = 'mb-8 mt-0 font-display text-3xl font-semibold leading-tight'
 
       <header class="pb-12">
         <div>
-          <img :src="app.icon" :alt="t('card.icon', { name: app.name })" width="96" height="96" class="size-24 rounded-[22px] ring-1 ring-line" />
+          <img :src="app.icon" :alt="t('card.icon', { name: app.name })" width="96" height="96" class="size-24 rounded-[22px] ring-1 ring-line" :style="{ viewTransitionName: `icon-${slug}` }" />
           <h1 class="mb-4 mt-6 font-display text-[clamp(40px,6vw,64px)] font-semibold leading-[1.05] tracking-tight">{{ app.name }}</h1>
           <p class="m-0 max-w-[46ch] text-xl text-muted">{{ app.summary }}</p>
           <span v-if="app.soon" class="mt-6 inline-flex min-h-11 items-center rounded-full border border-fg px-5 text-sm font-semibold">{{ t('app.soon') }}</span>
@@ -72,12 +72,12 @@ const h2 = 'mb-8 mt-0 font-display text-3xl font-semibold leading-tight'
         </div>
       </header>
 
-      <ScreenshotCarousel :key="slug" :slug="slug" :name="app.name" />
+      <ScreenshotCarousel :key="slug" v-reveal :slug="slug" :name="app.name" />
 
       <section class="border-t border-fg py-14">
-        <h2 :class="h2">{{ t('app.features') }}</h2>
+        <h2 v-reveal :class="h2">{{ t('app.features') }}</h2>
         <ul class="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-x-10 gap-y-8 p-0">
-          <li v-for="f in app.features" :key="f.title" class="border-t-2 border-accent pt-4">
+          <li v-for="f in app.features" :key="f.title" v-reveal class="border-t-2 border-accent pt-4">
             <h3 class="mb-1.5 mt-0 font-display text-lg font-semibold">{{ f.title }}</h3>
             <p class="m-0 text-[15px] text-muted">{{ f.text }}</p>
           </li>
@@ -85,7 +85,7 @@ const h2 = 'mb-8 mt-0 font-display text-3xl font-semibold leading-tight'
         <MiniTvExtras v-if="slug === 'minitv'" />
       </section>
 
-      <SupportSection :name="app.name" />
+      <SupportSection v-reveal :name="app.name" />
 
       <details v-if="app.privacy.length" id="privacy" ref="privacyRef" class="group border-t border-line" :open="privacyOpen" @toggle="privacyOpen = ($event.target as HTMLDetailsElement).open">
         <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between font-display text-xl font-semibold">

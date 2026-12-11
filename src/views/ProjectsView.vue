@@ -26,7 +26,7 @@ useLocalizedHead(() => ({ title: `${p.value.projectsPage.title} – Lorenzo Conc
     <p v-if="!shown.length" role="status" class="text-muted">{{ p.projectsPage.empty }}</p>
 
     <div class="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-5">
-      <article v-for="r in shown" :key="r.repo" class="flex flex-col gap-4 rounded-2xl bg-surface p-7">
+      <article v-for="r in shown" :key="r.repo" v-reveal class="flex flex-col gap-4 rounded-2xl bg-surface p-7">
         <img v-if="r.icon" :src="r.icon" alt="" width="56" height="56" class="size-14 rounded-[14px] object-cover" />
         <span v-else aria-hidden="true" class="flex size-14 items-center justify-center rounded-[14px] bg-fg text-bg [&>svg]:size-7 [&>svg]:fill-current" v-html="r.symbol" />
         <h2 class="m-0 font-display text-xl font-semibold">{{ r.name }}</h2>
