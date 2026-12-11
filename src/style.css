@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* i siti di esempio hanno il loro Tailwind: le loro classi non vanno nel CSS del portfolio */
+@source not '../examples';
+@source not '../public/demo';
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/space-grotesk";
 

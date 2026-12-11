@@ -3,7 +3,7 @@
 const it = {
   title: 'Lorenzo Concas – Sviluppatore full-stack',
   desc: 'Portfolio di Lorenzo Concas: app per Apple e Android, sistemi e progetti open source.',
-  nav: { work: 'Lavori', apps: 'App', code: 'Progetti', about: 'Su di me', contact: 'Contatti' },
+  nav: { work: 'Lavori', apps: 'App', code: 'Progetti', examples: 'Esempi', about: 'Su di me', contact: 'Contatti' },
   hero: 'Sviluppo app e sistemi, dall’iPhone al server di casa.',
   lead: 'Sono Lorenzo, sviluppatore full-stack. Mi occupo di applicazioni real-time, editor e integrazioni con l’hardware, e pubblico le mie app per Apple e Android.',
   seeWork: 'Guarda i lavori',
@@ -51,12 +51,13 @@ const it = {
   allProjects: 'Tutti i progetti',
   appsPage: { title: 'Le mie app', lead: 'App per iPhone, iPad, Mac, Apple TV, Android e web.', filter: 'Filtra per piattaforma', all: 'Tutte', search: 'Cerca un’app', empty: 'Nessuna app trovata.' },
   projectsPage: { title: 'Progetti', lead: 'Il codice che pubblico: librerie, strumenti, integrazioni e qualche esperimento.', search: 'Cerca per nome o linguaggio', empty: 'Nessun progetto trovato.' },
+  examplesPage: { title: 'Esempi', lead: 'Siti dimostrativi da provare. Aziende, dati e marchi sono inventati.', preview: 'Anteprima', phone: 'Telefono', tablet: 'Tablet', desktop: 'Computer', open: 'Apri a tutto schermo' },
 }
 
 const en: typeof it = {
   title: 'Lorenzo Concas – Full-stack developer',
   desc: 'Lorenzo Concas’s portfolio: apps for Apple and Android, systems and open source projects.',
-  nav: { work: 'Work', apps: 'Apps', code: 'Projects', about: 'About', contact: 'Contact' },
+  nav: { work: 'Work', apps: 'Apps', code: 'Projects', examples: 'Examples', about: 'About', contact: 'Contact' },
   hero: 'I build apps and systems, from the iPhone to the home server.',
   lead: 'I’m Lorenzo, a full-stack developer. I work on real-time applications, editors and hardware integrations, and I publish my own apps for Apple and Android.',
   seeWork: 'See my work',
@@ -104,6 +105,7 @@ const en: typeof it = {
   allProjects: 'All projects',
   appsPage: { title: 'My apps', lead: 'Apps for iPhone, iPad, Mac, Apple TV, Android and the web.', filter: 'Filter by platform', all: 'All', search: 'Search apps', empty: 'No apps found.' },
   projectsPage: { title: 'Projects', lead: 'The code I publish: libraries, tools, integrations and a few experiments.', search: 'Search by name or language', empty: 'No projects found.' },
+  examplesPage: { title: 'Examples', lead: 'Demo websites you can try. Companies, details and brands are made up.', preview: 'Preview', phone: 'Phone', tablet: 'Tablet', desktop: 'Desktop', open: 'Open full screen' },
 }
 
 export const portfolio = (lang: string) => (lang === 'it' ? it : en)

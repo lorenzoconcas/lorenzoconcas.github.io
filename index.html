@@ -33,7 +33,7 @@
           var B = '%BASE_URL%', p = location.pathname
           if (p.indexOf(B) !== 0) return
           p = '/' + p.slice(B.length)
-          if (!/^\/(app|progetti|minitv(\/playlists)?|travelbuddy|racemap|curalink|eldercare|spese-immobili)?\/?$/.test(p)) return
+          if (!/^\/(app|progetti|esempi|minitv(\/playlists)?|travelbuddy|racemap|curalink|eldercare|spese-immobili)?\/?$/.test(p)) return
           if (/bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent)) return
           var L = ['it', 'en', 'fr', 'de', 'es', 'pt'], t = null
           try { t = localStorage.getItem('lang') } catch (e) {}

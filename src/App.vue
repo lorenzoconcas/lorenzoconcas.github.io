@@ -16,6 +16,7 @@ const nav = computed(() => {
     { path: '/#lavori', label: n.work },
     { path: '/app', label: n.apps },
     { path: '/progetti', label: n.code },
+    { path: '/esempi', label: n.examples },
     { path: '/#io', label: n.about },
     { path: '/#contatti', label: n.contact },
   ]
