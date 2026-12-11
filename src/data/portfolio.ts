@@ -43,7 +43,7 @@ const it = {
   toolsTitle: 'Strumenti',
   tools: [
     ['Interfacce', 'Vue, TypeScript, Tailwind CSS'],
-    ['Backend', 'Node.js, NestJS, Fastify, WebSocket'],
+    ['Backend', 'Node.js, NestJS, WebSocket'],
     ['Sistemi', 'Linux, Docker, MQTT, hardware seriale'],
   ],
   talk: 'Parliamone',
@@ -96,7 +96,7 @@ const en: typeof it = {
   toolsTitle: 'Tools',
   tools: [
     ['Interfaces', 'Vue, TypeScript, Tailwind CSS'],
-    ['Backend', 'Node.js, NestJS, Fastify, WebSocket'],
+    ['Backend', 'Node.js, NestJS, WebSocket'],
     ['Systems', 'Linux, Docker, MQTT, serial hardware'],
   ],
   talk: 'Let’s talk',
