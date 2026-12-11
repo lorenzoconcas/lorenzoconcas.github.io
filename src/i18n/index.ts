@@ -28,7 +28,7 @@ export const OG_LOCALES: Record<Lang, string> = {
   es: 'es_ES',
   pt: 'pt_PT',
 }
-export const SITE_URL = 'https://lorenzoconcas.github.io'
+export const SITE_URL = 'https://lorenzoconcas.it'
 
 const locales: Record<Lang, Locale> = { it: { ui: it }, en, fr, de, es, pt }
 

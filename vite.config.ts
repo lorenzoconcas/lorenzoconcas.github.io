@@ -16,7 +16,7 @@ const dropItalianPlaylists = {
   },
 }
 
-// Sito utente GitHub Pages: https://lorenzoconcas.github.io/ (base "/").
+// Sito utente GitHub Pages: https://lorenzoconcas.it/ (base "/").
 // Per servirlo da una sottocartella: BASE_PATH=/nome/ npm run build
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',

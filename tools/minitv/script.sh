@@ -28,4 +28,4 @@ ffmpeg -i "$INPUT" \
   
 echo "Conversione completata!"
 echo "Carica la cartella '$OUTDIR' su GitHub Pages."
-echo "URL finale della playlist: https://lorenzoconcas.github.io/minitv/$OUTDIR/${BASENAME}.m3u8"
+echo "URL finale della playlist: https://lorenzoconcas.it/minitv/$OUTDIR/${BASENAME}.m3u8"

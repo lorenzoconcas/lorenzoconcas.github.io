@@ -32,7 +32,7 @@ export const projects: Project[] = [
     color: '#8b5cf6',
     icon: hsbIcon,
     repo: 'HSB',
-    site: 'https://lorenzoconcas.github.io/HSB/',
+    site: 'https://lorenzoconcas.it/HSB/',
   },
   {
     name: 'GeniaLogic',
@@ -41,7 +41,7 @@ export const projects: Project[] = [
     color: '#6366f1',
     icon: genialogicIcon,
     repo: 'GeniaLogic',
-    site: 'https://lorenzoconcas.github.io/GeniaLogic/',
+    site: 'https://lorenzoconcas.it/GeniaLogic/',
   },
   {
     name: 'Samsung M2020 Printer App',

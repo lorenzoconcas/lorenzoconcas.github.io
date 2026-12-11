@@ -91,7 +91,7 @@ Not all production work is public.
 
 ## 🌐 Sito (App showcase)
 
-Il sito [lorenzoconcas.github.io](https://lorenzoconcas.github.io) raccoglie le mie app (ex repo `products`). Vue 3 + Vite + Tailwind CSS 4, pre-renderizzato con vite-ssg.
+Il sito [lorenzoconcas.it](https://lorenzoconcas.it) raccoglie le mie app (ex repo `products`). Vue 3 + Vite + Tailwind CSS 4, pre-renderizzato con vite-ssg.
 
 ```sh
 npm install
