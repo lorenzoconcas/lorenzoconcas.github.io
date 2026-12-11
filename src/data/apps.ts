@@ -27,6 +27,8 @@ import spesePrivacyEs from '../content/privacy/spese-immobili.es.html?raw'
 import spesePrivacyPt from '../content/privacy/spese-immobili.pt.html?raw'
 
 export const CONTACT_EMAIL = 'contact@lorenzoconcas.it'
+// Assistenza delle app: la stessa degli store e delle informative.
+export const SUPPORT_EMAIL = 'appstore@lorenzoconcas.it'
 const base = import.meta.env.BASE_URL
 
 export type StoreKind = 'ios' | 'mac' | 'apk' | 'web' | 'testflight'

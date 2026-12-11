@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { CONTACT_EMAIL } from '../data/apps'
+import { SUPPORT_EMAIL } from '../data/apps'
 import { useI18n } from '../i18n'
 const props = defineProps<{ name: string }>()
 const { t } = useI18n()
@@ -8,7 +8,7 @@ const { t } = useI18n()
 const body = computed(() =>
   t('support.body', {
     name: `<strong>${props.name}</strong>`,
-    email: `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`,
+    email: `<a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>`,
   }),
 )
 </script>
