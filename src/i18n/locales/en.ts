@@ -22,6 +22,7 @@ export const en: Locale = {
     'app.next': 'Next screenshots',
     'app.soon': 'Coming soon',
     'app.back': 'All apps',
+    'app.backHome': 'Home',
     'app.version': 'Version {v}',
     'app.privacyHeading': 'Privacy Policy',
     'app.privacyOnlyIt': 'This policy is only available in Italian.',

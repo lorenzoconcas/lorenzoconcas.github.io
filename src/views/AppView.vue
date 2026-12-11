@@ -19,6 +19,21 @@ const app = computed(() => ({ ...base.value, ...(appI18n(props.slug as never) ??
 const route = useRoute()
 const router = useRouter()
 
+// Il link in cima torna alla home se si arriva da lì, altrimenti porta a tutte le app.
+const previous = ref('')
+const readPrevious = () => (previous.value = String(window.history.state?.back ?? '').split(/[?#]/)[0].replace(/(.)\/$/, '$1'))
+onMounted(readPrevious)
+watch(() => route.path, readPrevious, { flush: 'post' })
+const fromHome = computed(() => previous.value === to('/'))
+const backTo = computed(() => to(fromHome.value ? '/' : '/app'))
+function goBack(e: MouseEvent) {
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return // nuova scheda: fa il browser
+  e.preventDefault()
+  // tornando indietro nella cronologia si ritrova il punto della pagina in cui si era
+  if (previous.value === backTo.value) router.back()
+  else router.push(backTo.value)
+}
+
 useLocalizedHead(() => ({ title: app.value.title, description: app.value.lead, type: 'website' }))
 
 const multi = computed(() => app.value.privacy.length > 1)
@@ -59,7 +74,7 @@ const h2 = 'mb-8 mt-0 font-display text-3xl font-semibold leading-tight'
   <div :style="{ '--accent': app.color }" class="relative">
     <AppBackground :color="app.color" />
     <div class="relative z-10 mx-auto max-w-6xl px-6 pb-8 pt-32 sm:pt-36">
-      <RouterLink :to="to('/app')" class="mb-8 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold !text-muted no-underline hover:!text-fg"><ArrowLeft class="size-4" />{{ t('app.back') }}</RouterLink>
+      <a :href="router.resolve(backTo).href" class="mb-8 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold !text-muted no-underline hover:!text-fg" @click="goBack"><ArrowLeft class="size-4" />{{ t(fromHome ? 'app.backHome' : 'app.back') }}</a>
 
       <header class="pb-12">
         <div>

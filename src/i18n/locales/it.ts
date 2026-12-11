@@ -20,6 +20,7 @@ export const ui = {
   'app.next': 'Schermate successive',
   'app.soon': 'In arrivo',
   'app.back': 'Tutte le app',
+  'app.backHome': 'Home',
   'app.version': 'Versione {v}',
   'app.privacyHeading': 'Privacy Policy',
   'app.privacyOnlyIt': 'Questa informativa è disponibile solo in italiano.',
