@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useLocalizedHead } from '../i18n/head'
 import { useI18n } from '../i18n'
+import HeroBackground from '../components/HeroBackground.vue'
 import CaseStudy from '../components/CaseStudy.vue'
 import { apps, bySlug, CONTACT_EMAIL } from '../data/apps'
 import { projects, repoUrl } from '../data/projects'
@@ -33,12 +34,15 @@ const button = 'inline-flex min-h-12 items-center rounded-full border border-fg 
 </script>
 
 <template>
-  <section :class="wrap" class="pb-28 pt-40">
-    <h1 class="m-0 max-w-[940px] font-display text-[clamp(40px,6.4vw,76px)] font-semibold leading-[1.04] tracking-tight">{{ p.hero }}</h1>
-    <p class="mb-9 mt-8 max-w-[600px] text-lg text-muted">{{ p.lead }}</p>
-    <div class="flex flex-wrap gap-3">
-      <a href="#lavori" :class="button" class="bg-fg !text-bg">{{ p.seeWork }}</a>
-      <a href="#contatti" :class="button" class="!text-fg">{{ p.write }}</a>
+  <section class="relative overflow-hidden">
+    <HeroBackground />
+    <div :class="wrap" class="relative z-10 pb-28 pt-40">
+      <h1 class="m-0 max-w-[940px] font-display text-[clamp(40px,6.4vw,76px)] font-semibold leading-[1.04] tracking-tight">{{ p.hero }}</h1>
+      <p class="mb-9 mt-8 max-w-[600px] text-lg text-muted">{{ p.lead }}</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#lavori" :class="button" class="bg-fg !text-bg">{{ p.seeWork }}</a>
+        <a href="#contatti" :class="button" class="!text-fg">{{ p.write }}</a>
+      </div>
     </div>
   </section>
 
