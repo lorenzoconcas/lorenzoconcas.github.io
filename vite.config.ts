@@ -16,19 +16,26 @@ const dropItalianPlaylists = {
   },
 }
 
+// Con NOINDEX=true (copia beta) si chiede ai motori di ricerca di ignorare il sito.
+const noindex = {
+  name: 'noindex',
+  transformIndexHtml: (html: string) =>
+    process.env.NOINDEX === 'true' ? html.replace('content="index, follow"', 'content="noindex, nofollow"') : html,
+}
+
 // Sito utente GitHub Pages: https://lorenzoconcas.it/ (base "/").
 // Per servirlo da una sottocartella: BASE_PATH=/nome/ npm run build
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   define: { __ITALIAN_PLAYLISTS__: JSON.stringify(ITALIAN_PLAYLISTS) },
-  plugins: [vue(), tailwindcss(), dropItalianPlaylists],
+  plugins: [vue(), tailwindcss(), dropItalianPlaylists, noindex],
   ssgOptions: {
     script: 'async',
     formatting: 'minify',
     dirStyle: 'nested',
     // Una pagina per lingua: l'italiano alla radice, le altre sotto /<lang>.
     includedRoutes() {
-      const pages = ['/', '/minitv', ...(ITALIAN_PLAYLISTS ? ['/minitv/playlists'] : []), '/travelbuddy', '/racemap', '/curalink', '/spese-immobili']
+      const pages = ['/', '/app', '/progetti', '/minitv', ...(ITALIAN_PLAYLISTS ? ['/minitv/playlists'] : []), '/travelbuddy', '/racemap', '/curalink', '/spese-immobili']
       const langs = ['en', 'fr', 'de', 'es', 'pt']
       return [
         ...pages,

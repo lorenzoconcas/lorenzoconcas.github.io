@@ -20,9 +20,9 @@ const files = import.meta.glob<string>('../assets/screens/*.{png,jpg,jpeg,webp}'
 const src = (name: string) => Object.entries(files).find(([path]) => path.split('/').pop()!.split('.')[0] === name)?.[1]
 
 const shapes: Record<Shape, string> = {
-  phone: 'max-w-[200px] aspect-[9/19]',
-  small: 'max-w-[150px] aspect-[9/19]',
-  wide: 'max-w-[340px] aspect-[16/10]',
+  phone: 'max-w-[200px] max-h-[400px]',
+  small: 'max-w-[150px]  max-h-[400px]',
+  wide: 'max-w-[340px]  max-h-[400px]',
   diagram: 'max-w-[440px] aspect-[4/3]',
 }
 </script>
@@ -52,7 +52,7 @@ const shapes: Record<Shape, string> = {
     </div>
     <div class="flex min-w-0 flex-[1_1_400px] flex-wrap items-center justify-center gap-5">
       <template v-for="s in shots" :key="s.file">
-        <img v-if="src(s.file)" :src="src(s.file)" :alt="`${name} – screenshot`" loading="lazy" class="h-auto w-full rounded-3xl object-contain" :class="shapes[s.shape]" />
+        <img v-if="src(s.file)" :src="src(s.file)" :alt="`${name} – screenshot`" loading="lazy" class="  rounded-xl object-contain" :class="shapes[s.shape]" />
         <div v-else class="flex w-full items-center justify-center rounded-3xl bg-surface-2 p-4 text-center text-[13px] text-muted" :class="shapes[s.shape]">
           {{ p.screen }}<br />{{ s.file }}
         </div>

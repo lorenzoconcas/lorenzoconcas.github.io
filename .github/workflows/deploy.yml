@@ -21,6 +21,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # Variabili del repository, usate dalla copia beta (BASE_PATH=/beta/, NOINDEX=true)
+          BASE_PATH: ${{ vars.BASE_PATH || '/' }}
+          NOINDEX: ${{ vars.NOINDEX }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

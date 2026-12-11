@@ -50,8 +50,6 @@ const button = 'inline-flex min-h-12 items-center rounded-full border border-fg 
     <CaseStudy name="MiniTV" :icon="minitv.icon" :text="p.cases.minitv"
       :shots="[{ file: 'minitv-1', shape: 'wide' }, { file: 'minitv-2', shape: 'small' }]"
       :page="to('/minitv')" :link="{ label: p.onStore, href: storeUrl('minitv') }" />
-    <CaseStudy name="Samsung M2020 Printer App" :text="p.cases.printer" :shots="[{ file: 'printer-1', shape: 'diagram' }]"
-      :link="{ label: p.onGithub, href: 'https://github.com/lorenzoconcas/samsung-m2020-printer-app' }" />
   </section>
 
   <section id="app" :class="wrap" class="pb-24">
@@ -65,6 +63,7 @@ const button = 'inline-flex min-h-12 items-center rounded-full border border-fg 
         <span class="mt-auto text-[13px] text-muted">{{ a.devices }}</span>
       </RouterLink>
     </div>
+    <RouterLink :to="to('/app')" class="mt-4 inline-flex min-h-11 items-center font-semibold">{{ p.allApps }}</RouterLink>
   </section>
 
   <section id="codice" :class="wrap" class="pb-24">
@@ -75,7 +74,7 @@ const button = 'inline-flex min-h-12 items-center rounded-full border border-fg 
       <span class="flex-[1_1_300px] text-[15px] text-muted">{{ projectI18n(r.repo as never) ?? r.description }}</span>
       <span class="text-sm text-muted">{{ r.language }}</span>
     </a>
-    <a href="https://github.com/lorenzoconcas" target="_blank" rel="noopener" class="mt-3 inline-flex min-h-11 items-center font-semibold">{{ p.allGithub }}</a>
+    <RouterLink :to="to('/progetti')" class="mt-3 inline-flex min-h-11 items-center font-semibold">{{ p.allProjects }}</RouterLink>
   </section>
 
   <section id="io" class="bg-surface">

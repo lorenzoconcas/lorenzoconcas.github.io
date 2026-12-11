@@ -6,6 +6,8 @@ export const routes: RouteRecordRaw[] = [
     path: '/:lang(en|fr|de|es|pt)?',
     children: [
       { path: '', component: () => import('./views/HomeView.vue') },
+      { path: 'app', component: () => import('./views/AppsView.vue') },
+      { path: 'progetti', component: () => import('./views/ProjectsView.vue') },
       { path: 'minitv', component: () => import('./views/AppView.vue'), props: { slug: 'minitv' } },
       ...(__ITALIAN_PLAYLISTS__ ? [{ path: 'minitv/playlists', component: () => import('./views/MiniTvPlaylistsView.vue') }] : []),
       { path: 'minitv/crea-playlist', component: () => import('./views/MiniTvCreatePlaylistView.vue') },

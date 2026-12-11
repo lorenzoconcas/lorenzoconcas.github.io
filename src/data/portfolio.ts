@@ -4,8 +4,8 @@
 const it = {
   title: 'Lorenzo Concas – Sviluppatore full-stack',
   desc: 'Portfolio di Lorenzo Concas: app per Apple e Android, sistemi e progetti open source.',
-  nav: { work: 'Lavori', apps: 'App', code: 'Codice', about: 'Su di me', contact: 'Contatti' },
-  hero: 'Sviluppo app e sistemi, dall’iPhone alla stampante di casa.',
+  nav: { work: 'Lavori', apps: 'App', code: 'Progetti', about: 'Su di me', contact: 'Contatti' },
+  hero: 'Sviluppo app e sistemi, dall’iPhone al server di casa.',
   lead: 'Sono Lorenzo, sviluppatore full-stack. Mi occupo di applicazioni real-time, editor e integrazioni con l’hardware, e pubblico le mie app per Apple e Android.',
   seeWork: 'Guarda i lavori',
   write: 'Scrivimi',
@@ -13,7 +13,6 @@ const it = {
   labels: { problem: 'Problema', choices: 'Scelte', result: 'Risultato' },
   more: 'Scopri {name}',
   onStore: 'App Store',
-  onGithub: 'Leggi il codice su GitHub',
   screen: 'Schermata in arrivo',
   cases: {
     travelbuddy: {
@@ -29,13 +28,6 @@ const it = {
       problem: 'Guardare le proprie playlist senza un’interfaccia confusa.',
       choices: 'Player di sistema con VLC come alternativa automatica su Apple; ExoPlayer, PiP e Google Cast su Android.',
       result: 'Su App Store e come APK.',
-    },
-    printer: {
-      claim: 'Ridare AirPrint a una stampante solo USB.',
-      meta: 'C · macOS e Linux arm64',
-      problem: '[COSA NON FUNZIONAVA CON QUESTA STAMPANTE]',
-      choices: 'Una Printer Application IPP/AirPrint scritta in C. [LA DECISIONE TECNICA PIÙ INTERESSANTE]',
-      result: '[COSA SI PUÒ FARE ORA, SU QUALI MACCHINE]',
     },
   },
   otherApps: 'Altre app',
@@ -56,13 +48,17 @@ const it = {
     ['Sistemi', 'Linux, Docker, MQTT, hardware seriale'],
   ],
   talk: 'Parliamone',
+  allApps: 'Tutte le app',
+  allProjects: 'Tutti i progetti',
+  appsPage: { title: 'Le mie app', lead: 'App per iPhone, iPad, Mac, Apple TV, Android e web.', filter: 'Filtra per piattaforma', all: 'Tutte' },
+  projectsPage: { title: 'Progetti', lead: 'Il codice che pubblico: librerie, strumenti, integrazioni e qualche esperimento.' },
 }
 
 const en: typeof it = {
   title: 'Lorenzo Concas – Full-stack developer',
   desc: 'Lorenzo Concas’s portfolio: apps for Apple and Android, systems and open source projects.',
-  nav: { work: 'Work', apps: 'Apps', code: 'Code', about: 'About', contact: 'Contact' },
-  hero: 'I build apps and systems, from the iPhone to the printer at home.',
+  nav: { work: 'Work', apps: 'Apps', code: 'Projects', about: 'About', contact: 'Contact' },
+  hero: 'I build apps and systems, from the iPhone to the home server.',
   lead: 'I’m Lorenzo, a full-stack developer. I work on real-time applications, editors and hardware integrations, and I publish my own apps for Apple and Android.',
   seeWork: 'See my work',
   write: 'Write to me',
@@ -70,7 +66,6 @@ const en: typeof it = {
   labels: { problem: 'Problem', choices: 'Choices', result: 'Result' },
   more: 'Discover {name}',
   onStore: 'App Store',
-  onGithub: 'Read the code on GitHub',
   screen: 'Screenshot coming soon',
   cases: {
     travelbuddy: {
@@ -86,13 +81,6 @@ const en: typeof it = {
       problem: 'Watching your own playlists without a cluttered interface.',
       choices: 'System player with VLC as automatic fallback on Apple; ExoPlayer, PiP and Google Cast on Android.',
       result: 'On the App Store and as an APK.',
-    },
-    printer: {
-      claim: 'Bringing AirPrint to a USB-only printer.',
-      meta: 'C · macOS and Linux arm64',
-      problem: '[WHAT DID NOT WORK WITH THIS PRINTER]',
-      choices: 'An IPP/AirPrint Printer Application written in C. [THE MOST INTERESTING TECHNICAL DECISION]',
-      result: '[WHAT IS POSSIBLE NOW, ON WHICH MACHINES]',
     },
   },
   otherApps: 'Other apps',
@@ -113,6 +101,10 @@ const en: typeof it = {
     ['Systems', 'Linux, Docker, MQTT, serial hardware'],
   ],
   talk: 'Let’s talk',
+  allApps: 'All apps',
+  allProjects: 'All projects',
+  appsPage: { title: 'My apps', lead: 'Apps for iPhone, iPad, Mac, Apple TV, Android and the web.', filter: 'Filter by platform', all: 'All' },
+  projectsPage: { title: 'Projects', lead: 'The code I publish: libraries, tools, integrations and a few experiments.' },
 }
 
 export const portfolio = (lang: string) => (lang === 'it' ? it : en)

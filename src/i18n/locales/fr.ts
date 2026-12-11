@@ -128,7 +128,7 @@ export const fr: Locale = {
   projects: {
     HSB: 'Http Server Boxed : une petite bibliothèque C# qui inclut un serveur web complet.',
     GeniaLogic: 'Créez, explorez et conservez des arbres généalogiques complexes, avec les données enregistrées localement dans le navigateur.',
-    'samsung-m2020-printer-app': 'Printer Application IPP/AirPrint pour les imprimantes Samsung M2020 en USB uniquement, sur macOS et Linux arm64.',
+    'samsung-m2020-printer-app': "Pilote pour les imprimantes laser Samsung M2020 uniquement USB : il les transforme en imprimantes AirPrint, utilisables depuis Mac, iPhone, iPad, Linux et Windows sans installer de pilote. Basé sur PAPPL et SpliX.",
     berryOS: 'Une interface web façon système d’exploitation pour accéder aux services de votre serveur.',
     'typed-linq': 'Extensions de style LINQ pour Array.prototype, entièrement typées en TypeScript.',
     MqttRemote: 'Exposez et pilotez un serveur Linux via MQTT, conçu pour Home Assistant.',

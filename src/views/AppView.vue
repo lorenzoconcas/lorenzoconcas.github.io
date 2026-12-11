@@ -45,7 +45,7 @@ const card = 'rounded-3xl border border-line bg-surface p-6'
 
 <template>
   <div :style="{ '--accent': app.color }" class="mx-auto max-w-4xl px-4 pb-8 pt-28 sm:px-6 sm:pt-32">
-  <RouterLink :to="to('/')" class="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold !text-muted no-underline transition-colors hover:!text-accent"><ArrowLeft class="size-4" />{{ t('app.back') }}</RouterLink>
+  <RouterLink :to="to('/app')" class="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold !text-muted no-underline transition-colors hover:!text-accent"><ArrowLeft class="size-4" />{{ t('app.back') }}</RouterLink>
 
   <header class="mb-7 flex flex-col items-start gap-3.5">
     <img :src="app.icon" :alt="t('card.icon', { name: app.name })" width="128" height="128"

@@ -45,7 +45,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Samsung M2020 Printer App',
-    description: 'Printer Application IPP/AirPrint per le stampanti Samsung M2020 solo USB, su macOS e Linux arm64.',
+    description: 'Driver per le laser Samsung M2020 solo USB: le trasforma in stampanti AirPrint, usabili da Mac, iPhone, iPad, Linux e Windows senza installare driver. Basato su PAPPL e SpliX.',
     language: 'C',
     color: '#0ea5e9',
     symbol: print,

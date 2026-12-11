@@ -30,8 +30,10 @@
       // così i link condivisi con una lingua esplicita vengono rispettati.
       (function () {
         try {
-          var p = location.pathname
-          if (!/^\/(minitv(\/playlists)?|racemap|curalink|spese-immobili)?\/?$/.test(p)) return
+          var B = '%BASE_URL%', p = location.pathname
+          if (p.indexOf(B) !== 0) return
+          p = '/' + p.slice(B.length)
+          if (!/^\/(app|progetti|minitv(\/playlists)?|travelbuddy|racemap|curalink|spese-immobili)?\/?$/.test(p)) return
           if (/bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent)) return
           var L = ['it', 'en', 'fr', 'de', 'es', 'pt'], t = null
           try { t = localStorage.getItem('lang') } catch (e) {}
@@ -43,7 +45,7 @@
               if (L.indexOf(c) > -1) t = c
             }
           }
-          if (t && t !== 'it') location.replace('/' + t + p.replace(/\/?$/, '/') + location.search + location.hash)
+          if (t && t !== 'it') location.replace(B + t + p.replace(/\/?$/, '/') + location.search + location.hash)
         } catch (e) {}
       })()
     </script>
