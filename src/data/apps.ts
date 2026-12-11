@@ -6,6 +6,8 @@ import speseIcon from '../assets/apps/spese-immobili.png'
 import eldercareIcon from '../assets/apps/eldercare.png'
 import autogarageIcon from '../assets/apps/autogarage.png'
 
+import eldercarePrivacyIt from '../content/privacy/eldercare.it.html?raw'
+import eldercarePrivacyEn from '../content/privacy/eldercare.en.html?raw'
 import autogaragePrivacyIt from '../content/privacy/autogarage.it.html?raw'
 import autogaragePrivacyEn from '../content/privacy/autogarage.en.html?raw'
 import travelbuddyPrivacyIt from '../content/privacy/travelbuddy.it.html?raw'
@@ -230,26 +232,30 @@ export const apps: AppInfo[] = [
     slug: 'eldercare',
     name: 'ElderCare',
     title: "ElderCare: Documenti e Spese",
-    summary: "Documenti, spese, scadenze e farmaci di una persona anziana, in ordine per i familiari che se ne occupano.",
-    lead: "Tieni in ordine documenti, spese, scadenze e farmaci di un familiare anziano, su iPhone, iPad e Mac.",
+    summary: "Documenti, spese, scadenze, farmaci e cure di una persona anziana, in ordine per i familiari che se ne occupano.",
+    lead: "Tieni in ordine documenti, spese, scadenze, farmaci e cure di un familiare anziano, su iPhone, iPad e Mac.",
     icon: eldercareIcon,
     color: '#d6324f',
     platforms: ['iOS', 'iPadOS', 'macOS'],
     soon: true,
     features: [
-      { title: "Documenti in ordine", text: "Scansiona, fotografa o importa: il testo è letto sul dispositivo e propone importo, data e fornitore. Poi si cerca dentro i documenti." },
-      { title: "Spese ed entrate", text: "Totali di mese e anno, importazione dell’estratto conto in CSV, rendiconto in PDF e spese sanitarie per il 730." },
-      { title: "Scadenze e farmaci", text: "Calendario e promemoria, scorte dei farmaci con la stima di quando finiscono e il rinnovo delle ricette." },
+      { title: "Documenti in ordine", text: "Scansiona, fotografa o importa: il testo è letto sul dispositivo e propone importo, data e fornitore. Carta d’identità e tessera sanitaria restano a portata di mano." },
+      { title: "Farmaci e cure", text: "Orari, dosi prese, scorte con la stima di quando finiscono, cure di ogni giorno e misurazioni con il grafico." },
+      { title: "Spese e scadenze", text: "Totali di mese e anno, importazione dell’estratto conto in CSV, rendiconto in PDF, spese sanitarie per il 730, calendario e promemoria." },
       { title: "Messaggio al medico", text: "La richiesta di ricetta è già scritta: la rileggi e la invii." },
-      { title: "Sui tuoi dispositivi", text: "Sincronizzazione con il tuo iCloud, senza server di terzi." },
+      { title: "Anagrafica dal documento", text: "Nome, data di nascita e codice fiscale letti da carta d’identità o tessera sanitaria, sul dispositivo." },
+      { title: "Senza server di terzi", text: "I dati stanno sul dispositivo e nel tuo iCloud. Niente account, pubblicità o tracciamento." },
     ],
     stores: [],
     notes: [
       "In arrivo su App Store per iPhone, iPad e Mac, con iOS 26, iPadOS 26 o macOS 26.",
-      "Condivisione in famiglia, report e domande sui propri dati faranno parte di ElderCare Pro.",
-      "Nota: ElderCare non fornisce consigli medici, fiscali o legali.",
+      "Gratis. ElderCare Pro è un acquisto unico, condivisibile «In famiglia»: Apple Intelligence per leggere e spiegare i documenti, domande sui propri dati, report e condivisione con i familiari. Prezzo di lancio 5,99 € fino al 28 febbraio 2027, poi 9,99 €.",
+      "Le funzioni con Apple Intelligence richiedono un dispositivo compatibile. ElderCare non fornisce consigli medici, fiscali o legali.",
     ],
-    privacy: [],
+    privacy: [
+      { lang: 'it', label: 'Italiano', heading: 'Informativa sulla privacy', html: eldercarePrivacyIt },
+      { lang: 'en', label: 'English', heading: 'Privacy Policy', html: eldercarePrivacyEn },
+    ],
     homeLinks: [],
   },
 ]
