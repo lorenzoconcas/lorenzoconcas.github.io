@@ -4,7 +4,10 @@ import racemapIcon from '../assets/apps/racemap.png'
 import curalinkIcon from '../assets/apps/curalink.png'
 import speseIcon from '../assets/apps/spese-immobili.png'
 import eldercareIcon from '../assets/apps/eldercare.png'
+import autogarageIcon from '../assets/apps/autogarage.png'
 
+import autogaragePrivacyIt from '../content/privacy/autogarage.it.html?raw'
+import autogaragePrivacyEn from '../content/privacy/autogarage.en.html?raw'
 import travelbuddyPrivacyIt from '../content/privacy/travelbuddy.it.html?raw'
 import travelbuddyPrivacyEn from '../content/privacy/travelbuddy.en.html?raw'
 import minitvPrivacyIt from '../content/privacy/minitv.it.html?raw'
@@ -192,6 +195,36 @@ export const apps: AppInfo[] = [
       { label: 'App Store', href: 'https://apps.apple.com/it/app/spese-immobili/id6833086268', external: true },
       { label: "Apri l'app web", href: 'https://estate-expense-manager.web.app', external: true },
     ],
+  },
+  {
+    slug: 'autogarage',
+    name: 'AutoGarage',
+    title: 'AutoGarage – Stato e comandi della tua Ford, per Android',
+    summary: 'La tua auto sul telefono: autonomia, chiusure, gomme, posizione e comandi a distanza. Senza server intermedi.',
+    lead: 'Un’app personale e non ufficiale per seguire e comandare un’auto Ford con il proprio account, con un’interfaccia che prende il colore della carrozzeria.',
+    icon: autogarageIcon,
+    color: '#6b7a93',
+    platforms: ['Android'],
+    version: '1.0.0',
+    features: [
+      { title: 'A colpo d’occhio', text: 'Autonomia, carburante e stato di chiusura, con schede rapide che scegli e riordini tu.' },
+      { title: 'Comandi a distanza', text: 'Chiudi e apri le portiere, avvia il motore, regola il clima, fai suonare l’auto per ritrovarla.' },
+      { title: 'Stato del veicolo', text: 'Pressione delle gomme, olio, temperature, spie e chilometri, se l’auto li comunica.' },
+      { title: 'Dov’è parcheggiata', text: 'La posizione sulla mappa e le indicazioni per raggiungerla.' },
+      { title: 'Il suo colore', text: 'Il tema segue la carrozzeria, chiaro o scuro. Puoi aggiungere più auto e più account.' },
+    ],
+    stores: [{ kind: 'apk', href: `${base}autogarage/AutoGarage.apk` }],
+    notes: [
+      'App indipendente, non affiliata a Ford Motor Company né approvata da essa; i marchi appartengono ai rispettivi proprietari.',
+      'Usa servizi Ford non documentati: può smettere di funzionare in qualsiasi momento e l’uso è a tuo rischio, anche per il tuo account. Serve un’auto collegata a un account FordPass; le funzioni dipendono dal modello.',
+      'Si installa dal file APK (non è sul Play Store), su telefoni Android a 64 bit: consenti l’installazione da questa fonte quando Android lo chiede. L’app segnala le nuove versioni.',
+      'La comunicazione con Ford deriva dal progetto ha-fordpass di marq24 (licenza Apache 2.0). Mappe © OpenStreetMap.',
+    ],
+    privacy: [
+      { lang: 'it', label: 'Italiano', heading: 'Informativa sulla privacy', html: autogaragePrivacyIt },
+      { lang: 'en', label: 'English', heading: 'Privacy Policy', html: autogaragePrivacyEn },
+    ],
+    homeLinks: [{ label: 'APK Android', href: `${base}autogarage/AutoGarage.apk`, external: true }],
   },
   {
     slug: 'eldercare',

@@ -62,6 +62,24 @@ export const en: Locale = {
     'footer.contacts': 'Contact',
   },
   apps: {
+    autogarage: {
+      title: "AutoGarage – Status and controls for your Ford, on Android",
+      summary: "Your car on your phone: range, locks, tyres, position and remote commands. No middle servers.",
+      lead: "A personal, unofficial app to follow and control a Ford with your own account, with an interface that takes on the colour of the paintwork.",
+      features: [
+        { title: "At a glance", text: "Range, fuel and lock status, with quick cards you choose and reorder." },
+        { title: "Remote commands", text: "Lock and unlock, start the engine, set the climate, make the car honk to find it." },
+        { title: "Vehicle status", text: "Tyre pressure, oil, temperatures, warning lights and mileage, when the car reports them." },
+        { title: "Where you parked", text: "The position on a map and directions to get there." },
+        { title: "Its colour", text: "The theme follows the paintwork, light or dark. Add more cars and accounts." },
+      ],
+      notes: [
+        "Independent app, not affiliated with or endorsed by Ford Motor Company; trademarks belong to their owners.",
+        "It uses undocumented Ford services: it may stop working at any time and you use it at your own risk, including for your account. You need a car linked to a FordPass account; features depend on the model.",
+        "Installed from an APK file (not on the Play Store), on 64-bit Android phones: allow installation from this source when Android asks. The app tells you about new versions.",
+        "Communication with Ford is derived from marq24’s ha-fordpass project (Apache 2.0 licence). Maps © OpenStreetMap.",
+      ],
+    },
     eldercare: {
       title: "ElderCare: Documents and Expenses",
       summary: "An elderly person’s documents, expenses, deadlines and medicines, organised for the family members who look after them.",

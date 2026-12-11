@@ -62,6 +62,24 @@ export const es: Locale = {
     'footer.contacts': 'Contacto',
   },
   apps: {
+    autogarage: {
+      title: "AutoGarage – Estado y mandos de tu Ford, para Android",
+      summary: "Tu coche en el teléfono: autonomía, cierres, neumáticos, posición y órdenes a distancia. Sin servidores intermedios.",
+      lead: "Una app personal y no oficial para seguir y controlar un Ford con tu propia cuenta, con una interfaz que adopta el color de la carrocería.",
+      features: [
+        { title: "De un vistazo", text: "Autonomía, combustible y cierre, con tarjetas rápidas que eliges y reordenas." },
+        { title: "Órdenes a distancia", text: "Cerrar y abrir, arrancar el motor, ajustar el clima, hacer sonar el coche para encontrarlo." },
+        { title: "Estado del vehículo", text: "Presión de neumáticos, aceite, temperaturas, testigos y kilómetros, si el coche los comunica." },
+        { title: "Dónde está aparcado", text: "La posición en el mapa y cómo llegar." },
+        { title: "Su color", text: "El tema sigue la carrocería, claro u oscuro. Puedes añadir varios coches y cuentas." },
+      ],
+      notes: [
+        "App independiente, no afiliada a Ford Motor Company ni aprobada por ella; las marcas pertenecen a sus propietarios.",
+        "Usa servicios de Ford no documentados: puede dejar de funcionar en cualquier momento y la usas bajo tu responsabilidad, también respecto a tu cuenta. Hace falta un coche vinculado a una cuenta FordPass; las funciones dependen del modelo.",
+        "Se instala desde un archivo APK (no está en Play Store), en teléfonos Android de 64 bits: permite la instalación desde esta fuente cuando Android lo pida. La app avisa de las nuevas versiones.",
+        "La comunicación con Ford deriva del proyecto ha-fordpass de marq24 (licencia Apache 2.0). Mapas © OpenStreetMap.",
+      ],
+    },
     eldercare: {
       title: "ElderCare: documentos y gastos",
       summary: "Documentos, gastos, vencimientos y medicamentos de una persona mayor, en orden para los familiares que la cuidan.",

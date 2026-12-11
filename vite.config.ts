@@ -35,7 +35,7 @@ export default defineConfig({
     dirStyle: 'nested',
     // Una pagina per lingua: l'italiano alla radice, le altre sotto /<lang>.
     includedRoutes() {
-      const pages = ['/', '/app', '/progetti', '/minitv', ...(ITALIAN_PLAYLISTS ? ['/minitv/playlists'] : []), '/travelbuddy', '/racemap', '/curalink', '/spese-immobili', '/eldercare']
+      const pages = ['/', '/app', '/progetti', '/minitv', ...(ITALIAN_PLAYLISTS ? ['/minitv/playlists'] : []), '/travelbuddy', '/racemap', '/curalink', '/spese-immobili', '/eldercare', '/autogarage']
       const langs = ['en', 'fr', 'de', 'es', 'pt']
       return [
         ...pages,

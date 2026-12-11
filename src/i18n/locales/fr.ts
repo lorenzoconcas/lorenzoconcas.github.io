@@ -62,6 +62,24 @@ export const fr: Locale = {
     'footer.contacts': 'Contact',
   },
   apps: {
+    autogarage: {
+      title: "AutoGarage – État et commandes de votre Ford, pour Android",
+      summary: "Votre voiture sur le téléphone : autonomie, verrouillage, pneus, position et commandes à distance. Sans serveur intermédiaire.",
+      lead: "Une application personnelle et non officielle pour suivre et commander une Ford avec son propre compte, avec une interface qui prend la couleur de la carrosserie.",
+      features: [
+        { title: "D’un coup d’œil", text: "Autonomie, carburant et verrouillage, avec des cartes rapides à choisir et réorganiser." },
+        { title: "Commandes à distance", text: "Verrouiller et déverrouiller, démarrer le moteur, régler la climatisation, klaxonner pour retrouver la voiture." },
+        { title: "État du véhicule", text: "Pression des pneus, huile, températures, voyants et kilométrage, si la voiture les communique." },
+        { title: "Où elle est garée", text: "La position sur la carte et l’itinéraire pour la rejoindre." },
+        { title: "Sa couleur", text: "Le thème suit la carrosserie, clair ou sombre. Plusieurs voitures et comptes possibles." },
+      ],
+      notes: [
+        "Application indépendante, ni affiliée à Ford Motor Company ni approuvée par elle ; les marques appartiennent à leurs propriétaires.",
+        "Elle utilise des services Ford non documentés : elle peut cesser de fonctionner à tout moment et vous l’utilisez à vos risques, y compris pour votre compte. Il faut une voiture liée à un compte FordPass ; les fonctions dépendent du modèle.",
+        "Installation par fichier APK (pas sur le Play Store), sur téléphones Android 64 bits : autorisez l’installation depuis cette source quand Android le demande. L’application signale les nouvelles versions.",
+        "La communication avec Ford est dérivée du projet ha-fordpass de marq24 (licence Apache 2.0). Cartes © OpenStreetMap.",
+      ],
+    },
     eldercare: {
       title: "ElderCare : documents et dépenses",
       summary: "Documents, dépenses, échéances et médicaments d’une personne âgée, bien rangés pour les proches qui s’en occupent.",

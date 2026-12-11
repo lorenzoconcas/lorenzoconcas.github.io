@@ -62,6 +62,24 @@ export const pt: Locale = {
     'footer.contacts': 'Contacto',
   },
   apps: {
+    autogarage: {
+      title: "AutoGarage – Estado e comandos do teu Ford, para Android",
+      summary: "O teu carro no telemóvel: autonomia, fecho, pneus, posição e comandos à distância. Sem servidores intermédios.",
+      lead: "Uma app pessoal e não oficial para acompanhar e comandar um Ford com a tua própria conta, com uma interface que assume a cor da carroçaria.",
+      features: [
+        { title: "Num relance", text: "Autonomia, combustível e fecho, com cartões rápidos que escolhes e reordenas." },
+        { title: "Comandos à distância", text: "Trancar e destrancar, ligar o motor, ajustar o clima, fazer o carro apitar para o encontrares." },
+        { title: "Estado do veículo", text: "Pressão dos pneus, óleo, temperaturas, avisos e quilómetros, se o carro os comunicar." },
+        { title: "Onde está estacionado", text: "A posição no mapa e o caminho até lá." },
+        { title: "A sua cor", text: "O tema segue a carroçaria, claro ou escuro. Podes juntar mais carros e contas." },
+      ],
+      notes: [
+        "App independente, não afiliada à Ford Motor Company nem aprovada por ela; as marcas pertencem aos respetivos proprietários.",
+        "Usa serviços Ford não documentados: pode deixar de funcionar a qualquer momento e a utilização é por tua conta e risco, incluindo para a tua conta. É preciso um carro associado a uma conta FordPass; as funções dependem do modelo.",
+        "Instala-se a partir de um ficheiro APK (não está na Play Store), em telemóveis Android de 64 bits: permite a instalação desta origem quando o Android pedir. A app avisa das novas versões.",
+        "A comunicação com a Ford deriva do projeto ha-fordpass de marq24 (licença Apache 2.0). Mapas © OpenStreetMap.",
+      ],
+    },
     eldercare: {
       title: "ElderCare: documentos e despesas",
       summary: "Documentos, despesas, prazos e medicamentos de uma pessoa idosa, em ordem para os familiares que cuidam dela.",
