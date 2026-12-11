@@ -1,5 +1,4 @@
 // Testi della home. Italiano e inglese: le altre lingue usano l'inglese.
-// I testi tra [parentesi quadre] sono ancora da scrivere.
 
 const it = {
   title: 'Lorenzo Concas – Sviluppatore full-stack',
@@ -34,7 +33,7 @@ const it = {
   openSource: 'Open source',
   allGithub: 'Tutto il resto su GitHub',
   aboutTitle: 'Su di me',
-  about: '[IL TUO PERCORSO: studi, lavoro attuale, da quanto sviluppi. Tre o quattro frasi.]',
+  about: 'Sono laureato in Informatica all’Università di Cagliari e programmo dal 2014. Oggi lavoro come Software Engineer e UX Designer in VisioScientiae Srl / SovranAI.',
   howTitle: 'Come lavoro',
   how: [
     ['Semplicità', 'Semplice, ma non ingenuo: niente astrazioni inutili.'],
@@ -87,7 +86,7 @@ const en: typeof it = {
   openSource: 'Open source',
   allGithub: 'Everything else on GitHub',
   aboutTitle: 'About me',
-  about: '[YOUR BACKGROUND: studies, current job, how long you have been developing. Three or four sentences.]',
+  about: 'I hold a degree in Computer Science from the University of Cagliari and have been programming since 2014. I currently work as a Software Engineer and UX Designer at VisioScientiae Srl / SovranAI.',
   howTitle: 'How I work',
   how: [
     ['Simplicity', 'Simple, but not naive: no needless abstractions.'],
