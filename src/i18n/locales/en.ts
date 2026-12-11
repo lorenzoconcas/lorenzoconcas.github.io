@@ -15,6 +15,12 @@ export const en: Locale = {
     'platform.androidSoon': 'Android coming soon',
     'project.code': 'Code',
     'project.site': 'Website',
+    'app.features': 'What it does',
+    'app.notes': 'Notes and credits',
+    'app.screens': '{name} screenshots',
+    'app.prev': 'Previous screenshots',
+    'app.next': 'Next screenshots',
+    'app.soon': 'Coming soon',
     'app.back': 'All apps',
     'app.version': 'Version {v}',
     'app.privacyHeading': 'Privacy Policy',
@@ -55,6 +61,23 @@ export const en: Locale = {
     'footer.contacts': 'Contact',
   },
   apps: {
+    eldercare: {
+      title: "ElderCare: Documents and Expenses",
+      summary: "An elderly person’s documents, expenses, deadlines and medicines, organised for the family members who look after them.",
+      lead: "Keep an elderly relative’s documents, expenses, deadlines and medicines in order, on iPhone, iPad and Mac.",
+      features: [
+        { title: "Documents in order", text: "Scan, photograph or import: text is read on the device and suggests amount, date and supplier. Then search inside documents." },
+        { title: "Expenses and income", text: "Monthly and yearly totals, CSV bank statement import, PDF statements and medical expenses for the Italian tax return." },
+        { title: "Deadlines and medicines", text: "Calendar and reminders, medicine stock with an estimate of when it runs out, and prescription renewals." },
+        { title: "Message to the doctor", text: "The prescription request is already written: read it over and send it." },
+        { title: "On your devices", text: "Syncs through your own iCloud, with no third-party servers." },
+      ],
+      notes: [
+        "Coming soon to the App Store for iPhone, iPad and Mac, with iOS 26, iPadOS 26 or macOS 26.",
+        "Family sharing, reports and questions about your data will be part of ElderCare Pro.",
+        "Note: ElderCare does not provide medical, tax or legal advice.",
+      ],
+    },
     travelbuddy: {
       title: 'TravelBuddy: Map and Documents',
       summary: 'Trips, tickets, documents and memories in one app, even offline, with a map of the countries you’ve visited.',

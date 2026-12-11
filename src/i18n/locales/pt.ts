@@ -15,6 +15,12 @@ export const pt: Locale = {
     'platform.androidSoon': 'Android em breve',
     'project.code': 'Código',
     'project.site': 'Site',
+    'app.features': 'O que faz',
+    'app.notes': 'Notas e créditos',
+    'app.screens': 'Capturas de ecrã de {name}',
+    'app.prev': 'Capturas anteriores',
+    'app.next': 'Capturas seguintes',
+    'app.soon': 'Em breve',
     'app.back': 'Todas as apps',
     'app.version': 'Versão {v}',
     'app.privacyHeading': 'Política de privacidade',
@@ -55,6 +61,23 @@ export const pt: Locale = {
     'footer.contacts': 'Contacto',
   },
   apps: {
+    eldercare: {
+      title: "ElderCare: documentos e despesas",
+      summary: "Documentos, despesas, prazos e medicamentos de uma pessoa idosa, em ordem para os familiares que cuidam dela.",
+      lead: "Mantém em ordem documentos, despesas, prazos e medicamentos de um familiar idoso, no iPhone, iPad e Mac.",
+      features: [
+        { title: "Documentos em ordem", text: "Digitaliza, fotografa ou importa: o texto é lido no dispositivo e propõe valor, data e fornecedor. Depois pesquisa dentro dos documentos." },
+        { title: "Despesas e receitas", text: "Totais do mês e do ano, importação do extrato bancário em CSV, relatório em PDF e despesas de saúde para a declaração italiana." },
+        { title: "Prazos e medicamentos", text: "Calendário e lembretes, stock de medicamentos com uma estimativa de quando acabam e renovação de receitas." },
+        { title: "Mensagem ao médico", text: "O pedido de receita já está escrito: relê e envia." },
+        { title: "Nos teus dispositivos", text: "Sincronização com o teu iCloud, sem servidores de terceiros." },
+      ],
+      notes: [
+        "Em breve na App Store para iPhone, iPad e Mac, com iOS 26, iPadOS 26 ou macOS 26.",
+        "A partilha em família, os relatórios e as perguntas sobre os teus dados farão parte do ElderCare Pro.",
+        "Nota: o ElderCare não fornece aconselhamento médico, fiscal ou jurídico.",
+      ],
+    },
     travelbuddy: {
       title: 'TravelBuddy: mapa e documentos',
       summary: 'Viagens, bilhetes, documentos e memórias num só app, também offline, com o mapa dos países visitados.',

@@ -2,6 +2,8 @@
 import { computed } from 'vue'
 import { useLocalizedHead } from '../i18n/head'
 import { useI18n } from '../i18n'
+import CardArrow from '../components/CardArrow.vue'
+import CardReflection from '../components/CardReflection.vue'
 import HeroBackground from '../components/HeroBackground.vue'
 import CaseStudy from '../components/CaseStudy.vue'
 import { apps, bySlug, CONTACT_EMAIL } from '../data/apps'
@@ -9,7 +11,7 @@ import { projects, repoUrl } from '../data/projects'
 import { portfolio } from '../data/portfolio'
 import avatar from '../assets/avatar.png'
 
-const { lang, to, app: appI18n, project: projectI18n } = useI18n()
+const { t, lang, to, app: appI18n, project: projectI18n } = useI18n()
 const p = computed(() => portfolio(lang.value))
 useLocalizedHead(() => ({ title: p.value.title, description: p.value.desc }))
 
@@ -60,11 +62,15 @@ const button = 'inline-flex min-h-12 items-center rounded-full border border-fg 
     <h2 :class="h2">{{ p.otherApps }}</h2>
     <div class="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-5">
       <RouterLink v-for="a in otherApps" :key="a.slug" :to="to(`/${a.slug}`)"
-        class="flex flex-col gap-3 rounded-2xl border border-transparent bg-surface p-6 !text-fg no-underline transition-colors hover:border-fg">
-        <img :src="a.icon" alt="" width="56" height="56" class="size-14 rounded-[14px]" />
+        class="group relative flex flex-col gap-3 rounded-2xl bg-surface p-6 !text-fg no-underline border border-line transition hover:-translate-y-1 hover:border-fg/20 hover:shadow-lg">
+        <CardReflection :src="a.icon" :size="56" :padding="24" />
+        <span class="flex items-start justify-between gap-3">
+          <img :src="a.icon" alt="" width="56" height="56" class="size-14 rounded-[14px] ring-1 ring-line" />
+          <CardArrow />
+        </span>
         <span class="font-display text-xl font-semibold">{{ a.name }}</span>
         <span class="text-[15px] text-muted">{{ a.summary }}</span>
-        <span class="mt-auto text-[13px] text-muted">{{ a.devices }}</span>
+        <span class="mt-auto text-[13px] text-muted">{{ a.devices }}<strong v-if="a.soon" class="text-fg"> · {{ t('app.soon') }}</strong></span>
       </RouterLink>
     </div>
     <RouterLink :to="to('/app')" class="mt-4 inline-flex min-h-11 items-center font-semibold">{{ p.allApps }}</RouterLink>

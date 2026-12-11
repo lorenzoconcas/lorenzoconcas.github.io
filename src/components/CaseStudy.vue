@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useI18n } from '../i18n'
 import { portfolio } from '../data/portfolio'
+import { screen as src } from '../lib/screens'
 
 type Shape = 'phone' | 'small' | 'wide' | 'diagram'
 const props = defineProps<{
@@ -15,9 +16,6 @@ const props = defineProps<{
 const { lang } = useI18n()
 const p = computed(() => portfolio(lang.value))
 
-// Basta mettere in src/assets/screens/ un file col nome indicato (es. travelbuddy-1.png).
-const files = import.meta.glob<string>('../assets/screens/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' })
-const src = (name: string) => Object.entries(files).find(([path]) => path.split('/').pop()!.split('.')[0] === name)?.[1]
 
 const shapes: Record<Shape, string> = {
   phone: 'max-w-[200px] max-h-[400px]',

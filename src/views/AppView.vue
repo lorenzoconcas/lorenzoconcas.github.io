@@ -3,11 +3,13 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useLocalizedHead } from '../i18n/head'
 import { useI18n } from '../i18n'
-import { ArrowLeft } from 'lucide-vue-next'
+import { ArrowLeft, ChevronDown } from 'lucide-vue-next'
 import SupportSection from '../components/SupportSection.vue'
 import StoreBadges from '../components/StoreBadges.vue'
 import MiniTvExtras from '../components/MiniTvExtras.vue'
 import { bySlug } from '../data/apps'
+import AppBackground from '../components/AppBackground.vue'
+import ScreenshotCarousel from '../components/ScreenshotCarousel.vue'
 
 const props = defineProps<{ slug: string }>()
 const base = computed(() => bySlug(props.slug))
@@ -22,14 +24,18 @@ useLocalizedHead(() => ({ title: app.value.title, description: app.value.lead, t
 const multi = computed(() => app.value.privacy.length > 1)
 // Tab dell'informativa: parte dalla lingua del sito se disponibile.
 const lang = ref(
-  (app.value.privacy.find((p) => p.lang === siteLang.value) ?? app.value.privacy[0]).lang,
+  (app.value.privacy.find((p) => p.lang === siteLang.value) ?? app.value.privacy[0])?.lang ?? 'it',
 )
-const privacyRef = ref<HTMLElement | null>(null)
+const privacyRef = ref<HTMLDetailsElement | null>(null)
+// L'informativa è richiusa; i link #privacy e #privacy-<lingua> (usati anche dagli store) la aprono.
+const privacyOpen = ref(false)
+const devices = computed(() => app.value.platforms.map((p) => (p === 'Android in arrivo' ? t('platform.androidSoon') : p)).join(', '))
 
 function syncFromHash() {
   const m = /^#privacy-(\w+)$/.exec(route.hash)
   if (m && app.value.privacy.some((p) => p.lang === m[1])) lang.value = m[1]
   if (route.hash.startsWith('#privacy')) {
+    privacyOpen.value = true
     nextTick(() => privacyRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }
 }
@@ -39,56 +45,75 @@ function pick(l: string) {
 }
 onMounted(syncFromHash)
 watch(() => route.hash, syncFromHash)
+// Passando da un'app all'altra il componente viene riusato: si riparte da capo.
+watch(() => props.slug, () => {
+  privacyOpen.value = false
+  lang.value = (app.value.privacy.find((p) => p.lang === siteLang.value) ?? app.value.privacy[0])?.lang ?? 'it'
+  syncFromHash()
+})
 
-const card = 'rounded-3xl border border-line bg-surface p-6'
+const h2 = 'mb-8 mt-0 font-display text-3xl font-semibold leading-tight'
 </script>
 
 <template>
-  <div :style="{ '--accent': app.color }" class="mx-auto max-w-4xl px-4 pb-8 pt-28 sm:px-6 sm:pt-32">
-  <RouterLink :to="to('/app')" class="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold !text-muted no-underline transition-colors hover:!text-accent"><ArrowLeft class="size-4" />{{ t('app.back') }}</RouterLink>
+  <div :style="{ '--accent': app.color }" class="relative">
+    <AppBackground :color="app.color" />
+    <div class="relative z-10 mx-auto max-w-6xl px-6 pb-8 pt-32 sm:pt-36">
+      <RouterLink :to="to('/app')" class="mb-8 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold !text-muted no-underline hover:!text-fg"><ArrowLeft class="size-4" />{{ t('app.back') }}</RouterLink>
 
-  <header class="mb-7 flex flex-col items-start gap-3.5">
-    <img :src="app.icon" :alt="t('card.icon', { name: app.name })" width="128" height="128"
-      class="size-32 rounded-[30px] object-cover ring-1 ring-line" :style="{ boxShadow: `0 18px 50px ${app.color}73` }" />
-    <h1 class="m-0 font-display text-[clamp(28px,5vw,44px)] font-extrabold leading-[1.12] tracking-tight">{{ app.title }}</h1>
-    <p class="m-0 max-w-[62ch] text-[clamp(16px,2.6vw,19px)] text-muted">{{ app.lead }}</p>
-    <p v-if="app.version" class="m-0 text-[15px] text-muted">{{ t('app.version', { v: app.version }) }}</p>
-  </header>
-
-  <div class="flex flex-col gap-5">
-    <section :class="card">
-      <div class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3.5">
-        <div v-for="f in app.features" :key="f.title" class="rounded-2xl border border-line bg-surface-2 px-4 py-3.5">
-          <strong class="mb-1 block"><span class="mr-2 font-extrabold text-accent">✓</span>{{ f.title }}</strong>
-          <span class="text-base text-muted">{{ f.text }}</span>
+      <header class="pb-12">
+        <div>
+          <img :src="app.icon" :alt="t('card.icon', { name: app.name })" width="96" height="96" class="size-24 rounded-[22px] ring-1 ring-line" />
+          <h1 class="mb-4 mt-6 font-display text-[clamp(40px,6vw,64px)] font-semibold leading-[1.05] tracking-tight">{{ app.name }}</h1>
+          <p class="m-0 max-w-[46ch] text-xl text-muted">{{ app.summary }}</p>
+          <span v-if="app.soon" class="mt-6 inline-flex min-h-11 items-center rounded-full border border-fg px-5 text-sm font-semibold">{{ t('app.soon') }}</span>
+          <StoreBadges v-else :stores="app.stores" />
+          <p class="mb-0 mt-4 text-sm text-muted">{{ devices }}<template v-if="app.version"> · {{ t('app.version', { v: app.version }) }}</template></p>
         </div>
+      </header>
+
+      <ScreenshotCarousel :key="slug" :slug="slug" :name="app.name" />
+
+      <section class="border-t border-fg py-14">
+        <h2 :class="h2">{{ t('app.features') }}</h2>
+        <ul class="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-x-10 gap-y-8 p-0">
+          <li v-for="f in app.features" :key="f.title" class="border-t-2 border-accent pt-4">
+            <h3 class="mb-1.5 mt-0 font-display text-lg font-semibold">{{ f.title }}</h3>
+            <p class="m-0 text-[15px] text-muted">{{ f.text }}</p>
+          </li>
+        </ul>
+        <MiniTvExtras v-if="slug === 'minitv'" />
+      </section>
+
+      <SupportSection :name="app.name" />
+
+      <details v-if="app.privacy.length" id="privacy" ref="privacyRef" class="group border-t border-line" :open="privacyOpen" @toggle="privacyOpen = ($event.target as HTMLDetailsElement).open">
+        <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between font-display text-xl font-semibold">
+          {{ t('app.privacyHeading') }}<ChevronDown class="size-5 transition-transform group-open:rotate-180" />
+        </summary>
+        <div class="max-w-[72ch] pb-8 text-[15px]">
+          <template v-if="!multi">
+            <p v-if="siteLang !== 'it'" class="mb-3 mt-0 text-muted">{{ t('app.privacyOnlyIt') }}</p>
+            <div class="policy" lang="it" v-html="app.privacy[0].html" />
+          </template>
+          <template v-else>
+            <div class="mb-2 flex flex-wrap gap-2" role="tablist" :aria-label="t('app.privacyLang')">
+              <button v-for="p in app.privacy" :key="p.lang" type="button" role="tab" :aria-selected="lang === p.lang"
+                class="min-h-9 cursor-pointer rounded-full border px-3.5 text-sm font-medium"
+                :class="lang === p.lang ? 'border-fg bg-fg text-bg' : 'border-line bg-surface text-muted hover:text-fg'" @click="pick(p.lang)">{{ p.label }}</button>
+            </div>
+            <div v-for="p in app.privacy" v-show="lang === p.lang" :id="`privacy-${p.lang}`" :key="p.lang" :lang="p.lang" role="tabpanel">
+              <h2 class="mb-1 mt-5 font-display text-xl font-semibold">{{ p.heading }}</h2>
+              <div class="policy" v-html="p.html" />
+            </div>
+          </template>
+        </div>
+      </details>
+
+      <div v-if="app.notes.length" class="border-t border-line pt-6">
+        <h2 class="mb-2 mt-0 text-sm font-semibold">{{ t('app.notes') }}</h2>
+        <p v-for="n in app.notes" :key="n" class="mb-1.5 mt-0 max-w-[90ch] text-[13px] text-muted">{{ n }}</p>
       </div>
-      <StoreBadges :stores="app.stores" />
-      <MiniTvExtras v-if="slug === 'minitv'" />
-      <p v-for="n in app.notes" :key="n" class="mb-0 mt-3 text-[15px] text-muted">{{ n }}</p>
-    </section>
-
-    <section v-if="!multi" id="privacy" ref="privacyRef" :class="card" >
-      <h2 class="mt-0 font-display text-2xl font-bold tracking-tight">{{ t('app.privacyHeading') }}</h2>
-      <p v-if="siteLang !== 'it'" class="mb-3 mt-0 text-[15px] text-muted">{{ t('app.privacyOnlyIt') }}</p>
-      <div class="policy" lang="it" v-html="app.privacy[0].html" />
-    </section>
-
-    <section v-else id="privacy" ref="privacyRef" :class="card">
-      <div class="mb-2 flex flex-wrap gap-2" role="tablist" :aria-label="t('app.privacyLang')">
-        <button v-for="p in app.privacy" :key="p.lang" type="button" role="tab" :aria-selected="lang === p.lang"
-          class="cursor-pointer rounded-full border px-3.5 py-1 text-[15px] font-medium transition"
-          :class="lang === p.lang ? 'border-transparent text-white' : 'border-line bg-surface-2 text-muted hover:text-fg'"
-          :style="lang === p.lang ? { background: app.color } : undefined" @click="pick(p.lang)">{{ p.label }}</button>
-      </div>
-      <div v-for="p in app.privacy" v-show="lang === p.lang" :id="`privacy-${p.lang}`" :key="p.lang" :lang="p.lang" role="tabpanel">
-        <h2 class="mb-1 mt-4 font-display text-2xl font-bold tracking-tight">{{ p.heading }}</h2>
-        <div class="policy" v-html="p.html" />
-      </div>
-    </section>
-
-    <SupportSection :name="app.name" />
-  </div>
-
+    </div>
   </div>
 </template>

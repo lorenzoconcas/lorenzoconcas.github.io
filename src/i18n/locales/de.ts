@@ -15,6 +15,12 @@ export const de: Locale = {
     'platform.androidSoon': 'Android in Kürze',
     'project.code': 'Code',
     'project.site': 'Website',
+    'app.features': 'Funktionen',
+    'app.notes': 'Hinweise und Quellen',
+    'app.screens': 'Screenshots von {name}',
+    'app.prev': 'Vorherige Screenshots',
+    'app.next': 'Nächste Screenshots',
+    'app.soon': 'Demnächst',
     'app.back': 'Alle Apps',
     'app.version': 'Version {v}',
     'app.privacyHeading': 'Datenschutzerklärung',
@@ -55,6 +61,23 @@ export const de: Locale = {
     'footer.contacts': 'Kontakt',
   },
   apps: {
+    eldercare: {
+      title: "ElderCare: Dokumente und Ausgaben",
+      summary: "Dokumente, Ausgaben, Fristen und Medikamente eines älteren Menschen, geordnet für die Angehörigen, die sich kümmern.",
+      lead: "Dokumente, Ausgaben, Fristen und Medikamente älterer Angehöriger im Griff, auf iPhone, iPad und Mac.",
+      features: [
+        { title: "Dokumente geordnet", text: "Scannen, fotografieren oder importieren: Der Text wird auf dem Gerät gelesen und schlägt Betrag, Datum und Anbieter vor. Danach in den Dokumenten suchen." },
+        { title: "Ausgaben und Einnahmen", text: "Monats- und Jahressummen, Import von Kontoauszügen als CSV, Abrechnung als PDF und Gesundheitsausgaben für die italienische Steuererklärung." },
+        { title: "Fristen und Medikamente", text: "Kalender und Erinnerungen, Medikamentenvorrat mit Schätzung, wann er ausgeht, und Rezeptverlängerungen." },
+        { title: "Nachricht an den Arzt", text: "Die Rezeptanfrage ist schon geschrieben: durchlesen und senden." },
+        { title: "Auf deinen Geräten", text: "Synchronisierung über deine eigene iCloud, ohne Server von Dritten." },
+      ],
+      notes: [
+        "Demnächst im App Store für iPhone, iPad und Mac, mit iOS 26, iPadOS 26 oder macOS 26.",
+        "Familienfreigabe, Berichte und Fragen zu deinen Daten werden Teil von ElderCare Pro.",
+        "Hinweis: ElderCare bietet keine medizinische, steuerliche oder rechtliche Beratung.",
+      ],
+    },
     travelbuddy: {
       title: 'TravelBuddy: Karte und Dokumente',
       summary: 'Reisen, Tickets, Dokumente und Erinnerungen in einer App, auch offline, mit der Karte der besuchten Länder.',

@@ -15,6 +15,12 @@ export const fr: Locale = {
     'platform.androidSoon': 'Android bientôt',
     'project.code': 'Code',
     'project.site': 'Site',
+    'app.features': 'Fonctionnalités',
+    'app.notes': 'Notes et crédits',
+    'app.screens': 'Captures d’écran de {name}',
+    'app.prev': 'Captures précédentes',
+    'app.next': 'Captures suivantes',
+    'app.soon': 'Bientôt',
     'app.back': 'Toutes les apps',
     'app.version': 'Version {v}',
     'app.privacyHeading': 'Politique de confidentialité',
@@ -55,6 +61,23 @@ export const fr: Locale = {
     'footer.contacts': 'Contact',
   },
   apps: {
+    eldercare: {
+      title: "ElderCare : documents et dépenses",
+      summary: "Documents, dépenses, échéances et médicaments d’une personne âgée, bien rangés pour les proches qui s’en occupent.",
+      lead: "Gardez en ordre les documents, dépenses, échéances et médicaments d’un proche âgé, sur iPhone, iPad et Mac.",
+      features: [
+        { title: "Documents bien rangés", text: "Numérisez, photographiez ou importez : le texte est lu sur l’appareil et propose montant, date et fournisseur. Puis cherchez dans les documents." },
+        { title: "Dépenses et revenus", text: "Totaux du mois et de l’année, import de relevés bancaires en CSV, bilan en PDF et dépenses de santé pour la déclaration italienne." },
+        { title: "Échéances et médicaments", text: "Calendrier et rappels, stock de médicaments avec estimation de leur fin et renouvellement des ordonnances." },
+        { title: "Message au médecin", text: "La demande d’ordonnance est déjà rédigée : relisez-la et envoyez-la." },
+        { title: "Sur vos appareils", text: "Synchronisation avec votre iCloud, sans serveurs tiers." },
+      ],
+      notes: [
+        "Bientôt sur l’App Store pour iPhone, iPad et Mac, avec iOS 26, iPadOS 26 ou macOS 26.",
+        "Le partage familial, les rapports et les questions sur vos données feront partie d’ElderCare Pro.",
+        "Remarque : ElderCare ne fournit pas de conseils médicaux, fiscaux ou juridiques.",
+      ],
+    },
     travelbuddy: {
       title: 'TravelBuddy : carte et documents',
       summary: 'Voyages, billets, documents et souvenirs dans une seule app, même hors ligne, avec la carte des pays visités.',

@@ -3,6 +3,7 @@ import minitvIcon from '../assets/apps/minitv.png'
 import racemapIcon from '../assets/apps/racemap.png'
 import curalinkIcon from '../assets/apps/curalink.png'
 import speseIcon from '../assets/apps/spese-immobili.png'
+import eldercareIcon from '../assets/apps/eldercare.png'
 
 import travelbuddyPrivacyIt from '../content/privacy/travelbuddy.it.html?raw'
 import travelbuddyPrivacyEn from '../content/privacy/travelbuddy.en.html?raw'
@@ -38,6 +39,7 @@ export interface AppInfo {
   color: string
   platforms: string[]
   version?: string
+  soon?: boolean // non ancora pubblicata: niente store, informativa quando ci sarà
   features: { title: string; text: string }[]
   stores: Store[]
   notes: string[]
@@ -190,6 +192,32 @@ export const apps: AppInfo[] = [
       { label: 'App Store', href: 'https://apps.apple.com/it/app/spese-immobili/id6833086268', external: true },
       { label: "Apri l'app web", href: 'https://estate-expense-manager.web.app', external: true },
     ],
+  },
+  {
+    slug: 'eldercare',
+    name: 'ElderCare',
+    title: "ElderCare: Documenti e Spese",
+    summary: "Documenti, spese, scadenze e farmaci di una persona anziana, in ordine per i familiari che se ne occupano.",
+    lead: "Tieni in ordine documenti, spese, scadenze e farmaci di un familiare anziano, su iPhone, iPad e Mac.",
+    icon: eldercareIcon,
+    color: '#d6324f',
+    platforms: ['iOS', 'iPadOS', 'macOS'],
+    soon: true,
+    features: [
+      { title: "Documenti in ordine", text: "Scansiona, fotografa o importa: il testo è letto sul dispositivo e propone importo, data e fornitore. Poi si cerca dentro i documenti." },
+      { title: "Spese ed entrate", text: "Totali di mese e anno, importazione dell’estratto conto in CSV, rendiconto in PDF e spese sanitarie per il 730." },
+      { title: "Scadenze e farmaci", text: "Calendario e promemoria, scorte dei farmaci con la stima di quando finiscono e il rinnovo delle ricette." },
+      { title: "Messaggio al medico", text: "La richiesta di ricetta è già scritta: la rileggi e la invii." },
+      { title: "Sui tuoi dispositivi", text: "Sincronizzazione con il tuo iCloud, senza server di terzi." },
+    ],
+    stores: [],
+    notes: [
+      "In arrivo su App Store per iPhone, iPad e Mac, con iOS 26, iPadOS 26 o macOS 26.",
+      "Condivisione in famiglia, report e domande sui propri dati faranno parte di ElderCare Pro.",
+      "Nota: ElderCare non fornisce consigli medici, fiscali o legali.",
+    ],
+    privacy: [],
+    homeLinks: [],
   },
 ]
 

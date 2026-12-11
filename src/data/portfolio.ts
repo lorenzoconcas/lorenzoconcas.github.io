@@ -49,8 +49,8 @@ const it = {
   talk: 'Parliamone',
   allApps: 'Tutte le app',
   allProjects: 'Tutti i progetti',
-  appsPage: { title: 'Le mie app', lead: 'App per iPhone, iPad, Mac, Apple TV, Android e web.', filter: 'Filtra per piattaforma', all: 'Tutte' },
-  projectsPage: { title: 'Progetti', lead: 'Il codice che pubblico: librerie, strumenti, integrazioni e qualche esperimento.' },
+  appsPage: { title: 'Le mie app', lead: 'App per iPhone, iPad, Mac, Apple TV, Android e web.', filter: 'Filtra per piattaforma', all: 'Tutte', search: 'Cerca un’app', empty: 'Nessuna app trovata.' },
+  projectsPage: { title: 'Progetti', lead: 'Il codice che pubblico: librerie, strumenti, integrazioni e qualche esperimento.', search: 'Cerca per nome o linguaggio', empty: 'Nessun progetto trovato.' },
 }
 
 const en: typeof it = {
@@ -102,8 +102,8 @@ const en: typeof it = {
   talk: 'Let’s talk',
   allApps: 'All apps',
   allProjects: 'All projects',
-  appsPage: { title: 'My apps', lead: 'Apps for iPhone, iPad, Mac, Apple TV, Android and the web.', filter: 'Filter by platform', all: 'All' },
-  projectsPage: { title: 'Projects', lead: 'The code I publish: libraries, tools, integrations and a few experiments.' },
+  appsPage: { title: 'My apps', lead: 'Apps for iPhone, iPad, Mac, Apple TV, Android and the web.', filter: 'Filter by platform', all: 'All', search: 'Search apps', empty: 'No apps found.' },
+  projectsPage: { title: 'Projects', lead: 'The code I publish: libraries, tools, integrations and a few experiments.', search: 'Search by name or language', empty: 'No projects found.' },
 }
 
 export const portfolio = (lang: string) => (lang === 'it' ? it : en)

@@ -13,6 +13,12 @@ export const ui = {
   'platform.androidSoon': 'Android in arrivo',
   'project.code': 'Codice',
   'project.site': 'Sito',
+  'app.features': 'Cosa fa',
+  'app.notes': 'Note e crediti',
+  'app.screens': 'Schermate di {name}',
+  'app.prev': 'Schermate precedenti',
+  'app.next': 'Schermate successive',
+  'app.soon': 'In arrivo',
   'app.back': 'Tutte le app',
   'app.version': 'Versione {v}',
   'app.privacyHeading': 'Privacy Policy',
@@ -62,7 +68,7 @@ export interface AppText {
   features: { title: string; text: string }[]
   notes: string[]
 }
-export type AppSlug = 'travelbuddy' | 'minitv' | 'racemap' | 'curalink' | 'spese-immobili'
+export type AppSlug = 'travelbuddy' | 'minitv' | 'racemap' | 'curalink' | 'spese-immobili' | 'eldercare'
 export type ProjectKey =
   | 'HSB'
   | 'GeniaLogic'
