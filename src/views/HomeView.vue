@@ -1,84 +1,108 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useLocalizedHead } from '../i18n/head'
 import { useI18n } from '../i18n'
-import { Mail, Sparkles } from 'lucide-vue-next'
-import AppCard from '../components/AppCard.vue'
-import ProjectCard from '../components/ProjectCard.vue'
-import { projects } from '../data/projects'
-import { apps, CONTACT_EMAIL } from '../data/apps'
+import CaseStudy from '../components/CaseStudy.vue'
+import { apps, bySlug, CONTACT_EMAIL } from '../data/apps'
+import { projects, repoUrl } from '../data/projects'
+import { portfolio } from '../data/portfolio'
+import avatar from '../assets/avatar.png'
 
-const { t } = useI18n()
-useLocalizedHead(() => ({ title: t('home.title'), ogTitle: t('home.ogTitle'), description: t('home.desc') }))
+const { lang, to, app: appI18n, project: projectI18n } = useI18n()
+const p = computed(() => portfolio(lang.value))
+useLocalizedHead(() => ({ title: p.value.title, description: p.value.desc }))
 
-// filtro per piattaforma (iOS / macOS / Android / Web)
-const filters = [
-  { key: 'all', label: '', re: /./ },
-  { key: 'ios', label: 'iOS', re: /ios|ipados|apple watch/i },
-  { key: 'mac', label: 'macOS', re: /macos/i },
-  { key: 'android', label: 'Android', re: /^android$/i },
-  { key: 'web', label: 'Web', re: /^web$/i },
-]
-const active = ref('all')
-const shown = computed(() => {
-  const f = filters.find((x) => x.key === active.value)!
-  return apps.filter((a) => a.platforms.some((p) => f.re.test(p)))
-})
-const codeLead = computed(() =>
-  t('home.codeLead', { link: '<a href="https://github.com/lorenzoconcas" target="_blank" rel="noopener">GitHub</a>' }),
+const travelbuddy = bySlug('travelbuddy')
+const minitv = bySlug('minitv')
+const storeUrl = (slug: string) => bySlug(slug).stores.find((s) => s.kind === 'ios')!.href
+
+const otherApps = computed(() =>
+  apps
+    .filter((a) => !['travelbuddy', 'minitv'].includes(a.slug))
+    .map((a) => ({
+      ...a,
+      summary: appI18n(a.slug as never)?.summary ?? a.summary,
+      devices: a.platforms.filter((x) => !x.startsWith('Android in')).join(', '),
+    })),
 )
-const pill = 'cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-all'
+const rows = ['HSB', 'GeniaLogic', 'typed-linq', 'HA-PrezziCarburante'].map((repo) => projects.find((x) => x.repo === repo)!)
+
+const wrap = 'mx-auto max-w-6xl px-6'
+const h2 = 'mb-8 mt-0 font-display text-3xl font-semibold leading-tight sm:text-4xl'
+const button = 'inline-flex min-h-12 items-center rounded-full border border-fg px-6 font-semibold no-underline'
 </script>
 
 <template>
-  <section class="hero-grid relative overflow-hidden pb-12 pt-28 sm:pb-16 sm:pt-36">
-    <div class="pointer-events-none absolute left-1/2 top-12 h-64 w-[32rem] -translate-x-1/2 rounded-full bg-indigo-500/10 blur-3xl dark:bg-indigo-500/15" />
-    <div class="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-      <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold text-muted shadow-sm">
-        <Sparkles class="size-3.5 text-indigo-500" />
-        <span>{{ t('home.badge') }}</span>
-      </div>
-      <h1 class="mb-5 font-display text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
-        {{ t('home.heroA') }} <span class="bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-500 bg-clip-text text-transparent dark:from-indigo-400 dark:via-violet-400 dark:to-indigo-300">{{ t('home.heroB') }}</span>
-      </h1>
-      <p class="mx-auto max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-        {{ t('home.lead') }}
-      </p>
+  <section :class="wrap" class="pb-28 pt-40">
+    <h1 class="m-0 max-w-[940px] font-display text-[clamp(40px,6.4vw,76px)] font-semibold leading-[1.04] tracking-tight">{{ p.hero }}</h1>
+    <p class="mb-9 mt-8 max-w-[600px] text-lg text-muted">{{ p.lead }}</p>
+    <div class="flex flex-wrap gap-3">
+      <a href="#lavori" :class="button" class="bg-fg !text-bg">{{ p.seeWork }}</a>
+      <a href="#contatti" :class="button" class="!text-fg">{{ p.write }}</a>
     </div>
   </section>
 
-  <section id="app" class="py-10 sm:py-14">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mb-10 flex flex-col items-center justify-between gap-4 sm:flex-row">
-        <div class="flex flex-wrap items-center justify-center gap-2 sm:justify-start" role="group" :aria-label="t('home.filterGroup')">
-          <button v-for="f in filters" :key="f.key" type="button" :aria-pressed="active === f.key" :class="[pill, active === f.key
-            ? 'bg-slate-900 text-white shadow-sm dark:bg-white dark:text-slate-950'
-            : 'border border-line bg-surface text-muted hover:border-indigo-400']" @click="active = f.key">{{ f.key === 'all' ? t('home.filterAll') : f.label }}</button>
-        </div>
-        <div class="text-xs font-medium text-muted">{{ shown.length === 1 ? t('home.count1') : t('home.countN', { n: shown.length }) }}</div>
-      </div>
+  <section id="lavori" :class="wrap" class="pb-16">
+    <h2 :class="h2">{{ p.workTitle }}</h2>
+    <CaseStudy name="TravelBuddy" :icon="travelbuddy.icon" :text="p.cases.travelbuddy"
+      :shots="[{ file: 'travelbuddy-1', shape: 'phone' }, { file: 'travelbuddy-2', shape: 'phone' }]"
+      :page="to('/travelbuddy')" :link="{ label: p.onStore, href: storeUrl('travelbuddy') }" />
+    <CaseStudy name="MiniTV" :icon="minitv.icon" :text="p.cases.minitv"
+      :shots="[{ file: 'minitv-1', shape: 'wide' }, { file: 'minitv-2', shape: 'small' }]"
+      :page="to('/minitv')" :link="{ label: p.onStore, href: storeUrl('minitv') }" />
+    <CaseStudy name="Samsung M2020 Printer App" :text="p.cases.printer" :shots="[{ file: 'printer-1', shape: 'diagram' }]"
+      :link="{ label: p.onGithub, href: 'https://github.com/lorenzoconcas/samsung-m2020-printer-app' }" />
+  </section>
 
-      <div class="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2">
-        <AppCard v-for="a in shown" :key="a.slug" :app="a" />
-      </div>
+  <section id="app" :class="wrap" class="pb-24">
+    <h2 :class="h2">{{ p.otherApps }}</h2>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-5">
+      <RouterLink v-for="a in otherApps" :key="a.slug" :to="to(`/${a.slug}`)"
+        class="flex flex-col gap-3 rounded-2xl border border-transparent bg-surface p-6 !text-fg no-underline transition-colors hover:border-fg">
+        <img :src="a.icon" alt="" width="56" height="56" class="size-14 rounded-[14px]" />
+        <span class="font-display text-xl font-semibold">{{ a.name }}</span>
+        <span class="text-[15px] text-muted">{{ a.summary }}</span>
+        <span class="mt-auto text-[13px] text-muted">{{ a.devices }}</span>
+      </RouterLink>
+    </div>
+  </section>
 
-      <div id="codice" class="mt-20">
-        <h2 class="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{{ t('home.codeTitle') }}</h2>
-        <p class="mb-8 mt-2 max-w-2xl text-sm text-muted sm:text-base" v-html="codeLead" />
-        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <ProjectCard v-for="p in projects" :key="p.repo" :project="p" />
-        </div>
-      </div>
+  <section id="codice" :class="wrap" class="pb-24">
+    <h2 :class="h2">{{ p.openSource }}</h2>
+    <a v-for="r in rows" :key="r.repo" :href="r.site ?? repoUrl(r)" target="_blank" rel="noopener"
+      class="flex flex-wrap items-baseline gap-x-6 gap-y-1.5 border-t border-line py-4.5 !text-fg no-underline hover:bg-surface">
+      <span class="basis-56 font-display text-lg font-semibold">{{ r.name }}</span>
+      <span class="flex-[1_1_300px] text-[15px] text-muted">{{ projectI18n(r.repo as never) ?? r.description }}</span>
+      <span class="text-sm text-muted">{{ r.language }}</span>
+    </a>
+    <a href="https://github.com/lorenzoconcas" target="_blank" rel="noopener" class="mt-3 inline-flex min-h-11 items-center font-semibold">{{ p.allGithub }}</a>
+  </section>
 
-      <div id="contatti" class="mt-16 flex flex-col items-start gap-4 rounded-3xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-        <div>
-          <h2 class="font-display text-xl font-bold">{{ t('home.contactsTitle') }}</h2>
-          <p class="mt-1 text-sm text-muted">{{ t('home.contactsLead') }}</p>
-        </div>
-        <a :href="`mailto:${CONTACT_EMAIL}`" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold !text-white no-underline shadow-md shadow-indigo-600/20 transition-all hover:bg-indigo-700">
-          <Mail class="size-4" />{{ CONTACT_EMAIL }}
-        </a>
+  <section id="io" class="bg-surface">
+    <div :class="wrap" class="flex flex-wrap gap-12 py-24">
+      <div class="min-w-0 flex-[1_1_360px]">
+        <h2 :class="h2">{{ p.aboutTitle }}</h2>
+        <img :src="avatar" alt="Lorenzo Concas" width="160" height="160" class="size-40 rounded-full object-cover" />
+        <p class="text-[17px] text-muted">{{ p.about }}</p>
       </div>
+      <div class="min-w-0 flex-[1_1_440px]">
+        <template v-for="block in [{ title: p.howTitle, rows: p.how }, { title: p.toolsTitle, rows: p.tools }]" :key="block.title">
+          <h3 class="mb-5 mt-0 font-display text-[22px] font-semibold">{{ block.title }}</h3>
+          <dl class="mb-11 mt-0">
+            <div v-for="[k, v] in block.rows" :key="k" class="flex flex-wrap gap-x-4 gap-y-1 border-t border-line py-3">
+              <dt class="w-24 text-sm font-semibold">{{ k }}</dt>
+              <dd class="m-0 flex-[1_1_240px] text-[15px] text-muted">{{ v }}</dd>
+            </div>
+          </dl>
+        </template>
+      </div>
+    </div>
+  </section>
+
+  <section id="contatti" class="bg-[#111318] text-white dark:bg-black">
+    <div :class="wrap" class="py-24">
+      <h2 :class="h2">{{ p.talk }}</h2>
+      <a :href="`mailto:${CONTACT_EMAIL}`" class="inline-flex min-h-12 items-center font-display text-[clamp(22px,4vw,40px)] !text-white [overflow-wrap:anywhere]">{{ CONTACT_EMAIL }}</a>
     </div>
   </section>
 </template>

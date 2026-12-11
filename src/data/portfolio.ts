@@ -1,0 +1,118 @@
+// Testi della home. Italiano e inglese: le altre lingue usano l'inglese.
+// I testi tra [parentesi quadre] sono ancora da scrivere.
+
+const it = {
+  title: 'Lorenzo Concas – Sviluppatore full-stack',
+  desc: 'Portfolio di Lorenzo Concas: app per Apple e Android, sistemi e progetti open source.',
+  nav: { work: 'Lavori', apps: 'App', code: 'Codice', about: 'Su di me', contact: 'Contatti' },
+  hero: 'Sviluppo app e sistemi, dall’iPhone alla stampante di casa.',
+  lead: 'Sono Lorenzo, sviluppatore full-stack. Mi occupo di applicazioni real-time, editor e integrazioni con l’hardware, e pubblico le mie app per Apple e Android.',
+  seeWork: 'Guarda i lavori',
+  write: 'Scrivimi',
+  workTitle: 'Lavori scelti',
+  labels: { problem: 'Problema', choices: 'Scelte', result: 'Risultato' },
+  more: 'Scopri {name}',
+  onStore: 'App Store',
+  onGithub: 'Leggi il codice su GitHub',
+  screen: 'Schermata in arrivo',
+  cases: {
+    travelbuddy: {
+      claim: 'Un viaggio intero in tasca, anche senza rete.',
+      meta: 'iPhone e iPad',
+      problem: 'Biglietti, documenti e programma sparsi tra mail, foto e Wallet.',
+      choices: 'Il testo dei documenti è letto sul dispositivo e si può cercare. Senza account e senza pubblicità.',
+      result: 'Su App Store, gratis fino a 3 viaggi, Pro con acquisto unico.',
+    },
+    minitv: {
+      claim: 'Un solo player, cinque piattaforme.',
+      meta: 'iOS, iPadOS, macOS, tvOS, Android',
+      problem: 'Guardare le proprie playlist senza un’interfaccia confusa.',
+      choices: 'Player di sistema con VLC come alternativa automatica su Apple; ExoPlayer, PiP e Google Cast su Android.',
+      result: 'Su App Store e come APK.',
+    },
+    printer: {
+      claim: 'Ridare AirPrint a una stampante solo USB.',
+      meta: 'C · macOS e Linux arm64',
+      problem: '[COSA NON FUNZIONAVA CON QUESTA STAMPANTE]',
+      choices: 'Una Printer Application IPP/AirPrint scritta in C. [LA DECISIONE TECNICA PIÙ INTERESSANTE]',
+      result: '[COSA SI PUÒ FARE ORA, SU QUALI MACCHINE]',
+    },
+  },
+  otherApps: 'Altre app',
+  openSource: 'Open source',
+  allGithub: 'Tutto il resto su GitHub',
+  aboutTitle: 'Su di me',
+  about: '[IL TUO PERCORSO: studi, lavoro attuale, da quanto sviluppi. Tre o quattro frasi.]',
+  howTitle: 'Come lavoro',
+  how: [
+    ['Semplicità', 'Semplice, ma non ingenuo: niente astrazioni inutili.'],
+    ['Controllo', 'Preferisco sapere cosa succede, più che affidarmi alla magia.'],
+    ['Uso reale', 'L’interfaccia deve riflettere come viene usata davvero.'],
+  ],
+  toolsTitle: 'Strumenti',
+  tools: [
+    ['Interfacce', 'Vue, TypeScript, Tailwind CSS'],
+    ['Backend', 'Node.js, NestJS, Fastify, WebSocket'],
+    ['Sistemi', 'Linux, Docker, MQTT, hardware seriale'],
+  ],
+  talk: 'Parliamone',
+}
+
+const en: typeof it = {
+  title: 'Lorenzo Concas – Full-stack developer',
+  desc: 'Lorenzo Concas’s portfolio: apps for Apple and Android, systems and open source projects.',
+  nav: { work: 'Work', apps: 'Apps', code: 'Code', about: 'About', contact: 'Contact' },
+  hero: 'I build apps and systems, from the iPhone to the printer at home.',
+  lead: 'I’m Lorenzo, a full-stack developer. I work on real-time applications, editors and hardware integrations, and I publish my own apps for Apple and Android.',
+  seeWork: 'See my work',
+  write: 'Write to me',
+  workTitle: 'Selected work',
+  labels: { problem: 'Problem', choices: 'Choices', result: 'Result' },
+  more: 'Discover {name}',
+  onStore: 'App Store',
+  onGithub: 'Read the code on GitHub',
+  screen: 'Screenshot coming soon',
+  cases: {
+    travelbuddy: {
+      claim: 'A whole trip in your pocket, even offline.',
+      meta: 'iPhone and iPad',
+      problem: 'Tickets, documents and plans scattered across email, photos and Wallet.',
+      choices: 'Document text is read on the device and is searchable. No account, no ads.',
+      result: 'On the App Store, free for up to 3 trips, Pro as a one-time purchase.',
+    },
+    minitv: {
+      claim: 'One player, five platforms.',
+      meta: 'iOS, iPadOS, macOS, tvOS, Android',
+      problem: 'Watching your own playlists without a cluttered interface.',
+      choices: 'System player with VLC as automatic fallback on Apple; ExoPlayer, PiP and Google Cast on Android.',
+      result: 'On the App Store and as an APK.',
+    },
+    printer: {
+      claim: 'Bringing AirPrint to a USB-only printer.',
+      meta: 'C · macOS and Linux arm64',
+      problem: '[WHAT DID NOT WORK WITH THIS PRINTER]',
+      choices: 'An IPP/AirPrint Printer Application written in C. [THE MOST INTERESTING TECHNICAL DECISION]',
+      result: '[WHAT IS POSSIBLE NOW, ON WHICH MACHINES]',
+    },
+  },
+  otherApps: 'Other apps',
+  openSource: 'Open source',
+  allGithub: 'Everything else on GitHub',
+  aboutTitle: 'About me',
+  about: '[YOUR BACKGROUND: studies, current job, how long you have been developing. Three or four sentences.]',
+  howTitle: 'How I work',
+  how: [
+    ['Simplicity', 'Simple, but not naive: no needless abstractions.'],
+    ['Control', 'I’d rather know what happens than rely on magic.'],
+    ['Real use', 'The interface must reflect how it is actually used.'],
+  ],
+  toolsTitle: 'Tools',
+  tools: [
+    ['Interfaces', 'Vue, TypeScript, Tailwind CSS'],
+    ['Backend', 'Node.js, NestJS, Fastify, WebSocket'],
+    ['Systems', 'Linux, Docker, MQTT, serial hardware'],
+  ],
+  talk: 'Let’s talk',
+}
+
+export const portfolio = (lang: string) => (lang === 'it' ? it : en)

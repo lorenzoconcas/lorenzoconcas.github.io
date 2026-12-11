@@ -1,13 +1,13 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
-@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/space-grotesk";
 
 /* tema scuro controllato dalla classe .dark su <html> (vedi index.html) */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
   --color-bg: var(--bg);
   --color-fg: var(--text);
   --color-muted: var(--muted);
@@ -19,25 +19,25 @@
 
 :root {
   color-scheme: light;
-  --bg: #f8fafc;
-  --text: #0f172a;
-  --muted: #475569;
-  --accent: #4f46e5;
+  --bg: #f4f5f7;
+  --text: #111318;
+  --muted: #454b57;
+  --accent: #1f3fbf;
   --surface: #ffffff;
-  --surface-2: #f1f5f9;
-  --border: rgb(226 232 240 / 0.9);
-  --code: #f1f5f9;
+  --surface-2: #e4e7ec;
+  --border: #d9dde3;
+  --code: #e9ebef;
 }
 .dark {
   color-scheme: dark;
-  --bg: #020617;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --accent: #818cf8;
-  --surface: #0f172a;
-  --surface-2: rgb(30 41 59 / 0.5);
-  --border: #1e293b;
-  --code: #0b1224;
+  --bg: #0e1014;
+  --text: #eef0f3;
+  --muted: #a9b0bc;
+  --accent: #8ea2ff;
+  --surface: #171a20;
+  --surface-2: #22262f;
+  --border: #2b303a;
+  --code: #0a0c0f;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
@@ -48,7 +48,7 @@ body {
   transition: background-color .3s, color .3s;
 }
 a { color: color-mix(in srgb, var(--accent) 85%, var(--text)); }
-::selection { background: #6366f1; color: #fff; }
+::selection { background: #1f3fbf; color: #fff; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
@@ -58,8 +58,6 @@ a { color: color-mix(in srgb, var(--accent) 85%, var(--text)); }
 ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, .6); }
 
 .glass-nav { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-.hero-grid { background-size: 36px 36px; background-image: radial-gradient(circle, rgba(99, 102, 241, .12) 1px, transparent 1px); }
-.dark .hero-grid { background-image: radial-gradient(circle, rgba(129, 140, 248, .14) 1px, transparent 1px); }
 
 /* testi delle informative (HTML importato) */
 .policy h3 { margin: 22px 0 6px; font-size: 1.05rem; font-weight: 650; font-family: var(--font-display); }
