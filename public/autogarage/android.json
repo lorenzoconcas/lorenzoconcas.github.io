@@ -1,10 +1,8 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
+  "versionCode": 3,
+  "versionName": "1.0.2",
   "apkUrl": "https://lorenzoconcas.it/autogarage/AutoGarage.apk",
   "notes": [
-    "Il gesto indietro torna alla pagina precedente invece di chiudere l’app.",
-    "Auto diesel: filtro antiparticolato e AdBlue, se l’auto li comunica.",
-    "«Chiusura» ora si chiama «Chiusura centralizzata»."
+    "In Altro, «Copia diagnostica»: l’elenco dei dati che la tua auto trasmette, senza posizione né numero di telaio."
   ]
 }
