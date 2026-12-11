@@ -1,9 +1,9 @@
 {
-  "versionCode": 4,
-  "versionName": "1.0.3",
+  "versionCode": 5,
+  "versionName": "1.0.4",
   "apkUrl": "https://lorenzoconcas.it/autogarage/AutoGarage.apk",
   "notes": [
-    "Le spie accese compaiono nella Home, accanto all’auto.",
-    "«Trovami» ora fa scegliere: solo lampeggio, oppure clacson e luci, anche più a lungo."
+    "Finestre e menu ridisegnati nello stile dell’app.",
+    "La sezione Diesel non compare più sulle ibride; in Altro → Carburante puoi sceglierlo tu."
   ]
 }

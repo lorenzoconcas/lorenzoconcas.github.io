@@ -205,7 +205,7 @@ export const apps: AppInfo[] = [
     icon: autogarageIcon,
     color: '#6b7a93',
     platforms: ['Android'],
-    version: '1.0.3',
+    version: '1.0.4',
     features: [
       { title: 'A colpo d’occhio', text: 'Autonomia, carburante e stato di chiusura, con schede rapide che scegli e riordini tu.' },
       { title: 'Comandi a distanza', text: 'Chiudi e apri le portiere, avvia il motore, regola il clima, fai suonare l’auto per ritrovarla.' },
