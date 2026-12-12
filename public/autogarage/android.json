@@ -1,9 +1,10 @@
 {
-  "versionCode": 10,
-  "versionName": "2.0.1",
+  "versionCode": 12,
+  "versionName": "3.0.0",
   "apkUrl": "https://lorenzoconcas.it/autogarage/AutoGarage.apk",
   "notes": [
-    "Ad auto spenta non compaiono più le spie di cinture e freno a mano.",
-    "Le auto non collegate hanno una pagina più pulita."
+    "Nuova pagina Diagnostica in «Altro», con un adattatore OBD Wi-Fi o Bluetooth LE.",
+    "Dati dal vivo: giri, velocità, temperature, tensione e altro.",
+    "Errori della centralina motore, con descrizione e cancellazione."
   ]
 }

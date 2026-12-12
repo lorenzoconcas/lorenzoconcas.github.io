@@ -209,7 +209,7 @@ export const apps: AppInfo[] = [
     icon: autogarageIcon,
     color: '#6b7a93',
     platforms: ['Android'],
-    version: '2.0.1',
+    version: '3.0.0',
     features: [
       { title: 'A colpo d’occhio', text: 'Autonomia, carburante e stato di chiusura, con schede rapide che scegli e riordini tu.' },
       { title: 'Comandi a distanza', text: 'Chiudi e apri le portiere, avvia il motore, regola il clima, fai suonare l’auto per ritrovarla.' },
@@ -217,6 +217,7 @@ export const apps: AppInfo[] = [
       { title: 'Dov’è parcheggiata', text: 'La posizione sulla mappa e le indicazioni per raggiungerla.' },
       { title: 'Il suo colore', text: 'Il tema segue la carrozzeria, chiaro o scuro. Puoi aggiungere più auto e più account.' },
       { title: 'In 3D', text: 'Per alcuni modelli si può scaricare l’auto in 3D: ruota, mostra pressioni, apre le portiere, accende fari e frecce.' },
+      { title: 'Diagnostica', text: 'Con un adattatore OBD Wi-Fi o Bluetooth LE: dati dal vivo ed errori della centralina motore.' },
       { title: 'Anche senza collegamento', text: 'Foto, chilometri, scadenze di assicurazione, bollo, revisione e tagliando, e rifornimenti.' },
       { title: 'Su un altro telefono', text: 'Account e auto passano da un telefono all’altro con un QR, sulla rete di casa.' },
       { title: 'Carburante e rifornimenti', text: 'I prezzi dei distributori vicini in Italia e il registro dei tuoi pieni, con spesa e consumo.' },
