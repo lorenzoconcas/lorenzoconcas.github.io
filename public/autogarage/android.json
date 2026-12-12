@@ -1,9 +1,11 @@
 {
-  "versionCode": 5,
-  "versionName": "1.0.4",
+  "versionCode": 7,
+  "versionName": "1.2.0",
   "apkUrl": "https://lorenzoconcas.it/autogarage/AutoGarage.apk",
   "notes": [
-    "Finestre e menu ridisegnati nello stile dell’app.",
-    "La sezione Diesel non compare più sulle ibride; in Altro → Carburante puoi sceglierlo tu."
+    "Arrivano le auto Fiat, Jeep, Alfa Romeo e le altre Stellantis (Uconnect).",
+    "Prezzi dei carburanti vicini all’auto o a te, e registro dei rifornimenti.",
+    "Modelli 3D da scaricare dalle Impostazioni, con pressioni e aperture sull’auto.",
+    "Impostazioni in una scheda propria e cambio veicolo scorrendo la foto."
   ]
 }

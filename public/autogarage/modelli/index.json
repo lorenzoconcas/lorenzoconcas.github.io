@@ -1,0 +1,22 @@
+[
+  {
+    "model": "kuga",
+    "file": "2022_ford_kuga_phev_st-line.glb",
+    "paint": [
+      "CarP",
+      "CarP_2"
+    ],
+    "credit": "Ddiaz Design, CC BY-NC-SA 4.0 (sketchfab.com/ddiaz-design)",
+    "size": 21579612
+  },
+  {
+    "model": "focus",
+    "file": "2022_ford_focus_st.glb",
+    "paint": [
+      "focusVehicle_Exterior_mm_ext1",
+      "misc_AO"
+    ],
+    "credit": "Ddiaz Design, CC BY-NC-SA 4.0 (sketchfab.com/ddiaz-design)",
+    "size": 6438520
+  }
+]
