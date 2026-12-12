@@ -1,10 +1,10 @@
 {
-  "versionCode": 8,
-  "versionName": "1.2.1",
+  "versionCode": 9,
+  "versionName": "2.0.0",
   "apkUrl": "https://lorenzoconcas.it/autogarage/AutoGarage.apk",
   "notes": [
-    "L’auto 3D esce in retromarcia e rientra mentre si aggiornano i dati, con le ruote che girano.",
-    "Frecce e fari quando chiudi, apri o accendi l’auto.",
-    "Si può scegliere tra foto e modello 3D. Mappa a tutta pagina."
+    "Auto anche senza collegamento: dati a mano, foto, scadenze e rifornimenti.",
+    "Passa account e auto a un altro telefono con un QR.",
+    "Sul modello 3D: portiere che si aprono, luci sui fari veri, frecce e un giro di prova."
   ]
 }
