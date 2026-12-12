@@ -1,11 +1,10 @@
 {
-  "versionCode": 7,
-  "versionName": "1.2.0",
+  "versionCode": 8,
+  "versionName": "1.2.1",
   "apkUrl": "https://lorenzoconcas.it/autogarage/AutoGarage.apk",
   "notes": [
-    "Arrivano le auto Fiat, Jeep, Alfa Romeo e le altre Stellantis (Uconnect).",
-    "Prezzi dei carburanti vicini all’auto o a te, e registro dei rifornimenti.",
-    "Modelli 3D da scaricare dalle Impostazioni, con pressioni e aperture sull’auto.",
-    "Impostazioni in una scheda propria e cambio veicolo scorrendo la foto."
+    "L’auto 3D esce in retromarcia e rientra mentre si aggiornano i dati, con le ruote che girano.",
+    "Frecce e fari quando chiudi, apri o accendi l’auto.",
+    "Si può scegliere tra foto e modello 3D. Mappa a tutta pagina."
   ]
 }
