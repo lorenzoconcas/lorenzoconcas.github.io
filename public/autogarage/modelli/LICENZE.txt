@@ -1,4 +1,6 @@
-Modelli 3D di Ddiaz Design (https://sketchfab.com/ddiaz-design), non modificati.
+Modelli 3D di Ddiaz Design (https://sketchfab.com/ddiaz-design), modificati da Lorenzo Concas:
+ruote e pinze dei freni separate dalla carrozzeria per poterle muovere. Le versioni modificate
+sono distribuite con la stessa licenza.
 Licenza Creative Commons Attribuzione - Non commerciale - Condividi allo stesso modo 4.0
 https://creativecommons.org/licenses/by-nc-sa/4.0/
 

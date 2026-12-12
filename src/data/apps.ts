@@ -225,7 +225,7 @@ export const apps: AppInfo[] = [
       'Usa servizi dei costruttori non documentati: può smettere di funzionare in qualsiasi momento e l’uso è a tuo rischio, anche per il tuo account. Serve un’auto collegata a un account FordPass o Uconnect; le funzioni dipendono dal modello.',
       'Si installa dal file APK (non è sul Play Store), su telefoni Android a 64 bit: consenti l’installazione da questa fonte quando Android lo chiede. L’app segnala le nuove versioni.',
       'La comunicazione con Ford deriva dal progetto ha-fordpass di marq24 (licenza Apache 2.0), quella con Uconnect da py-uconnect (licenza MIT). Mappe © OpenStreetMap.',
-      'Modelli 3D di Ddiaz Design (sketchfab.com/ddiaz-design), licenza CC BY-NC-SA 4.0.',
+      'Modelli 3D di Ddiaz Design (sketchfab.com/ddiaz-design), con le ruote separate, licenza CC BY-NC-SA 4.0.',
     ],
     privacy: [
       { lang: 'it', label: 'Italiano', heading: 'Informativa sulla privacy', html: autogaragePrivacyIt },

@@ -6,8 +6,18 @@
       "CarP",
       "CarP_2"
     ],
-    "credit": "Ddiaz Design, CC BY-NC-SA 4.0 (sketchfab.com/ddiaz-design)",
-    "size": 21579612
+    "credit": "Ddiaz Design, CC BY-NC-SA 4.0 (sketchfab.com/ddiaz-design), ruote separate da Lorenzo Concas",
+    "size": 20482980,
+    "head": [
+      0.33,
+      0.035,
+      0.41
+    ],
+    "tail": [
+      0.31,
+      0.135,
+      -0.45
+    ]
   },
   {
     "model": "focus",
@@ -16,7 +26,17 @@
       "focusVehicle_Exterior_mm_ext1",
       "misc_AO"
     ],
-    "credit": "Ddiaz Design, CC BY-NC-SA 4.0 (sketchfab.com/ddiaz-design)",
-    "size": 6438520
+    "credit": "Ddiaz Design, CC BY-NC-SA 4.0 (sketchfab.com/ddiaz-design), ruote separate da Lorenzo Concas",
+    "size": 5775772,
+    "head": [
+      0.334,
+      -0.005,
+      0.43
+    ],
+    "tail": [
+      0.329,
+      0.11,
+      -0.45
+    ]
   }
 ]
