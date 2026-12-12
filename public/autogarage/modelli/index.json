@@ -6,8 +6,8 @@
       "CarP",
       "CarP_2"
     ],
-    "credit": "Ddiaz Design, CC BY-NC-SA 4.0 (sketchfab.com/ddiaz-design), ruote e luci separate da Lorenzo Concas",
-    "size": 20483732,
+    "credit": "Ddiaz Design, CC BY-NC-SA 4.0 (sketchfab.com/ddiaz-design), ruote, luci e portiere separate da Lorenzo Concas",
+    "size": 20754208,
     "head": [
       0.33,
       0.035,
@@ -26,8 +26,8 @@
       "focusVehicle_Exterior_mm_ext1",
       "misc_AO"
     ],
-    "credit": "Ddiaz Design, CC BY-NC-SA 4.0 (sketchfab.com/ddiaz-design), ruote e luci separate da Lorenzo Concas",
-    "size": 5779820,
+    "credit": "Ddiaz Design, CC BY-NC-SA 4.0 (sketchfab.com/ddiaz-design), ruote, luci e portiere separate da Lorenzo Concas",
+    "size": 6075624,
     "head": [
       0.334,
       -0.005,
@@ -38,5 +38,24 @@
       0.11,
       -0.45
     ]
+  },
+  {
+    "model": "208",
+    "file": "peugeot_208.glb",
+    "paint": [
+      "body"
+    ],
+    "credit": "Nieve5677, CC BY 4.0 (sketchfab.com/3d-models/peugeot-208-909d042ab91a44a4bb0da66b7417bf9a), alleggerito, senza targa, ruote, luci e portiere separate da Lorenzo Concas",
+    "size": 18270600
+  },
+  {
+    "model": "#",
+    "locked": "avenger",
+    "file": "jeep_avenger.lock",
+    "paint": [
+      "CarPaint"
+    ],
+    "credit": "Zifir3D (BlendKit, licenza Royalty Free)",
+    "size": 7199844
   }
 ]

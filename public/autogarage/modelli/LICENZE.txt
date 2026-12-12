@@ -1,6 +1,7 @@
 Modelli 3D di Ddiaz Design (https://sketchfab.com/ddiaz-design), modificati da Lorenzo Concas:
 ruote e pinze dei freni separate dalla carrozzeria per poterle muovere,
-fari, fanali e LED di posizione separati in materiali propri per poterli accendere. Le versioni modificate
+fari, fanali e LED di posizione separati in materiali propri per poterli accendere,
+portiere ritagliate per poterle aprire. Le versioni modificate
 sono distribuite con la stessa licenza.
 Licenza Creative Commons Attribuzione - Non commerciale - Condividi allo stesso modo 4.0
 https://creativecommons.org/licenses/by-nc-sa/4.0/
@@ -12,3 +13,17 @@ https://creativecommons.org/licenses/by-nc-sa/4.0/
 2022_ford_focus_st.glb
   "2022 Ford Focus ST"
   https://sketchfab.com/3d-models/2022-ford-focus-st-ddf810d2f4154fd4a4515ec5cb915a36
+
+---
+
+peugeot_208.glb
+  "Peugeot 208" di Nieve5677
+  https://sketchfab.com/3d-models/peugeot-208-909d042ab91a44a4bb0da66b7417bf9a
+  Licenza Creative Commons Attribuzione 4.0: https://creativecommons.org/licenses/by/4.0/
+  Modificato da Lorenzo Concas: alleggerito, targa tolta, ruote, luci e portiere separate.
+
+---
+
+jeep_avenger.lock
+  "Jeep Avenger" di Zifir3D, da BlendKit, licenza Royalty Free (https://www.blendkit.com/docs/licenses/).
+  Non è coperto dalle licenze qui sopra, non si può ridistribuire: serve solo all'interno di AutoGarage.
