@@ -1,9 +1,12 @@
 {
-  "versionCode": 14,
-  "versionName": "3.1.0",
+  "versionCode": 16,
+  "versionName": "3.3.0",
   "apkUrl": "https://lorenzoconcas.it/autogarage/AutoGarage.apk",
   "notes": [
-    "Diagnostica: nuova card per il filtro antiparticolato, con la previsione della prossima rigenerazione se l’auto la permette.",
-    "Se l’auto non risponde subito, l’app prova i protocolli uno per uno."
+    "Impostazioni riorganizzate: cinque voci, e una pagina per ogni veicolo.",
+    "L’adattatore OBD resta collegato in tutta l’app, con la striscia in alto e i dati dal vivo in Home.",
+    "Grafici dei dati dal vivo, finché dura il collegamento.",
+    "Home: tasti, rifornimento e schede si scelgono e si riordinano.",
+    "La foto dell’auto compare sulla mappa."
   ]
 }
