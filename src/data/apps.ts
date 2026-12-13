@@ -209,9 +209,10 @@ export const apps: AppInfo[] = [
     icon: autogarageIcon,
     color: '#6b7a93',
     platforms: ['Android'],
-    version: '3.3.0',
+    version: '3.4.0',
     features: [
       { title: 'A colpo d’occhio', text: 'Autonomia, carburante e stato di chiusura, con tasti e schede che scegli e riordini tu.' },
+      { title: 'Widget', text: 'Sulla schermata Home: stato dell’auto, comandi a distanza e dati dell’adattatore OBD, per l’auto che scegli.' },
       { title: 'Comandi a distanza', text: 'Chiudi e apri le portiere, avvia il motore, regola il clima, fai suonare l’auto per ritrovarla.' },
       { title: 'Stato del veicolo', text: 'Pressione delle gomme, olio, temperature, spie e chilometri, se l’auto li comunica.' },
       { title: 'Dov’è parcheggiata', text: 'La posizione sulla mappa e le indicazioni per raggiungerla.' },

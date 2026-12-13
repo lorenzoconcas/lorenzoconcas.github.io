@@ -1,12 +1,11 @@
 {
-  "versionCode": 16,
-  "versionName": "3.3.0",
+  "versionCode": 19,
+  "versionName": "3.4.0",
   "apkUrl": "https://lorenzoconcas.it/autogarage/AutoGarage.apk",
   "notes": [
-    "Impostazioni riorganizzate: cinque voci, e una pagina per ogni veicolo.",
-    "L’adattatore OBD resta collegato in tutta l’app, con la striscia in alto e i dati dal vivo in Home.",
-    "Grafici dei dati dal vivo, finché dura il collegamento.",
-    "Home: tasti, rifornimento e schede si scelgono e si riordinano.",
-    "La foto dell’auto compare sulla mappa."
+    "Widget: stato dell’auto, comandi a distanza e i due insieme, ognuno con l’auto che scegli.",
+    "I comandi dal widget partono senza aprire l’app; Apri e Avvia chiedono un secondo tocco.",
+    "Widget «Diagnostica» con i dati dell’adattatore OBD che scegli.",
+    "«Continua in background» in Diagnostica: la lettura prosegue fuori dall’app, con una notifica."
   ]
 }
