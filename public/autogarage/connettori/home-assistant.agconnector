@@ -1,0 +1,1001 @@
+{
+  "schemaVersion": 1,
+  "id": "home-assistant",
+  "name": "Home Assistant",
+  "brand": "homeassistant",
+  "version": "1.0.0",
+  "author": "AutoGarage",
+  "description": "La tua istanza di Home Assistant. Si compilano solo le entità che ci sono.",
+  "hosts": {
+    "auth": [
+      "{{settings.server}}"
+    ],
+    "data": [
+      "{{settings.server}}"
+    ]
+  },
+  "settings": [
+    {
+      "id": "server",
+      "label": "Indirizzo di Home Assistant",
+      "type": "server"
+    },
+    {
+      "id": "token",
+      "label": "Token di accesso di lunga durata",
+      "type": "secret"
+    },
+    {
+      "id": "odometer",
+      "label": "Contachilometri (sensor)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "id": "fuel",
+      "label": "Carburante in % (sensor)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "id": "range",
+      "label": "Autonomia (sensor)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "id": "battery",
+      "label": "Batteria di trazione in % (sensor)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "id": "charging",
+      "label": "In carica (binary_sensor)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "id": "lock",
+      "label": "Chiusura (lock)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "id": "windows",
+      "label": "Finestrini aperti (binary_sensor)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "id": "doors",
+      "label": "Portiere aperte (binary_sensor)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "id": "position",
+      "label": "Posizione (device_tracker)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "id": "tireFrontLeft",
+      "label": "Pressione ant. sinistra (sensor)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "id": "tireFrontRight",
+      "label": "Pressione ant. destra (sensor)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "id": "tireRearLeft",
+      "label": "Pressione post. sinistra (sensor)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "id": "tireRearRight",
+      "label": "Pressione post. destra (sensor)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "id": "voltage",
+      "label": "Batteria 12 V in volt (sensor)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "id": "outside",
+      "label": "Temperatura esterna (sensor)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "id": "start",
+      "label": "Avvio (switch o button)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "id": "stop",
+      "label": "Arresto (switch o button)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "id": "horn",
+      "label": "Clacson (button o switch)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "id": "wake",
+      "label": "Aggiorna dall’auto (button)",
+      "type": "text",
+      "optional": true
+    }
+  ],
+  "auth": {
+    "login": {
+      "exchange": [
+        {
+          "id": "check",
+          "request": {
+            "method": "GET",
+            "url": "{{settings.server}}/api/",
+            "headers": {
+              "authorization": "Bearer {{settings.token}}"
+            }
+          },
+          "token": "session",
+          "rejectWhen": {
+            "eq": [
+              "$.status",
+              401
+            ]
+          },
+          "rejected": "Home Assistant ha rifiutato il token"
+        }
+      ]
+    },
+    "tokens": [
+      {
+        "id": "session",
+        "refresh": "login",
+        "map": {
+          "access": "$.message",
+          "expiresIn": 315360000
+        }
+      }
+    ]
+  },
+  "vehicles": {
+    "request": {
+      "method": "GET",
+      "url": "{{settings.server}}/api/config",
+      "headers": {
+        "authorization": "Bearer {{settings.token}}"
+      }
+    },
+    "items": [
+      {
+        "object": {
+          "id": "home-assistant",
+          "model": "$.location_name"
+        }
+      }
+    ]
+  },
+  "status": {
+    "requests": {
+      "odometer": {
+        "method": "GET",
+        "url": "{{settings.server}}/api/states/{{settings.odometer}}",
+        "headers": {
+          "authorization": "Bearer {{settings.token}}"
+        },
+        "optional": true
+      },
+      "fuel": {
+        "method": "GET",
+        "url": "{{settings.server}}/api/states/{{settings.fuel}}",
+        "headers": {
+          "authorization": "Bearer {{settings.token}}"
+        },
+        "optional": true
+      },
+      "range": {
+        "method": "GET",
+        "url": "{{settings.server}}/api/states/{{settings.range}}",
+        "headers": {
+          "authorization": "Bearer {{settings.token}}"
+        },
+        "optional": true
+      },
+      "battery": {
+        "method": "GET",
+        "url": "{{settings.server}}/api/states/{{settings.battery}}",
+        "headers": {
+          "authorization": "Bearer {{settings.token}}"
+        },
+        "optional": true
+      },
+      "charging": {
+        "method": "GET",
+        "url": "{{settings.server}}/api/states/{{settings.charging}}",
+        "headers": {
+          "authorization": "Bearer {{settings.token}}"
+        },
+        "optional": true
+      },
+      "lock": {
+        "method": "GET",
+        "url": "{{settings.server}}/api/states/{{settings.lock}}",
+        "headers": {
+          "authorization": "Bearer {{settings.token}}"
+        },
+        "optional": true
+      },
+      "windows": {
+        "method": "GET",
+        "url": "{{settings.server}}/api/states/{{settings.windows}}",
+        "headers": {
+          "authorization": "Bearer {{settings.token}}"
+        },
+        "optional": true
+      },
+      "doors": {
+        "method": "GET",
+        "url": "{{settings.server}}/api/states/{{settings.doors}}",
+        "headers": {
+          "authorization": "Bearer {{settings.token}}"
+        },
+        "optional": true
+      },
+      "position": {
+        "method": "GET",
+        "url": "{{settings.server}}/api/states/{{settings.position}}",
+        "headers": {
+          "authorization": "Bearer {{settings.token}}"
+        },
+        "optional": true
+      },
+      "tireFrontLeft": {
+        "method": "GET",
+        "url": "{{settings.server}}/api/states/{{settings.tireFrontLeft}}",
+        "headers": {
+          "authorization": "Bearer {{settings.token}}"
+        },
+        "optional": true
+      },
+      "tireFrontRight": {
+        "method": "GET",
+        "url": "{{settings.server}}/api/states/{{settings.tireFrontRight}}",
+        "headers": {
+          "authorization": "Bearer {{settings.token}}"
+        },
+        "optional": true
+      },
+      "tireRearLeft": {
+        "method": "GET",
+        "url": "{{settings.server}}/api/states/{{settings.tireRearLeft}}",
+        "headers": {
+          "authorization": "Bearer {{settings.token}}"
+        },
+        "optional": true
+      },
+      "tireRearRight": {
+        "method": "GET",
+        "url": "{{settings.server}}/api/states/{{settings.tireRearRight}}",
+        "headers": {
+          "authorization": "Bearer {{settings.token}}"
+        },
+        "optional": true
+      },
+      "voltage": {
+        "method": "GET",
+        "url": "{{settings.server}}/api/states/{{settings.voltage}}",
+        "headers": {
+          "authorization": "Bearer {{settings.token}}"
+        },
+        "optional": true
+      },
+      "outside": {
+        "method": "GET",
+        "url": "{{settings.server}}/api/states/{{settings.outside}}",
+        "headers": {
+          "authorization": "Bearer {{settings.token}}"
+        },
+        "optional": true
+      }
+    },
+    "fields": {
+      "odometerKm": {
+        "let": {
+          "vars": {
+            "n": {
+              "parseNumber": "$.odometer.state"
+            }
+          },
+          "in": {
+            "if": [
+              {
+                "isNull": "%n"
+              },
+              null,
+              {
+                "if": [
+                  {
+                    "startsWith": [
+                      {
+                        "upper": {
+                          "coalesce": [
+                            "$.odometer.attributes.unit_of_measurement",
+                            ""
+                          ]
+                        }
+                      },
+                      "MI"
+                    ]
+                  },
+                  {
+                    "mul": [
+                      "%n",
+                      1.609344
+                    ]
+                  },
+                  "%n"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "fuelPercent": {
+        "parseNumber": "$.fuel.state"
+      },
+      "fuelRangeKm": {
+        "let": {
+          "vars": {
+            "n": {
+              "parseNumber": "$.range.state"
+            }
+          },
+          "in": {
+            "if": [
+              {
+                "isNull": "%n"
+              },
+              null,
+              {
+                "if": [
+                  {
+                    "startsWith": [
+                      {
+                        "upper": {
+                          "coalesce": [
+                            "$.range.attributes.unit_of_measurement",
+                            ""
+                          ]
+                        }
+                      },
+                      "MI"
+                    ]
+                  },
+                  {
+                    "mul": [
+                      "%n",
+                      1.609344
+                    ]
+                  },
+                  "%n"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "tractionBatteryPercent": {
+        "parseNumber": "$.battery.state"
+      },
+      "charging": {
+        "lookup": {
+          "value": "$.charging.state",
+          "table": {
+            "on": true,
+            "off": false
+          }
+        }
+      },
+      "lock": {
+        "lookup": {
+          "value": "$.lock.state",
+          "table": {
+            "locked": "locked",
+            "unlocked": "unlocked"
+          }
+        }
+      },
+      "windowOpen": {
+        "lookup": {
+          "value": "$.windows.state",
+          "table": {
+            "on": true,
+            "off": false
+          }
+        }
+      },
+      "doorOpen": {
+        "lookup": {
+          "value": "$.doors.state",
+          "table": {
+            "on": true,
+            "off": false
+          }
+        }
+      },
+      "battery12vVolts": {
+        "parseNumber": "$.voltage.state"
+      },
+      "outsideTempC": {
+        "let": {
+          "vars": {
+            "t": {
+              "parseNumber": "$.outside.state"
+            }
+          },
+          "in": {
+            "if": [
+              {
+                "isNull": "%t"
+              },
+              null,
+              {
+                "if": [
+                  {
+                    "eq": [
+                      {
+                        "upper": {
+                          "coalesce": [
+                            "$.outside.attributes.unit_of_measurement",
+                            ""
+                          ]
+                        }
+                      },
+                      "°F"
+                    ]
+                  },
+                  {
+                    "div": [
+                      {
+                        "mul": [
+                          {
+                            "sub": [
+                              "%t",
+                              32
+                            ]
+                          },
+                          5
+                        ]
+                      },
+                      9
+                    ]
+                  },
+                  "%t"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "electrified": {
+        "not": {
+          "isNull": {
+            "parseNumber": "$.battery.state"
+          }
+        }
+      },
+      "latitude": {
+        "parseNumber": "$.position.attributes.latitude"
+      },
+      "longitude": {
+        "parseNumber": "$.position.attributes.longitude"
+      },
+      "tirePressureKpa": {
+        "toMap": {
+          "from": {
+            "filter": {
+              "from": [
+                {
+                  "object": {
+                    "wheel": "FRONT_LEFT",
+                    "kpa": {
+                      "let": {
+                        "vars": {
+                          "p": {
+                            "parseNumber": "$.tireFrontLeft.state"
+                          },
+                          "u": {
+                            "upper": {
+                              "coalesce": [
+                                "$.tireFrontLeft.attributes.unit_of_measurement",
+                                ""
+                              ]
+                            }
+                          }
+                        },
+                        "in": {
+                          "if": [
+                            {
+                              "isNull": "%p"
+                            },
+                            null,
+                            {
+                              "if": [
+                                {
+                                  "eq": [
+                                    "%u",
+                                    "PSI"
+                                  ]
+                                },
+                                {
+                                  "mul": [
+                                    "%p",
+                                    6.894757
+                                  ]
+                                },
+                                {
+                                  "if": [
+                                    {
+                                      "eq": [
+                                        "%u",
+                                        "BAR"
+                                      ]
+                                    },
+                                    {
+                                      "mul": [
+                                        "%p",
+                                        100
+                                      ]
+                                    },
+                                    "%p"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "object": {
+                    "wheel": "FRONT_RIGHT",
+                    "kpa": {
+                      "let": {
+                        "vars": {
+                          "p": {
+                            "parseNumber": "$.tireFrontRight.state"
+                          },
+                          "u": {
+                            "upper": {
+                              "coalesce": [
+                                "$.tireFrontRight.attributes.unit_of_measurement",
+                                ""
+                              ]
+                            }
+                          }
+                        },
+                        "in": {
+                          "if": [
+                            {
+                              "isNull": "%p"
+                            },
+                            null,
+                            {
+                              "if": [
+                                {
+                                  "eq": [
+                                    "%u",
+                                    "PSI"
+                                  ]
+                                },
+                                {
+                                  "mul": [
+                                    "%p",
+                                    6.894757
+                                  ]
+                                },
+                                {
+                                  "if": [
+                                    {
+                                      "eq": [
+                                        "%u",
+                                        "BAR"
+                                      ]
+                                    },
+                                    {
+                                      "mul": [
+                                        "%p",
+                                        100
+                                      ]
+                                    },
+                                    "%p"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "object": {
+                    "wheel": "REAR_LEFT",
+                    "kpa": {
+                      "let": {
+                        "vars": {
+                          "p": {
+                            "parseNumber": "$.tireRearLeft.state"
+                          },
+                          "u": {
+                            "upper": {
+                              "coalesce": [
+                                "$.tireRearLeft.attributes.unit_of_measurement",
+                                ""
+                              ]
+                            }
+                          }
+                        },
+                        "in": {
+                          "if": [
+                            {
+                              "isNull": "%p"
+                            },
+                            null,
+                            {
+                              "if": [
+                                {
+                                  "eq": [
+                                    "%u",
+                                    "PSI"
+                                  ]
+                                },
+                                {
+                                  "mul": [
+                                    "%p",
+                                    6.894757
+                                  ]
+                                },
+                                {
+                                  "if": [
+                                    {
+                                      "eq": [
+                                        "%u",
+                                        "BAR"
+                                      ]
+                                    },
+                                    {
+                                      "mul": [
+                                        "%p",
+                                        100
+                                      ]
+                                    },
+                                    "%p"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "object": {
+                    "wheel": "REAR_RIGHT",
+                    "kpa": {
+                      "let": {
+                        "vars": {
+                          "p": {
+                            "parseNumber": "$.tireRearRight.state"
+                          },
+                          "u": {
+                            "upper": {
+                              "coalesce": [
+                                "$.tireRearRight.attributes.unit_of_measurement",
+                                ""
+                              ]
+                            }
+                          }
+                        },
+                        "in": {
+                          "if": [
+                            {
+                              "isNull": "%p"
+                            },
+                            null,
+                            {
+                              "if": [
+                                {
+                                  "eq": [
+                                    "%u",
+                                    "PSI"
+                                  ]
+                                },
+                                {
+                                  "mul": [
+                                    "%p",
+                                    6.894757
+                                  ]
+                                },
+                                {
+                                  "if": [
+                                    {
+                                      "eq": [
+                                        "%u",
+                                        "BAR"
+                                      ]
+                                    },
+                                    {
+                                      "mul": [
+                                        "%p",
+                                        100
+                                      ]
+                                    },
+                                    "%p"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "where": {
+                "not": {
+                  "isNull": "@.kpa"
+                }
+              }
+            }
+          },
+          "key": "@.wheel",
+          "value": "@.kpa"
+        }
+      }
+    }
+  },
+  "commands": {
+    "lock": {
+      "available": {
+        "ne": [
+          "$.settings.lock",
+          ""
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "url": "{{settings.server}}/api/services/lock/lock",
+            "headers": {
+              "authorization": "Bearer {{settings.token}}"
+            },
+            "json": {
+              "entity_id": "{{settings.lock}}"
+            }
+          },
+          "commandId": "ok"
+        }
+      ]
+    },
+    "unlock": {
+      "available": {
+        "ne": [
+          "$.settings.lock",
+          ""
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "url": "{{settings.server}}/api/services/lock/unlock",
+            "headers": {
+              "authorization": "Bearer {{settings.token}}"
+            },
+            "json": {
+              "entity_id": "{{settings.lock}}"
+            }
+          },
+          "commandId": "ok"
+        }
+      ]
+    },
+    "remoteStart": {
+      "available": {
+        "ne": [
+          "$.settings.start",
+          ""
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "url": "{{settings.server}}/api/services/button/press",
+            "headers": {
+              "authorization": "Bearer {{settings.token}}"
+            },
+            "json": {
+              "entity_id": "{{settings.start}}"
+            }
+          },
+          "commandId": "ok",
+          "when": {
+            "startsWith": [
+              "$.settings.start",
+              "button."
+            ]
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "url": "{{settings.server}}/api/services/homeassistant/turn_on",
+            "headers": {
+              "authorization": "Bearer {{settings.token}}"
+            },
+            "json": {
+              "entity_id": "{{settings.start}}"
+            }
+          },
+          "commandId": "ok",
+          "when": {
+            "not": {
+              "startsWith": [
+                "$.settings.start",
+                "button."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "cancelRemoteStart": {
+      "available": {
+        "ne": [
+          "$.settings.stop",
+          ""
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "url": "{{settings.server}}/api/services/button/press",
+            "headers": {
+              "authorization": "Bearer {{settings.token}}"
+            },
+            "json": {
+              "entity_id": "{{settings.stop}}"
+            }
+          },
+          "commandId": "ok",
+          "when": {
+            "startsWith": [
+              "$.settings.stop",
+              "button."
+            ]
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "url": "{{settings.server}}/api/services/homeassistant/turn_off",
+            "headers": {
+              "authorization": "Bearer {{settings.token}}"
+            },
+            "json": {
+              "entity_id": "{{settings.stop}}"
+            }
+          },
+          "commandId": "ok",
+          "when": {
+            "not": {
+              "startsWith": [
+                "$.settings.stop",
+                "button."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "honkShort": {
+      "available": {
+        "ne": [
+          "$.settings.horn",
+          ""
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "url": "{{settings.server}}/api/services/button/press",
+            "headers": {
+              "authorization": "Bearer {{settings.token}}"
+            },
+            "json": {
+              "entity_id": "{{settings.horn}}"
+            }
+          },
+          "commandId": "ok",
+          "when": {
+            "startsWith": [
+              "$.settings.horn",
+              "button."
+            ]
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "url": "{{settings.server}}/api/services/homeassistant/turn_on",
+            "headers": {
+              "authorization": "Bearer {{settings.token}}"
+            },
+            "json": {
+              "entity_id": "{{settings.horn}}"
+            }
+          },
+          "commandId": "ok",
+          "when": {
+            "not": {
+              "startsWith": [
+                "$.settings.horn",
+                "button."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "refresh": {
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "url": "{{settings.server}}/api/services/button/press",
+            "headers": {
+              "authorization": "Bearer {{settings.token}}"
+            },
+            "json": {
+              "entity_id": "{{settings.wake}}"
+            }
+          },
+          "commandId": "ok",
+          "when": {
+            "ne": [
+              "$.settings.wake",
+              ""
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
