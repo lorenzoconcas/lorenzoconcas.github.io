@@ -3,7 +3,7 @@
   "id": "home-assistant",
   "name": "Home Assistant",
   "brand": "homeassistant",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "AutoGarage",
   "description": "La tua istanza, con le tue entità.",
   "hosts": {
@@ -28,8 +28,7 @@
     {
       "id": "odometer",
       "label": "Contachilometri (sensor)",
-      "type": "text",
-      "optional": true
+      "type": "text"
     },
     {
       "id": "fuel",
@@ -58,8 +57,7 @@
     {
       "id": "lock",
       "label": "Chiusura (lock)",
-      "type": "text",
-      "optional": true
+      "type": "text"
     },
     {
       "id": "windows",
@@ -76,8 +74,7 @@
     {
       "id": "position",
       "label": "Posizione (device_tracker)",
-      "type": "text",
-      "optional": true
+      "type": "text"
     },
     {
       "id": "tireFrontLeft",
@@ -160,6 +157,57 @@
             ]
           },
           "rejected": "Home Assistant ha rifiutato il token"
+        },
+        {
+          "id": "odometer",
+          "request": {
+            "method": "GET",
+            "url": "{{settings.server}}/api/states/{{settings.odometer}}",
+            "headers": {
+              "authorization": "Bearer {{settings.token}}"
+            }
+          },
+          "rejectWhen": {
+            "eq": [
+              "$.status",
+              404
+            ]
+          },
+          "rejected": "Entità del contachilometri non trovata: controlla il nome"
+        },
+        {
+          "id": "lock",
+          "request": {
+            "method": "GET",
+            "url": "{{settings.server}}/api/states/{{settings.lock}}",
+            "headers": {
+              "authorization": "Bearer {{settings.token}}"
+            }
+          },
+          "rejectWhen": {
+            "eq": [
+              "$.status",
+              404
+            ]
+          },
+          "rejected": "Entità della chiusura non trovata: controlla il nome"
+        },
+        {
+          "id": "position",
+          "request": {
+            "method": "GET",
+            "url": "{{settings.server}}/api/states/{{settings.position}}",
+            "headers": {
+              "authorization": "Bearer {{settings.token}}"
+            }
+          },
+          "rejectWhen": {
+            "eq": [
+              "$.status",
+              404
+            ]
+          },
+          "rejected": "Entità della posizione non trovata: controlla il nome"
         }
       ]
     },
