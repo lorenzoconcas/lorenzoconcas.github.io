@@ -7,6 +7,7 @@ import { ArrowLeft, ChevronDown } from 'lucide-vue-next'
 import SupportSection from '../components/SupportSection.vue'
 import StoreBadges from '../components/StoreBadges.vue'
 import MiniTvExtras from '../components/MiniTvExtras.vue'
+import AutoGarageExtras from '../components/AutoGarageExtras.vue'
 import { bySlug } from '../data/apps'
 import AppBackground from '../components/AppBackground.vue'
 import ScreenshotCarousel from '../components/ScreenshotCarousel.vue'
@@ -83,6 +84,7 @@ const h2 = 'mb-8 mt-0 font-display text-3xl font-semibold leading-tight'
           <p class="m-0 max-w-[46ch] text-xl text-muted">{{ app.summary }}</p>
           <span v-if="app.soon" class="mt-6 inline-flex min-h-11 items-center rounded-full border border-fg px-5 text-sm font-semibold">{{ t('app.soon') }}</span>
           <StoreBadges v-else :stores="app.stores" />
+          <AutoGarageExtras v-if="slug === 'autogarage'" />
           <p class="mb-0 mt-4 text-sm text-muted">{{ devices }}<template v-if="app.version"> · {{ t('app.version', { v: app.version }) }}</template></p>
         </div>
       </header>
