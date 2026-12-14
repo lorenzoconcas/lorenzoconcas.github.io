@@ -246,6 +246,7 @@ export const apps: AppInfo[] = [
     homeLinks: [
       ...(AUTOGARAGE_APK ? [{ label: 'APK Android', href: `${base}autogarage/AutoGarage.apk`, external: true }] : []),
       { label: 'Connettori', href: `${base}autogarage/connettori/index.html`, external: true },
+      { label: 'Creare un connettore', href: `${base}autogarage/connettori/guida.html`, external: true },
     ],
   },
   {

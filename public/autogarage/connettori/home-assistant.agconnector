@@ -5,7 +5,7 @@
   "brand": "homeassistant",
   "version": "1.0.0",
   "author": "AutoGarage",
-  "description": "La tua istanza di Home Assistant. Si compilano solo le entità che ci sono.",
+  "description": "La tua istanza, con le tue entità.",
   "hosts": {
     "auth": [
       "{{settings.server}}"

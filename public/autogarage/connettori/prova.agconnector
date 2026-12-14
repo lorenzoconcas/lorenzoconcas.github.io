@@ -4,7 +4,7 @@
   "name": "Auto di prova",
   "version": "1.0.0",
   "author": "AutoGarage",
-  "description": "Un servizio finto con un'auto inventata, per vedere come funziona un connettore.",
+  "description": "Un’auto finta, senza account.",
   "hosts": {
     "auth": [
       "lorenzoconcas.it"

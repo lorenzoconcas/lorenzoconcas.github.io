@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creare un connettore per AutoGarage</title>
+<script>var t=localStorage.theme;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')</script>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body><div class="page">
+<nav><a href="/autogarage">AutoGarage</a><a href="index.html">Connettori</a><a href="guida.html" aria-current="page">Creare un connettore</a></nav>
+<div class="text">
+<header><h1>Creare un connettore</h1>
+<p class="lead">Un file JSON con estensione <code>.agconnector</code>. Non contiene codice: dice quali richieste fare e come leggere le risposte.</p></header>
+
+<h2>Cosa serve</h2>
+<ul>
+<li>Un servizio raggiungibile in <code>https</code> che sappia dire com’è l’auto, e che hai il diritto di usare: il tuo server, la tua casa, o le API che il costruttore mette a disposizione. Le condizioni del servizio valgono anche attraverso un connettore.</li>
+<li>Un editor di testo e AutoGarage 3.5.</li>
+</ul>
+
+<h2>Un esempio completo</h2>
+<p>Un server di fantasia con un token fisso: <code>GET /auto</code> risponde <code>[{"targa": "AB123CD", "modello": "Utilitaria"}]</code>, <code>GET /auto/AB123CD</code> risponde <code>{"km": 42000, "serbatoio": "63", "porte": "CHIUSE"}</code> e <code>POST /auto/AB123CD/chiudi</code> risponde <code>{"richiesta": "r-17"}</code>.</p>
+<pre><code>{
+  "schemaVersion": 1,
+  "id": "mio-servizio",
+  "name": "Il mio servizio",
+  "version": "1.0.0",
+  "author": "Il tuo nome",
+  "description": "La mia auto, dal mio server.",
+  "hosts": {
+    "auth": [
+      "{{settings.server}}"
+    ],
+    "data": [
+      "{{settings.server}}"
+    ]
+  },
+  "settings": [
+    {
+      "id": "server",
+      "label": "Indirizzo del server",
+      "type": "server"
+    },
+    {
+      "id": "token",
+      "label": "Token",
+      "type": "secret"
+    }
+  ],
+  "auth": {
+    "login": {
+      "exchange": [
+        {
+          "id": "check",
+          "token": "api",
+          "request": {
+            "method": "GET",
+            "url": "{{settings.server}}/auto",
+            "headers": {
+              "Authorization": "Bearer {{settings.token}}"
+            }
+          }
+        }
+      ]
+    },
+    "tokens": [
+      {
+        "id": "api",
+        "map": {
+          "access": "fisso",
+          "expiresIn": 86400
+        },
+        "refresh": "login"
+      }
+    ]
+  },
+  "vehicles": {
+    "request": {
+      "method": "GET",
+      "url": "{{settings.server}}/auto",
+      "headers": {
+        "Authorization": "Bearer {{settings.token}}"
+      }
+    },
+    "items": {
+      "map": {
+        "from": "$",
+        "to": {
+          "object": {
+            "id": "@.targa",
+            "model": "@.modello"
+          }
+        }
+      }
+    }
+  },
+  "status": {
+    "request": {
+      "method": "GET",
+      "url": "{{settings.server}}/auto/{{vehicle.id}}",
+      "headers": {
+        "Authorization": "Bearer {{settings.token}}"
+      }
+    },
+    "fields": {
+      "odometerKm": "$.km",
+      "fuelPercent": {
+        "parseNumber": "$.serbatoio"
+      },
+      "lock": {
+        "if": [
+          {
+            "eq": [
+              "$.porte",
+              "CHIUSE"
+            ]
+          },
+          "locked",
+          "unlocked"
+        ]
+      }
+    }
+  },
+  "commands": {
+    "lock": {
+      "request": {
+        "method": "POST",
+        "url": "{{settings.server}}/auto/{{vehicle.id}}/chiudi",
+        "headers": {
+          "Authorization": "Bearer {{settings.token}}"
+        }
+      },
+      "commandId": "$.richiesta"
+    }
+  }
+}</code></pre>
+
+<p>Qui il token lo scrive chi accede e non scade: <code>access</code> è solo un segnaposto.</p>
+<h2>Provarlo</h2>
+<ol>
+<li>Salva il file come <code>mio-servizio.agconnector</code> e portalo sul telefono (File, AirDrop, posta).</li>
+<li>In AutoGarage tocca «Importa un connettore», controlla i domini e conferma.</li>
+<li>Compila i campi e accedi. Se qualcosa non va, l’app mostra il messaggio d’errore.</li>
+<li>Dopo una modifica, importa di nuovo il file: sostituisce il precedente. Se cambiano domini o firma, bisogna accedere di nuovo.</li>
+</ol>
+<p>Per condividerlo, pubblicalo in <code>https</code> e usa il link <code>autogarage://connector?url=</code> seguito dall’indirizzo del file, codificato. Il file va servito direttamente, senza reindirizzamenti.</p>
+
+<h2>Regole</h2>
+<ul>
+<li>Solo <code>https</code> e <code>wss</code>, solo verso i domini scritti in <code>hosts</code>, senza reindirizzamenti.</li>
+<li>Veicoli, stato e messaggi si leggono solo con <code>GET</code>.</li>
+<li>I comandi partono solo su richiesta, dopo una conferma; apertura e avvio chiedono Face ID o il codice.</li>
+<li>Al massimo 24 aggiornamenti dall’auto al giorno.</li>
+<li>Il file pesa al massimo 256 KB; una risposta al massimo 4 MB.</li>
+</ul>
+
+<h2>Le parti</h2>
+<div class="rows"><div><div><code>schemaVersion</code></div><div>Sempre 1.</div></div><div><div><code>id</code></div><div>Lettere minuscole, cifre e trattini, fino a 40. Se uguale a uno già importato, lo sostituisce.</div></div><div><div><code>name</code> <code>version</code> <code>author</code> <code>description</code></div><div>Quello che si legge nell’app.</div></div><div><div><code>brand</code></div><div>La marca dell’auto, se si vuole diversa dall’<code>id</code>.</div></div><div><div><code>hosts</code></div><div><code>auth</code> per l’accesso, <code>data</code> per letture e comandi, <code>images</code> (facoltativo, anche <code>*.dominio</code>) per la foto.</div></div><div><div><code>settings</code></div><div>I campi da compilare e le scelte.</div></div><div><div><code>variables</code></div><div>Valori fissi da richiamare come <code>{{config.nome}}</code>.</div></div><div><div><code>auth</code></div><div><code>login</code> (come si entra) e <code>tokens</code> (come si leggono e si rinnovano).</div></div><div><div><code>vehicles</code></div><div>L’elenco delle auto.</div></div><div><div><code>status</code></div><div>La lettura dello stato e il significato dei campi.</div></div><div><div><code>commands</code></div><div>Facoltativo: i comandi.</div></div><div><div><code>climate</code> <code>messages</code></div><div>Facoltativi: preferenze del clima e messaggi del costruttore.</div></div></div>
+<h2>Campi da compilare</h2>
+<p>Ogni voce di <code>settings</code> ha <code>id</code>, <code>label</code> e <code>type</code>; con <code>"optional": true</code> si può lasciare vuota.</p>
+<div class="rows"><div><div><code>text</code></div><div>Un testo scritto da chi accede.</div></div><div><div><code>secret</code></div><div>Come <code>text</code>, ma nascosto: password, chiavi, token.</div></div><div><div><code>server</code></div><div>L’indirizzo <code>https</code> di un server proprio. In <code>hosts</code> si richiama con <code>{{settings.id}}</code> e le credenziali restano legate a quell’indirizzo.</div></div><div><div><code>choice</code></div><div>Una scelta tra <code>options</code>, con un <code>default</code>. Ogni opzione ha <code>label</code> e i valori che porta con sé, richiamabili come <code>{{settings.nome}}</code>.</div></div></div>
+<h2>Accesso</h2>
+<p>I passi di <code>login.exchange</code> vengono eseguiti in ordine. Un passo con <code>token</code> salva il token indicato; <code>check</code> e <code>rejectWhen</code> riconoscono una risposta sbagliata (con <code>rejected</code> come messaggio); <code>remember</code> conserva valori da richiamare come <code>{{credentials.values.nome}}</code>.</p>
+<p>Se il servizio ha una sua pagina di accesso, si aggiungono <code>login.url</code> e <code>login.redirectPrefix</code>: AutoGarage apre la pagina, e quando arriva a quell’indirizzo ne legge il codice (<code>{{auth.code}}</code>). Per PKCE ci sono <code>{{auth.codeChallenge}}</code> e <code>{{auth.codeVerifier}}</code>.</p>
+<pre><code>"login": {
+  "url": "https://login.esempio.it/autorizza?challenge={{auth.codeChallenge}}",
+  "redirectPrefix": "http://localhost/ritorno",
+  "exchange": [ {
+    "id": "scambio", "token": "api",
+    "request": {
+      "method": "POST", "url": "https://login.esempio.it/token",
+      "form": { "code": "{{auth.code}}", "code_verifier": "{{auth.codeVerifier}}" }
+    }
+  } ]
+}</code></pre>
+<p>In <code>tokens</code>, <code>map</code> dice dove stanno <code>access</code>, <code>refresh</code> ed <code>expiresIn</code> (o <code>expiresAt</code>) nella risposta. <code>refresh</code> è la richiesta di rinnovo, oppure <code>"login"</code> per rifare l’accesso (solo senza pagina di accesso).</p>
+
+<h2>Richieste e segnaposto</h2>
+<p>Ogni richiesta ha <code>method</code>, <code>url</code>, <code>headers</code> e, a scelta, <code>form</code>, <code>json</code> o <code>body</code> (calcolato con un’espressione). Di solito è valida solo la risposta 200; altri codici si elencano in <code>success</code>.</p>
+<div class="rows"><div><div><code>{{settings.x}}</code></div><div>Un campo compilato.</div></div><div><div><code>{{config.x}}</code></div><div>Un valore di <code>variables</code>.</div></div><div><div><code>{{credentials.api.access}}</code></div><div>Il token con <code>id</code> <code>api</code>.</div></div><div><div><code>{{vehicle.id}}</code></div><div>L’auto scelta.</div></div></div>
+<h2>Veicoli</h2>
+<p><code>vehicles.items</code> deve dare un elenco di oggetti con <code>id</code> e, se si vuole, <code>model</code>, <code>year</code>, <code>engineType</code>, <code>image</code> (indirizzo della foto) e <code>climate</code>.</p>
+
+<h2>Espressioni</h2>
+<p><code>"$.a.b"</code> legge dalla risposta, <code>"@.a"</code> dall’elemento in esame di un elenco. Un oggetto con una sola chiave è un operatore. Un dato che manca resta vuoto: nell’app compare «—».</p>
+<pre><code>"fuelRangeKm": { "coalesce": [ "$.autonomia", "$.range.value" ] },
+"odometerKm":  { "div": [ "$.metri", 1000 ] },
+"doorOpen":    { "any": { "from": "$.porte", "where": { "eq": [ "@.stato", "APERTA" ] } } }</code></pre><div class="rows"><div><div>Confronto e logica</div><div><code>eq</code> <code>ne</code> <code>gt</code> <code>gte</code> <code>lt</code> <code>lte</code> <code>in</code> <code>and</code> <code>or</code> <code>not</code> <code>if</code> <code>coalesce</code> <code>lookup</code></div></div><div><div>Tipi</div><div><code>number</code> <code>parseNumber</code> <code>integer</code> <code>string</code> <code>boolean</code> <code>isNull</code> <code>isNumber</code> <code>isString</code> <code>isObject</code> <code>literal</code></div></div><div><div>Numeri e testi</div><div><code>add</code> <code>sub</code> <code>mul</code> <code>div</code> <code>min</code> <code>max</code> <code>fixed</code> <code>concat</code> <code>split</code> <code>contains</code> <code>startsWith</code> <code>replace</code> <code>upper</code> <code>base64</code></div></div><div><div>Elenchi e oggetti</div><div><code>list</code> <code>entries</code> <code>count</code> <code>filter</code> <code>map</code> <code>any</code> <code>object</code> <code>merge</code> <code>toMap</code></div></div><div><div>Tempo e variabili</div><div><code>now</code> <code>epoch</code> <code>iso</code> <code>let</code></div></div></div>
+<h2>Campi dello stato</h2>
+<p>In <code>status.fields</code> si scrivono solo quelli che il servizio comunica. Distanze in km, velocità in km/h, livelli in %, pressioni in kPa, temperature in °C.</p>
+<div class="rows"><div><div>Viaggio</div><div><code>updated</code> <code>odometerKm</code> <code>speedKmh</code> <code>latitude</code> <code>longitude</code> <code>ignition</code></div></div><div><div>Energia</div><div><code>fuelPercent</code> <code>fuelRangeKm</code> <code>electrified</code> <code>tractionBatteryPercent</code> <code>charging</code> <code>battery12vPercent</code> <code>battery12vVolts</code></div></div><div><div>Chiusure</div><div><code>lock</code> (<code>locked</code>, <code>partlyLocked</code>, <code>unlocked</code>) <code>doorOpen</code> <code>windowOpen</code> <code>parkingBrake</code> <code>openings</code> (<code>FRONT_LEFT</code>, <code>FRONT_RIGHT</code>, <code>REAR_LEFT</code>, <code>REAR_RIGHT</code>, <code>HOOD</code>, <code>TAILGATE</code>: vero se aperta)</div></div><div><div>Gomme</div><div><code>tirePressureKpa</code> <code>lowTires</code> (stesse chiavi delle ruote)</div></div><div><div>Manutenzione</div><div><code>oilLifePercent</code> <code>adBluePercent</code> <code>adBlueRangeKm</code> <code>adBlueLow</code> <code>adBlueFault</code> <code>dpfStatus</code> <code>dpfSootPercent</code> <code>exhaustOverTemp</code> <code>warnings</code></div></div><div><div>Temperature</div><div><code>outsideTempC</code> <code>coolantTempC</code> <code>oilTempC</code></div></div><div><div>Guida</div><div><code>engineRpm</code> <code>gear</code> <code>acceleratorPercent</code> <code>brakePedal</code> <code>brakeTorque</code> <code>transmissionTorque</code> <code>wheelTorque</code> <code>yawRate</code> <code>acceleration</code></div></div><div><div>Altro</div><div><code>remoteStartOn</code> <code>remoteStartSeconds</code> <code>commandsPrecluded</code> <code>firmwareUpdateInProgress</code> <code>firmwareUpdateState</code></div></div></div>
+<h2>Comandi</h2>
+<p>I nomi possibili: <code>lock</code> <code>unlock</code> <code>remoteStart</code> <code>cancelRemoteStart</code> <code>refresh</code> <code>honkShort</code> <code>honkAndFlash</code> <code>honkLong</code>. Ognuno è una richiesta con <code>commandId</code>, l’espressione che dalla risposta ricava un identificativo: se manca, il comando risulta non riuscito.</p>
+<p>Se il servizio risponde «ricevuto» e l’esito arriva dopo, si aggiunge <code>poll</code>, con le richieste da ripetere e un’espressione <code>result</code> che vale <code>success</code> o <code>failed</code>. Con <code>available</code> un comando compare solo per le auto che lo prevedono.</p>
+
+<h2>Il resto</h2>
+<ul>
+<li><strong>Stato da più richieste</strong>: <code>status.requests</code>, ognuna con un nome, che poi si legge come <code>$.nome</code>. Con <code>"optional": true</code> può mancare.</li>
+<li><strong>Stato in tempo reale</strong>: <code>status.websocket</code>.</li>
+<li><strong>Cookie</strong>: <code>"cookies": true</code>. <strong>Firma AWS</strong>: <code>sign</code> nella richiesta. <strong>Accesso scaduto</strong>: <code>reloginWhen</code>.</li>
+<li><strong>Pacchetto firmato</strong>: uno ZIP di file JSON che vengono uniti, più <code>signature.json</code> con <code>publicKey</code> e <code>signature</code> (Ed25519, in base64) sull’elenco, in ordine di nome, delle righe «SHA-256 nome». Un aggiornamento deve avere la stessa firma.</li>
+</ul>
+<p>Come esempi veri si possono leggere <a href="prova.agconnector">prova</a>, <a href="home-assistant.agconnector">Home Assistant</a> e <a href="ford-ufficiale.agconnector">Ford ufficiale</a>.</p>
+<div class="band"><div><h3>Connettori pronti</h3><p>Quelli già scritti, da aprire nell’app con un tocco.</p></div><a class="button second" href="index.html">Vai all’elenco</a></div>
+</div>
+</div></body></html>
