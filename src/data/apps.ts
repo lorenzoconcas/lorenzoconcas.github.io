@@ -214,6 +214,7 @@ export const apps: AppInfo[] = [
       { title: 'A colpo d’occhio', text: 'Autonomia, carburante e stato di chiusura, con tasti e schede che scegli e riordini tu.' },
       { title: 'Widget', text: 'Sulla schermata Home: stato dell’auto, comandi a distanza e dati dell’adattatore OBD, per l’auto che scegli.' },
       { title: 'Comandi a distanza', text: 'Chiudi e apri le portiere, avvia il motore, regola il clima, fai suonare l’auto per ritrovarla.' },
+      { title: 'Connettori', text: 'Dalla prossima versione si possono importare connettori: file che descrivono come parlare con il servizio di un’auto. Ci sono un’auto di prova e un esempio con un’API ufficiale.' },
       { title: 'Stato del veicolo', text: 'Pressione delle gomme, olio, temperature, spie e chilometri, se l’auto li comunica.' },
       { title: 'Dov’è parcheggiata', text: 'La posizione sulla mappa e le indicazioni per raggiungerla.' },
       { title: 'Il suo colore', text: 'Il tema segue la carrozzeria, chiaro o scuro. Puoi aggiungere più auto e più account.' },
@@ -235,7 +236,10 @@ export const apps: AppInfo[] = [
       { lang: 'it', label: 'Italiano', heading: 'Informativa sulla privacy', html: autogaragePrivacyIt },
       { lang: 'en', label: 'English', heading: 'Privacy Policy', html: autogaragePrivacyEn },
     ],
-    homeLinks: [{ label: 'APK Android', href: `${base}autogarage/AutoGarage.apk`, external: true }],
+    homeLinks: [
+      { label: 'APK Android', href: `${base}autogarage/AutoGarage.apk`, external: true },
+      { label: 'Connettori', href: `${base}autogarage/connettori/index.html`, external: true },
+    ],
   },
   {
     slug: 'eldercare',

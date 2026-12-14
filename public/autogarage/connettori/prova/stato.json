@@ -1,0 +1,18 @@
+{
+  "odometerKm": 24500,
+  "fuelPercent": 62,
+  "fuelRangeKm": 540,
+  "oilLifePercent": 81,
+  "outsideTempC": 17,
+  "lock": "locked",
+  "doorOpen": false,
+  "windowOpen": false,
+  "latitude": 45.4641,
+  "longitude": 9.1919,
+  "tirePressureKpa": {
+    "FRONT_LEFT": 240,
+    "FRONT_RIGHT": 240,
+    "REAR_LEFT": 230,
+    "REAR_RIGHT": 230
+  }
+}

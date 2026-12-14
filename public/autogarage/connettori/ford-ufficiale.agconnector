@@ -1,0 +1,881 @@
+{
+  "schemaVersion": 1,
+  "id": "ford-ufficiale",
+  "brand": "ford",
+  "name": "Ford (API ufficiale)",
+  "version": "1.0.0",
+  "author": "AutoGarage",
+  "description": "Sola lettura con FordConnect Query. Servono le chiavi della propria applicazione, da creare su developer.ford.com. Non affiliato a Ford.",
+  "hosts": {
+    "auth": [
+      "api.vehicle.ford.com"
+    ],
+    "data": [
+      "api.vehicle.ford.com"
+    ]
+  },
+  "settings": [
+    {
+      "id": "clientId",
+      "label": "Client ID",
+      "type": "text"
+    },
+    {
+      "id": "clientSecret",
+      "label": "Client Secret",
+      "type": "secret"
+    },
+    {
+      "id": "redirectUri",
+      "label": "Redirect URL",
+      "type": "text",
+      "default": "http://localhost/fordconnect"
+    }
+  ],
+  "auth": {
+    "login": {
+      "url": "https://api.vehicle.ford.com/fcon-public/v1/auth/init?response_type=code&client_id={{settings.clientId}}&redirect_uri={{settings.redirectUri}}&state=autogarage",
+      "redirectPrefix": "{{settings.redirectUri}}",
+      "exchange": [
+        {
+          "id": "ford",
+          "token": "ford",
+          "request": {
+            "method": "POST",
+            "url": "https://api.vehicle.ford.com/dah2vb2cprod.onmicrosoft.com/oauth2/v2.0/token?p=B2C_1A_FCON_AUTHORIZE",
+            "form": {
+              "grant_type": "authorization_code",
+              "code": "{{auth.code}}",
+              "redirect_uri": "{{settings.redirectUri}}",
+              "client_id": "{{settings.clientId}}",
+              "client_secret": "{{settings.clientSecret}}"
+            }
+          }
+        }
+      ]
+    },
+    "tokens": [
+      {
+        "id": "ford",
+        "map": {
+          "access": "$.access_token",
+          "refresh": "$.refresh_token",
+          "expiresIn": "$.expires_in"
+        },
+        "refresh": {
+          "method": "POST",
+          "url": "https://api.vehicle.ford.com/dah2vb2cprod.onmicrosoft.com/oauth2/v2.0/token?p=B2C_1A_FCON_AUTHORIZE",
+          "form": {
+            "grant_type": "refresh_token",
+            "refresh_token": "{{credentials.ford.refresh}}",
+            "client_id": "{{settings.clientId}}",
+            "client_secret": "{{settings.clientSecret}}"
+          }
+        },
+        "reauthWhen": {
+          "eq": [
+            "$.body.error",
+            "invalid_grant"
+          ]
+        }
+      }
+    ]
+  },
+  "vehicles": {
+    "request": {
+      "method": "GET",
+      "url": "https://api.vehicle.ford.com/fcon-query/v1/garage",
+      "headers": {
+        "Authorization": "Bearer {{credentials.ford.access}}"
+      }
+    },
+    "items": {
+      "map": {
+        "from": {
+          "if": [
+            {
+              "isObject": "$"
+            },
+            [
+              "$"
+            ],
+            {
+              "list": "$"
+            }
+          ]
+        },
+        "to": {
+          "object": {
+            "id": "@.vin",
+            "model": "@.modelName",
+            "year": "@.modelYear",
+            "engineType": "@.engineType"
+          }
+        }
+      }
+    }
+  },
+  "status": {
+    "request": {
+      "method": "GET",
+      "url": "https://api.vehicle.ford.com/fcon-query/v1/telemetry",
+      "headers": {
+        "Authorization": "Bearer {{credentials.ford.access}}"
+      }
+    },
+    "fields": {
+      "updated": "$.updateTime",
+      "odometerKm": {
+        "number": "$.metrics.odometer.value"
+      },
+      "fuelPercent": {
+        "number": "$.metrics.fuelLevel.value"
+      },
+      "fuelRangeKm": {
+        "number": "$.metrics.fuelRange.value"
+      },
+      "oilLifePercent": {
+        "number": "$.metrics.oilLifeRemaining.value"
+      },
+      "battery12vPercent": {
+        "number": "$.metrics.batteryStateOfCharge.value"
+      },
+      "electrified": {
+        "any": {
+          "from": {
+            "entries": "$.metrics"
+          },
+          "where": {
+            "startsWith": [
+              "@.key",
+              "xevBattery"
+            ]
+          }
+        }
+      },
+      "outsideTempC": {
+        "coalesce": [
+          {
+            "number": "$.metrics.outsideTemperature.value"
+          },
+          {
+            "number": "$.metrics.ambientTemp.value"
+          }
+        ]
+      },
+      "coolantTempC": {
+        "number": "$.metrics.engineCoolantTemp.value"
+      },
+      "oilTempC": {
+        "number": "$.metrics.engineOilTemp.value"
+      },
+      "ignition": {
+        "string": "$.metrics.ignitionStatus.value"
+      },
+      "lock": {
+        "let": {
+          "vars": {
+            "doors": {
+              "filter": {
+                "from": "$.metrics.doorLockStatus",
+                "where": {
+                  "isObject": "@"
+                }
+              }
+            },
+            "locked": {
+              "filter": {
+                "from": "%doors",
+                "where": {
+                  "in": [
+                    {
+                      "upper": "@.value"
+                    },
+                    [
+                      "LOCKED",
+                      "DOUBLE_LOCKED"
+                    ]
+                  ]
+                }
+              }
+            },
+            "skipped": {
+              "filter": {
+                "from": "%doors",
+                "where": {
+                  "and": [
+                    {
+                      "not": {
+                        "in": [
+                          {
+                            "upper": "@.value"
+                          },
+                          [
+                            "LOCKED",
+                            "DOUBLE_LOCKED"
+                          ]
+                        ]
+                      }
+                    },
+                    {
+                      "or": [
+                        {
+                          "eq": [
+                            {
+                              "upper": "@.value"
+                            },
+                            "UNKNOWN"
+                          ]
+                        },
+                        {
+                          "eq": [
+                            "@.tags.DOOR_LATCH_TYPE",
+                            "MECHANICAL"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "in": {
+            "if": [
+              {
+                "eq": [
+                  {
+                    "count": "%doors"
+                  },
+                  0
+                ]
+              },
+              null,
+              {
+                "if": [
+                  {
+                    "any": {
+                      "from": "%locked",
+                      "where": {
+                        "eq": [
+                          {
+                            "upper": "@.vehicleDoor"
+                          },
+                          "ALL_DOORS"
+                        ]
+                      }
+                    }
+                  },
+                  "locked",
+                  {
+                    "if": [
+                      {
+                        "eq": [
+                          {
+                            "count": "%locked"
+                          },
+                          0
+                        ]
+                      },
+                      "unlocked",
+                      {
+                        "if": [
+                          {
+                            "gte": [
+                              {
+                                "count": "%locked"
+                              },
+                              {
+                                "sub": [
+                                  {
+                                    "count": "%doors"
+                                  },
+                                  {
+                                    "count": "%skipped"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "locked",
+                          "partlyLocked"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "doorOpen": {
+        "let": {
+          "vars": {
+            "doors": {
+              "filter": {
+                "from": "$.metrics.doorStatus",
+                "where": {
+                  "isObject": "@"
+                }
+              }
+            },
+            "hood": "$.metrics.hoodStatus.value"
+          },
+          "in": {
+            "if": [
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "count": "%doors"
+                      },
+                      0
+                    ]
+                  },
+                  {
+                    "isNull": "%hood"
+                  }
+                ]
+              },
+              null,
+              {
+                "or": [
+                  {
+                    "any": {
+                      "from": "%doors",
+                      "where": {
+                        "not": {
+                          "in": [
+                            {
+                              "upper": "@.value"
+                            },
+                            [
+                              "CLOSED",
+                              "INVALID",
+                              "UNKNOWN"
+                            ]
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "eq": [
+                      {
+                        "upper": "%hood"
+                      },
+                      "OPEN"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "openings": {
+        "toMap": {
+          "from": {
+            "filter": {
+              "from": {
+                "concat": [
+                  {
+                    "map": {
+                      "from": {
+                        "filter": {
+                          "from": "$.metrics.doorStatus",
+                          "where": {
+                            "isObject": "@"
+                          }
+                        }
+                      },
+                      "to": {
+                        "let": {
+                          "vars": {
+                            "name": {
+                              "upper": "@.vehicleDoor"
+                            },
+                            "side": {
+                              "lookup": {
+                                "value": {
+                                  "upper": "@.vehicleSide"
+                                },
+                                "table": {
+                                  "DRIVER": "LEFT",
+                                  "PASSENGER": "RIGHT"
+                                }
+                              }
+                            }
+                          },
+                          "in": {
+                            "object": {
+                              "key": {
+                                "lookup": {
+                                  "value": "%name",
+                                  "table": {
+                                    "FRONT_LEFT": "%name",
+                                    "FRONT_RIGHT": "%name",
+                                    "REAR_LEFT": "%name",
+                                    "REAR_RIGHT": "%name",
+                                    "UNSPECIFIED_FRONT": {
+                                      "concat": [
+                                        "FRONT_",
+                                        "%side"
+                                      ]
+                                    },
+                                    "UNSPECIFIED_REAR": {
+                                      "concat": [
+                                        "REAR_",
+                                        "%side"
+                                      ]
+                                    },
+                                    "TAILGATE": "TAILGATE",
+                                    "INNER_TAILGATE": "TAILGATE",
+                                    "FRUNK": "HOOD"
+                                  }
+                                }
+                              },
+                              "value": "@.value"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  [
+                    {
+                      "object": {
+                        "key": "HOOD",
+                        "value": "$.metrics.hoodStatus.value"
+                      }
+                    }
+                  ]
+                ]
+              },
+              "where": {
+                "and": [
+                  {
+                    "not": {
+                      "isNull": "@.key"
+                    }
+                  },
+                  {
+                    "not": {
+                      "isNull": "@.value"
+                    }
+                  },
+                  {
+                    "not": {
+                      "in": [
+                        {
+                          "upper": "@.value"
+                        },
+                        [
+                          "INVALID",
+                          "UNKNOWN"
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "key": "@.key",
+          "value": {
+            "ne": [
+              {
+                "upper": "@.value"
+              },
+              "CLOSED"
+            ]
+          },
+          "combine": "or"
+        }
+      },
+      "windowOpen": {
+        "let": {
+          "vars": {
+            "windows": {
+              "filter": {
+                "from": "$.metrics.windowStatus",
+                "where": {
+                  "isObject": "@"
+                }
+              }
+            }
+          },
+          "in": {
+            "if": [
+              {
+                "eq": [
+                  {
+                    "count": "%windows"
+                  },
+                  0
+                ]
+              },
+              null,
+              {
+                "any": {
+                  "from": "%windows",
+                  "where": {
+                    "or": [
+                      {
+                        "ne": [
+                          {
+                            "coalesce": [
+                              "@.value.doubleRange.lowerBound",
+                              0
+                            ]
+                          },
+                          0
+                        ]
+                      },
+                      {
+                        "ne": [
+                          {
+                            "coalesce": [
+                              "@.value.doubleRange.upperBound",
+                              0
+                            ]
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "parkingBrake": {
+        "coalesce": [
+          {
+            "boolean": "$.metrics.parkingBrakeStatus.value"
+          },
+          {
+            "lookup": {
+              "value": {
+                "upper": "$.metrics.parkingBrakeStatus.value"
+              },
+              "table": {
+                "ON": true,
+                "APPLIED": true,
+                "ENGAGED": true,
+                "SET": true,
+                "TRUE": true,
+                "OFF": false,
+                "NOT_APPLIED": false,
+                "RELEASED": false,
+                "DISENGAGED": false,
+                "FALSE": false
+              }
+            }
+          }
+        ]
+      },
+      "tirePressureKpa": {
+        "toMap": {
+          "from": {
+            "filter": {
+              "from": "$.metrics.tirePressure",
+              "where": {
+                "and": [
+                  {
+                    "isString": "@.vehicleWheel"
+                  },
+                  {
+                    "isNumber": "@.value"
+                  }
+                ]
+              }
+            }
+          },
+          "key": "@.vehicleWheel",
+          "value": "@.value"
+        }
+      },
+      "lowTires": {
+        "map": {
+          "from": {
+            "filter": {
+              "from": "$.metrics.tirePressure",
+              "where": {
+                "let": {
+                  "vars": {
+                    "pressure": "@.value",
+                    "placards": {
+                      "filter": {
+                        "from": {
+                          "map": {
+                            "from": {
+                              "split": [
+                                {
+                                  "string": {
+                                    "coalesce": [
+                                      "@.wheelPlacardFront",
+                                      "@.wheelPlacardRear"
+                                    ]
+                                  }
+                                },
+                                "/"
+                              ]
+                            },
+                            "to": {
+                              "parseNumber": "@"
+                            }
+                          }
+                        },
+                        "where": {
+                          "gt": [
+                            "@",
+                            0
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "in": {
+                    "and": [
+                      {
+                        "isString": "@.vehicleWheel"
+                      },
+                      {
+                        "isNumber": "%pressure"
+                      },
+                      {
+                        "gt": [
+                          {
+                            "count": "%placards"
+                          },
+                          0
+                        ]
+                      },
+                      {
+                        "lt": [
+                          "%pressure",
+                          {
+                            "mul": [
+                              0.85,
+                              {
+                                "min": "%placards"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "to": "@.vehicleWheel"
+        }
+      },
+      "latitude": {
+        "number": "$.metrics.position.value.location.lat"
+      },
+      "longitude": {
+        "number": "$.metrics.position.value.location.lon"
+      },
+      "speedKmh": {
+        "mul": [
+          {
+            "number": "$.metrics.speed.value"
+          },
+          3.6
+        ]
+      },
+      "engineRpm": {
+        "number": "$.metrics.engineSpeed.value"
+      },
+      "gear": {
+        "string": "$.metrics.gearLeverPosition.value"
+      },
+      "acceleratorPercent": {
+        "number": "$.metrics.acceleratorPedalPosition.value"
+      },
+      "brakePedal": {
+        "string": "$.metrics.brakePedalStatus.value"
+      },
+      "brakeTorque": {
+        "number": "$.metrics.brakeTorque.value"
+      },
+      "transmissionTorque": {
+        "number": "$.metrics.torqueAtTransmission.value"
+      },
+      "wheelTorque": {
+        "string": "$.metrics.wheelTorqueStatus.value"
+      },
+      "yawRate": {
+        "number": "$.metrics.yawRate.value"
+      },
+      "acceleration": {
+        "toMap": {
+          "from": {
+            "filter": {
+              "from": {
+                "entries": "$.metrics.acceleration.value"
+              },
+              "where": {
+                "and": [
+                  {
+                    "in": [
+                      "@.key",
+                      [
+                        "x",
+                        "y",
+                        "z"
+                      ]
+                    ]
+                  },
+                  {
+                    "isNumber": "@.value"
+                  }
+                ]
+              }
+            }
+          },
+          "key": "@.key",
+          "value": "@.value"
+        }
+      },
+      "warnings": {
+        "if": [
+          {
+            "isObject": "$.metrics.indicators"
+          },
+          {
+            "map": {
+              "from": {
+                "filter": {
+                  "from": {
+                    "entries": "$.metrics.indicators"
+                  },
+                  "where": {
+                    "eq": [
+                      "@.value.value",
+                      true
+                    ]
+                  }
+                }
+              },
+              "to": "@.key"
+            }
+          },
+          null
+        ]
+      },
+      "firmwareUpdateInProgress": {
+        "boolean": "$.metrics.firmwareUpgradeInProgress.value"
+      },
+      "firmwareUpdateState": {
+        "string": {
+          "coalesce": [
+            "$.states.deployment.value.toState",
+            "$.states.configurationUpdate.value.toState"
+          ]
+        }
+      },
+      "remoteStartSeconds": {
+        "let": {
+          "vars": {
+            "raw": "$.metrics.remoteStartCountdownTimer.value",
+            "seconds": {
+              "integer": "%raw"
+            },
+            "start": {
+              "coalesce": [
+                {
+                  "epoch": "$.metrics.remoteStartCountdownTimer.updateTime"
+                },
+                {
+                  "now": null
+                }
+              ]
+            }
+          },
+          "in": {
+            "if": [
+              {
+                "and": [
+                  {
+                    "gt": [
+                      "%seconds",
+                      0
+                    ]
+                  },
+                  {
+                    "lt": [
+                      {
+                        "now": null
+                      },
+                      {
+                        "add": [
+                          "%start",
+                          "%raw"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "%seconds",
+              0
+            ]
+          }
+        }
+      },
+      "commandsPrecluded": {
+        "let": {
+          "vars": {
+            "state": "$.states.commandPreclusion.value.toState"
+          },
+          "in": {
+            "if": [
+              {
+                "isNull": "%state"
+              },
+              null,
+              {
+                "eq": [
+                  {
+                    "upper": "%state"
+                  },
+                  "COMMANDS_PRECLUDED"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "dpfStatus": {
+        "string": "$.metrics.dieselExhaustFilterStatus.value"
+      },
+      "dpfSootPercent": {
+        "number": "$.metrics.dieselParticulateFilterSootLevel.value"
+      },
+      "exhaustOverTemp": {
+        "boolean": "$.metrics.indicators.dieselExhaustOverTemp.value"
+      },
+      "adBluePercent": {
+        "number": "$.metrics.dieselExhaustFluidLevel.value"
+      },
+      "adBlueRangeKm": {
+        "number": "$.metrics.dieselExhaustFluidLevelRangeRemaining.value"
+      },
+      "adBlueLow": {
+        "boolean": "$.metrics.indicators.dieselExhaustFluidLow.value"
+      },
+      "adBlueFault": {
+        "boolean": "$.metrics.indicators.dieselExhaustFluidSystemFault.value"
+      }
+    }
+  }
+}

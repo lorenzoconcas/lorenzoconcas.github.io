@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "prova",
+  "name": "Auto di prova",
+  "version": "1.0.0",
+  "author": "AutoGarage",
+  "description": "Un servizio finto con un'auto inventata, per vedere come funziona un connettore.",
+  "hosts": {
+    "auth": [
+      "lorenzoconcas.it"
+    ],
+    "data": [
+      "lorenzoconcas.it"
+    ]
+  },
+  "variables": {
+    "base": "https://lorenzoconcas.it/autogarage/connettori/prova"
+  },
+  "auth": {
+    "login": {
+      "url": "{{config.base}}/accesso.html",
+      "redirectPrefix": "autogaragedemo://",
+      "exchange": [
+        {
+          "id": "prova",
+          "token": "prova",
+          "request": {
+            "method": "GET",
+            "url": "{{config.base}}/token.json"
+          }
+        }
+      ]
+    },
+    "tokens": [
+      {
+        "id": "prova",
+        "map": {
+          "access": "$.access_token",
+          "expiresIn": "$.expires_in"
+        },
+        "refresh": {
+          "method": "GET",
+          "url": "{{config.base}}/token.json"
+        }
+      }
+    ]
+  },
+  "vehicles": {
+    "request": {
+      "method": "GET",
+      "url": "{{config.base}}/veicoli.json"
+    },
+    "items": "$"
+  },
+  "status": {
+    "request": {
+      "method": "GET",
+      "url": "{{config.base}}/stato.json"
+    },
+    "fields": {
+      "odometerKm": "$.odometerKm",
+      "fuelPercent": "$.fuelPercent",
+      "fuelRangeKm": "$.fuelRangeKm",
+      "oilLifePercent": "$.oilLifePercent",
+      "outsideTempC": "$.outsideTempC",
+      "lock": "$.lock",
+      "doorOpen": "$.doorOpen",
+      "windowOpen": "$.windowOpen",
+      "latitude": "$.latitude",
+      "longitude": "$.longitude",
+      "tirePressureKpa": "$.tirePressureKpa"
+    }
+  },
+  "commands": {
+    "lock": {
+      "request": {
+        "method": "GET",
+        "url": "{{config.base}}/comando.json"
+      },
+      "commandId": "$.id"
+    },
+    "unlock": {
+      "request": {
+        "method": "GET",
+        "url": "{{config.base}}/comando.json"
+      },
+      "commandId": "$.id"
+    },
+    "remoteStart": {
+      "request": {
+        "method": "GET",
+        "url": "{{config.base}}/comando.json"
+      },
+      "commandId": "$.id"
+    },
+    "cancelRemoteStart": {
+      "request": {
+        "method": "GET",
+        "url": "{{config.base}}/comando.json"
+      },
+      "commandId": "$.id"
+    },
+    "refresh": {
+      "request": {
+        "method": "GET",
+        "url": "{{config.base}}/comando.json"
+      },
+      "commandId": "$.id"
+    },
+    "honkShort": {
+      "request": {
+        "method": "GET",
+        "url": "{{config.base}}/comando.json"
+      },
+      "commandId": "$.id"
+    },
+    "honkAndFlash": {
+      "request": {
+        "method": "GET",
+        "url": "{{config.base}}/comando.json"
+      },
+      "commandId": "$.id"
+    }
+  }
+}
