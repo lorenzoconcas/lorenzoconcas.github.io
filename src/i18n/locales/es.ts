@@ -63,6 +63,23 @@ export const es: Locale = {
     'footer.contacts': 'Contacto',
   },
   apps: {
+    photonium: {
+      title: "Photonium – Astrofotografía y apilado para iPhone y iPad",
+      summary: "Estrellas, Vía Láctea, Luna y macro: dispara en secuencia, apila y revela en el teléfono.",
+      lead: "Un cuarto oscuro para el cielo nocturno y la macro: toma una serie de fotos, las alinea, las apila y te deja revelar el resultado, todo en el teléfono.",
+      features: [
+        { title: "Disparo en secuencia", text: "Exposición, ISO, enfoque y balance de blancos manuales o automáticos, en RAW y, en los modelos que lo ofrecen, ProRAW." },
+        { title: "Apilado", text: "Alineación automática, selección por calidad, sigma clipping y calibración con darks, flats y bias." },
+        { title: "Macro", text: "Apilado de enfoque: varios planos de enfoque en una sola imagen nítida." },
+        { title: "Revelado", text: "Degradados y contaminación lumínica, color de las estrellas, ruido y nitidez; exporta en TIFF, FITS, JPEG, PNG y HEIF." },
+        { title: "Cielo", text: "Fase lunar, crepúsculos, planetas y mapa del cielo, incluso sin conexión." },
+        { title: "Visión nocturna", text: "Toda la interfaz en rojo, para no deslumbrar los ojos acostumbrados a la oscuridad." },
+      ],
+      notes: [
+        "Próximamente en el App Store para iPhone y iPad con iOS 18 o posterior. La app está en italiano.",
+        "La exposición máxima de una foto es la que iOS permite a las apps: el tiempo largo se consigue apilando muchas fotos, con el teléfono sobre un apoyo estable.",
+      ],
+    },
     autogarage: {
       title: AUTOGARAGE_APK ? "AutoGarage – Tu coche en iPhone, iPad y Android" : "AutoGarage – Tu coche en iPhone y iPad",
       summary: "Tu coche en el teléfono: autonomía, cierre, neumáticos, posición y órdenes a distancia, mediante conectores. Sin servidores intermedios.",

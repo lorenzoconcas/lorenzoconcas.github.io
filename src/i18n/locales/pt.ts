@@ -63,6 +63,23 @@ export const pt: Locale = {
     'footer.contacts': 'Contacto',
   },
   apps: {
+    photonium: {
+      title: "Photonium – Astrofotografia e empilhamento para iPhone e iPad",
+      summary: "Estrelas, Via Láctea, Lua e macro: fotografe em sequência, empilhe e revele no telemóvel.",
+      lead: "Uma câmara escura para o céu noturno e para a macro: tira uma série de fotos, alinha-as, empilha-as e deixa-o revelar o resultado, tudo no telemóvel.",
+      features: [
+        { title: "Disparo em sequência", text: "Exposição, ISO, foco e balanço de brancos manuais ou automáticos, em RAW e, nos modelos que o permitem, ProRAW." },
+        { title: "Empilhamento", text: "Alinhamento automático, seleção pela qualidade, sigma clipping e calibração com darks, flats e bias." },
+        { title: "Macro", text: "Focus stacking: vários planos de foco numa única imagem nítida." },
+        { title: "Revelação", text: "Gradientes e poluição luminosa, cor das estrelas, ruído e nitidez; exporta em TIFF, FITS, JPEG, PNG e HEIF." },
+        { title: "Céu", text: "Fase da Lua, crepúsculos, planetas e mapa do céu, mesmo sem rede." },
+        { title: "Visão noturna", text: "Toda a interface a vermelho, para não encandear os olhos habituados ao escuro." },
+      ],
+      notes: [
+        "Em breve na App Store para iPhone e iPad com iOS 18 ou posterior. A app está em italiano.",
+        "A exposição máxima de uma foto é a que o iOS permite às apps: o tempo longo obtém-se empilhando várias fotos, com o telemóvel num apoio estável.",
+      ],
+    },
     autogarage: {
       title: AUTOGARAGE_APK ? "AutoGarage – O teu carro no iPhone, iPad e Android" : "AutoGarage – O teu carro no iPhone e iPad",
       summary: "O teu carro no telemóvel: autonomia, trancas, pneus, posição e comandos à distância, através de conectores. Sem servidores intermédios.",

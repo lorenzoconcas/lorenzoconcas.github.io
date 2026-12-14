@@ -63,6 +63,23 @@ export const fr: Locale = {
     'footer.contacts': 'Contact',
   },
   apps: {
+    photonium: {
+      title: "Photonium – Astrophotographie et empilement pour iPhone et iPad",
+      summary: "Étoiles, Voie lactée, Lune et macro : photographiez en rafale, empilez et développez sur le téléphone.",
+      lead: "Une chambre noire pour le ciel nocturne et la macro : elle prend une série de photos, les aligne, les empile et vous laisse développer le résultat, le tout sur le téléphone.",
+      features: [
+        { title: "Prise de vue en séquence", text: "Pose, ISO, mise au point et balance des blancs manuelles ou automatiques, en RAW et, sur les modèles compatibles, ProRAW." },
+        { title: "Empilement", text: "Alignement automatique, tri selon la qualité, sigma clipping et calibration avec darks, flats et bias." },
+        { title: "Macro", text: "Focus stacking : plusieurs plans de netteté en une seule image." },
+        { title: "Développement", text: "Dégradés et pollution lumineuse, couleur des étoiles, bruit et netteté ; export en TIFF, FITS, JPEG, PNG et HEIF." },
+        { title: "Ciel", text: "Phase de la Lune, crépuscules, planètes et carte du ciel, même hors ligne." },
+        { title: "Vision nocturne", text: "Toute l’interface en rouge, pour ne pas éblouir des yeux habitués à l’obscurité." },
+      ],
+      notes: [
+        "Bientôt sur l’App Store pour iPhone et iPad avec iOS 18 ou ultérieur. L’application est en italien.",
+        "La pose maximale d’une photo est celle qu’iOS accorde aux applications : le temps long s’obtient en empilant plusieurs photos, le téléphone posé sur un support stable.",
+      ],
+    },
     autogarage: {
       title: AUTOGARAGE_APK ? "AutoGarage – Votre voiture sur iPhone, iPad et Android" : "AutoGarage – Votre voiture sur iPhone et iPad",
       summary: "Votre voiture sur le téléphone : autonomie, verrouillage, pneus, position et commandes à distance, grâce aux connecteurs. Sans serveur intermédiaire.",

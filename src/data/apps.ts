@@ -5,6 +5,7 @@ import curalinkIcon from '../assets/apps/curalink.png'
 import speseIcon from '../assets/apps/spese-immobili.png'
 import eldercareIcon from '../assets/apps/eldercare.png'
 import autogarageIcon from '../assets/apps/autogarage.png'
+import photoniumIcon from '../assets/apps/photonium.png'
 import { AUTOGARAGE_APK } from './flags'
 
 import eldercarePrivacyIt from '../content/privacy/eldercare.it.html?raw'
@@ -20,6 +21,8 @@ import minitvPrivacyEs from '../content/privacy/minitv.es.html?raw'
 import minitvPrivacyPt from '../content/privacy/minitv.pt.html?raw'
 import racemapPrivacy from '../content/privacy/racemap.html?raw'
 import curalinkPrivacy from '../content/privacy/curalink.html?raw'
+import photoniumPrivacyIt from '../content/privacy/photonium.it.html?raw'
+import photoniumPrivacyEn from '../content/privacy/photonium.en.html?raw'
 import spesePrivacyIt from '../content/privacy/spese-immobili.it.html?raw'
 import spesePrivacyEn from '../content/privacy/spese-immobili.en.html?raw'
 import spesePrivacyFr from '../content/privacy/spese-immobili.fr.html?raw'
@@ -274,6 +277,36 @@ export const apps: AppInfo[] = [
       { lang: 'en', label: 'English', heading: 'Privacy Policy', html: eldercarePrivacyEn },
     ],
     homeLinks: [{ label: 'App Store', href: 'https://apps.apple.com/it/app/eldercare-documenti-e-spese/id6844605328', external: true }],
+  },
+  {
+    slug: 'photonium',
+    name: 'Photonium',
+    title: "Photonium – Astrofotografia e stacking per iPhone e iPad",
+    summary: "Stelle, Via Lattea, Luna e macro: scatta in sequenza, somma e sviluppa sul telefono.",
+    lead: "Una camera oscura per il cielo notturno e per la macro: scatta una serie di foto, le allinea, le somma e ti lascia sviluppare il risultato, tutto sul telefono.",
+    icon: photoniumIcon,
+    color: '#8a857a',
+    platforms: ['iOS', 'iPadOS'],
+    soon: true,
+    // Il link allo store va aggiunto qui ({ kind: 'ios', href }) quando l'app è approvata.
+    features: [
+      { title: "Scatto in sequenza", text: "Posa, ISO, fuoco e bianco manuali o automatici, in RAW e, sui modelli che lo offrono, ProRAW." },
+      { title: "Somma degli scatti", text: "Allineamento automatico, scelta in base alla qualità, sigma clipping e calibrazione con dark, flat e bias." },
+      { title: "Macro", text: "Focus stacking: più piani di fuoco in un’unica immagine nitida." },
+      { title: "Sviluppo", text: "Gradienti e inquinamento luminoso, colore delle stelle, rumore e nitidezza; esporta in TIFF, FITS, JPEG, PNG e HEIF." },
+      { title: "Cielo", text: "Fase della Luna, crepuscoli, pianeti e mappa del cielo, anche senza rete." },
+      { title: "Visione notturna", text: "Tutta l’interfaccia in rosso, per non abbagliare gli occhi abituati al buio." },
+    ],
+    stores: [],
+    notes: [
+      "In arrivo su App Store per iPhone e iPad con iOS 18 o successivo. L’app è in italiano.",
+      "La posa massima di un singolo scatto è quella che iOS concede alle app: il tempo lungo si ottiene sommando più scatti, con il telefono su un appoggio stabile.",
+    ],
+    privacy: [
+      { lang: 'it', label: 'Italiano', heading: 'Informativa sulla privacy', html: photoniumPrivacyIt },
+      { lang: 'en', label: 'English', heading: 'Privacy Policy', html: photoniumPrivacyEn },
+    ],
+    homeLinks: [],
   },
 ]
 

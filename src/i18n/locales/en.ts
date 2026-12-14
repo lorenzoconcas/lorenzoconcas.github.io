@@ -63,6 +63,23 @@ export const en: Locale = {
     'footer.contacts': 'Contact',
   },
   apps: {
+    photonium: {
+      title: "Photonium – Astrophotography and stacking for iPhone and iPad",
+      summary: "Stars, Milky Way, Moon and macro: shoot a sequence, stack it and process it on your phone.",
+      lead: "A darkroom for the night sky and for macro: it takes a series of photos, aligns and stacks them and lets you process the result, all on your phone.",
+      features: [
+        { title: "Sequence shooting", text: "Manual or automatic exposure, ISO, focus and white balance, in RAW and, on models that offer it, ProRAW." },
+        { title: "Stacking", text: "Automatic alignment, selection by quality, sigma clipping and calibration with dark, flat and bias frames." },
+        { title: "Macro", text: "Focus stacking: several focus planes in one sharp image." },
+        { title: "Processing", text: "Gradients and light pollution, star colour, noise and sharpness; export to TIFF, FITS, JPEG, PNG and HEIF." },
+        { title: "Sky", text: "Moon phase, twilight, planets and a sky map, even offline." },
+        { title: "Night vision", text: "The whole interface in red, so your dark-adapted eyes are not dazzled." },
+      ],
+      notes: [
+        "Coming to the App Store for iPhone and iPad with iOS 18 or later. The app is in Italian.",
+        "The longest single exposure is what iOS allows apps: long integration comes from stacking many shots, with the phone on a stable support.",
+      ],
+    },
     autogarage: {
       title: AUTOGARAGE_APK ? "AutoGarage – Your car on iPhone, iPad and Android" : "AutoGarage – Your car on iPhone and iPad",
       summary: "Your car on your phone: range, locks, tyres, position and remote commands, through connectors. No middle servers.",

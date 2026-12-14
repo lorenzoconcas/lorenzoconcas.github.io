@@ -70,7 +70,7 @@ export interface AppText {
   features: { title: string; text: string }[]
   notes: string[]
 }
-export type AppSlug = 'travelbuddy' | 'minitv' | 'racemap' | 'curalink' | 'spese-immobili' | 'eldercare' | 'autogarage'
+export type AppSlug = 'travelbuddy' | 'minitv' | 'racemap' | 'curalink' | 'spese-immobili' | 'eldercare' | 'autogarage' | 'photonium'
 export type ProjectKey =
   | 'HSB'
   | 'GeniaLogic'

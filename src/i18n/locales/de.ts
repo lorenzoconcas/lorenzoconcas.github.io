@@ -63,6 +63,23 @@ export const de: Locale = {
     'footer.contacts': 'Kontakt',
   },
   apps: {
+    photonium: {
+      title: "Photonium – Astrofotografie und Stacking für iPhone und iPad",
+      summary: "Sterne, Milchstraße, Mond und Makro: in Serie aufnehmen, stacken und auf dem Telefon entwickeln.",
+      lead: "Eine Dunkelkammer für den Nachthimmel und für Makro: Sie nimmt eine Fotoserie auf, richtet sie aus, stackt sie und lässt dich das Ergebnis entwickeln, alles auf dem Telefon.",
+      features: [
+        { title: "Serienaufnahme", text: "Belichtung, ISO, Fokus und Weißabgleich manuell oder automatisch, in RAW und, auf unterstützten Modellen, ProRAW." },
+        { title: "Stacking", text: "Automatische Ausrichtung, Auswahl nach Qualität, Sigma-Clipping und Kalibrierung mit Darks, Flats und Bias." },
+        { title: "Makro", text: "Focus Stacking: mehrere Schärfeebenen in einem scharfen Bild." },
+        { title: "Entwicklung", text: "Verläufe und Lichtverschmutzung, Sternfarben, Rauschen und Schärfe; Export als TIFF, FITS, JPEG, PNG und HEIF." },
+        { title: "Himmel", text: "Mondphase, Dämmerung, Planeten und Himmelskarte, auch offline." },
+        { title: "Nachtsicht", text: "Die ganze Oberfläche in Rot, um an die Dunkelheit gewöhnte Augen nicht zu blenden." },
+      ],
+      notes: [
+        "Bald im App Store für iPhone und iPad ab iOS 18. Die App ist auf Italienisch.",
+        "Die längste Einzelbelichtung ist die, die iOS Apps erlaubt: Lange Integration entsteht durch Stacken vieler Aufnahmen, mit dem Telefon auf einer stabilen Unterlage.",
+      ],
+    },
     autogarage: {
       title: AUTOGARAGE_APK ? "AutoGarage – Dein Auto auf iPhone, iPad und Android" : "AutoGarage – Dein Auto auf iPhone und iPad",
       summary: "Dein Auto auf dem Telefon: Reichweite, Verriegelung, Reifen, Standort und Fernbefehle, über Konnektoren. Ohne Zwischenserver.",
