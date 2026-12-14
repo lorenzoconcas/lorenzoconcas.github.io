@@ -1,11 +1,6 @@
 {
-  "versionCode": 19,
+  "versionCode": 0,
   "versionName": "3.4.0",
   "apkUrl": "https://lorenzoconcas.it/autogarage/AutoGarage.apk",
-  "notes": [
-    "Widget: stato dell’auto, comandi a distanza e i due insieme, ognuno con l’auto che scegli.",
-    "I comandi dal widget partono senza aprire l’app; Apri e Avvia chiedono un secondo tocco.",
-    "Widget «Diagnostica» con i dati dell’adattatore OBD che scegli.",
-    "«Continua in background» in Diagnostica: la lettura prosegue fuori dall’app, con una notifica."
-  ]
+  "notes": []
 }

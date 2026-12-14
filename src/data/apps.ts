@@ -32,7 +32,7 @@ export const CONTACT_EMAIL = 'contact@lorenzoconcas.it'
 export const SUPPORT_EMAIL = 'appstore@lorenzoconcas.it'
 const base = import.meta.env.BASE_URL
 
-export type StoreKind = 'ios' | 'mac' | 'apk' | 'apk-preview' | 'web' | 'testflight'
+export type StoreKind = 'ios' | 'mac' | 'apk' | 'web' | 'testflight'
 
 export interface Store { kind: StoreKind; href: string }
 export interface PrivacyDoc { lang: string; label: string; heading: string; html: string }
@@ -224,7 +224,7 @@ export const apps: AppInfo[] = [
       "In arrivo su App Store per iPhone e iPad con iOS 15 o successivo; i widget richiedono iOS 17. L’app è in italiano.",
       "Per leggere e comandare un’auto serve un connettore, scelto e importato da chi usa l’app. I connettori scritti da altri non sono controllati dallo sviluppatore.",
       "App indipendente, non affiliata né approvata da costruttori di automobili; i marchi appartengono ai rispettivi proprietari.",
-      ...(AUTOGARAGE_APK ? ["Per Android è disponibile la versione 3.4 come file APK (non è sul Play Store), per telefoni a 64 bit: consenti l’installazione da questa fonte quando Android lo chiede. Si collega direttamente a FordPass e Uconnect con servizi non documentati, derivati dai progetti ha-fordpass (Apache 2.0) e py-uconnect (MIT): può smettere di funzionare in qualsiasi momento e l’uso è a tuo rischio, anche per il tuo account."] : []),
+      ...(AUTOGARAGE_APK ? ["Per Android è disponibile la versione 4.0 come file APK (non è sul Play Store), per telefoni a 64 bit: consenti l’installazione da questa fonte quando Android lo chiede. Come su iPhone, si collega ai servizi online con i connettori."] : []),
       "Mappe © OpenStreetMap. Modelli 3D: Ddiaz Design (sketchfab.com/ddiaz-design), CC BY-NC-SA 4.0; Nieve5677 (sketchfab.com), CC BY 4.0; Zifir3D (BlendKit). I modelli sono stati modificati.",
     ],
     icon: autogarageIcon,
@@ -232,19 +232,13 @@ export const apps: AppInfo[] = [
     platforms: AUTOGARAGE_APK ? ['iOS', 'iPadOS', 'Android'] : ['iOS', 'iPadOS'],
     soon: !AUTOGARAGE_APK,
     // Il link allo store va aggiunto qui ({ kind: 'ios', href }) quando l'app è approvata.
-    // La 3.5 è di prova: non è in android.json, quindi l'app non la propone come aggiornamento.
-    stores: AUTOGARAGE_APK
-      ? [
-          { kind: 'apk', href: `${base}autogarage/AutoGarage.apk` },
-          { kind: 'apk-preview', href: `${base}autogarage/AutoGarage-3.5.apk` },
-        ]
-      : [],
+    stores: AUTOGARAGE_APK ? [{ kind: 'apk', href: `${base}autogarage/AutoGarage-4.apk` }] : [],
     privacy: [
       { lang: 'it', label: 'Italiano', heading: 'Informativa sulla privacy', html: autogaragePrivacyIt },
       { lang: 'en', label: 'English', heading: 'Privacy Policy', html: autogaragePrivacyEn },
     ],
     homeLinks: [
-      ...(AUTOGARAGE_APK ? [{ label: 'APK Android', href: `${base}autogarage/AutoGarage.apk`, external: true }] : []),
+      ...(AUTOGARAGE_APK ? [{ label: 'APK Android', href: `${base}autogarage/AutoGarage-4.apk`, external: true }] : []),
       { label: 'Connettori', href: `${base}autogarage/connettori/index.html`, external: true },
       { label: 'Creare un connettore', href: `${base}autogarage/connettori/guida.html`, external: true },
     ],

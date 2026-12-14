@@ -1,4 +1,3 @@
-// AutoGarage: l'APK Android (3.4, con accesso Ford e Uconnect incorporato) sulla pagina dell'app.
-// Da mettere a false prima di mandare l'app iOS in revisione: spariscono download, testi su Android
-// e note sui due servizi, in tutte le lingue. L'informativa resta.
+// AutoGarage: l'APK Android (4.0, si collega con i connettori) sulla pagina dell'app.
+// Mettendolo a false spariscono download, testi su Android e nota, in tutte le lingue.
 export const AUTOGARAGE_APK: boolean = true
