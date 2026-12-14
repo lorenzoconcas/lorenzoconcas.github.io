@@ -385,9 +385,12 @@ export const apps: AppInfo[] = [
         text: 'I dati stanno sul dispositivo e nel tuo iCloud. Niente account, pubblicità o tracciamento.',
       },
     ],
-    stores: [{ kind: 'ios', href: 'https://apps.apple.com/it/app/eldercare-documenti-e-spese/id6844605328' }],
+    stores: [
+      { kind: 'ios', href: 'https://apps.apple.com/it/app/eldercare-documenti-e-spese/id6844605328' },
+      { kind: 'mac', href: 'https://apps.apple.com/it/app/eldercare-documenti-e-spese/id6844605328' },
+    ],
     notes: [
-      'Richiede iOS 26 o iPadOS 26. La versione per Mac, con macOS 26, è in arrivo.',
+      'Richiede iOS 26, iPadOS 26 o macOS 26.',
       'Gratis. ElderCare Pro è un acquisto unico, condivisibile «In famiglia»: Apple Intelligence per leggere e spiegare i documenti, domande sui propri dati, report e condivisione con i familiari. Prezzo di lancio 5,99 € fino al 28 febbraio 2027, poi 9,99 €.',
       'Le funzioni con Apple Intelligence richiedono un dispositivo compatibile. ElderCare non fornisce consigli medici, fiscali o legali.',
     ],

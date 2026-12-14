@@ -177,7 +177,7 @@ export const en: Locale = {
         },
       ],
       notes: [
-        'Requires iOS 26 or iPadOS 26. The Mac version, for macOS 26, is coming soon. The app is in Italian.',
+        'Requires iOS 26, iPadOS 26 or macOS 26. The app is in Italian.',
         'Free. ElderCare Pro is a one-time purchase, shareable with Family Sharing: Apple Intelligence to read and explain documents, questions about your data, reports and sharing with relatives. Launch price €5.99 until 28 February 2027, then €9.99.',
         'Apple Intelligence features need a compatible device. ElderCare does not give medical, tax or legal advice.',
       ],
