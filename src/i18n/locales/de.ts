@@ -102,7 +102,7 @@ export const de: Locale = {
         { title: "Ohne Server von Dritten", text: "Die Daten bleiben auf deinem Gerät und in deiner iCloud. Kein Konto, keine Werbung, kein Tracking." },
       ],
       notes: [
-        "Demnächst im App Store für iPhone, iPad und Mac, mit iOS 26, iPadOS 26 oder macOS 26. Die App ist auf Italienisch.",
+        "Erfordert iOS 26 oder iPadOS 26. Die Mac-Version für macOS 26 folgt demnächst. Die App ist auf Italienisch.",
         "Kostenlos. ElderCare Pro ist ein einmaliger Kauf, per Familienfreigabe teilbar: Apple Intelligence zum Lesen und Erklären von Dokumenten, Fragen zu den eigenen Daten, Berichte und Teilen mit Angehörigen. Einführungspreis 5,99 € bis 28. Februar 2027, danach 9,99 €.",
         "Funktionen mit Apple Intelligence brauchen ein kompatibles Gerät. ElderCare gibt keine medizinische, steuerliche oder rechtliche Beratung.",
       ],

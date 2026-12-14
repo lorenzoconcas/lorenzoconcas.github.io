@@ -257,7 +257,7 @@ export const apps: AppInfo[] = [
     icon: eldercareIcon,
     color: '#d6324f',
     platforms: ['iOS', 'iPadOS', 'macOS'],
-    soon: true,
+    version: '1.0',
     features: [
       { title: "Documenti in ordine", text: "Scansiona, fotografa o importa: il testo è letto sul dispositivo e propone importo, data e fornitore. Carta d’identità e tessera sanitaria restano a portata di mano." },
       { title: "Farmaci e cure", text: "Orari, dosi prese, scorte con la stima di quando finiscono, cure di ogni giorno e misurazioni con il grafico." },
@@ -266,9 +266,11 @@ export const apps: AppInfo[] = [
       { title: "Anagrafica dal documento", text: "Nome, data di nascita e codice fiscale letti da carta d’identità o tessera sanitaria, sul dispositivo." },
       { title: "Senza server di terzi", text: "I dati stanno sul dispositivo e nel tuo iCloud. Niente account, pubblicità o tracciamento." },
     ],
-    stores: [],
+    stores: [
+      { kind: 'ios', href: 'https://apps.apple.com/it/app/eldercare-documenti-e-spese/id6844605328' },
+    ],
     notes: [
-      "In arrivo su App Store per iPhone, iPad e Mac, con iOS 26, iPadOS 26 o macOS 26.",
+      "Richiede iOS 26 o iPadOS 26. La versione per Mac, con macOS 26, è in arrivo.",
       "Gratis. ElderCare Pro è un acquisto unico, condivisibile «In famiglia»: Apple Intelligence per leggere e spiegare i documenti, domande sui propri dati, report e condivisione con i familiari. Prezzo di lancio 5,99 € fino al 28 febbraio 2027, poi 9,99 €.",
       "Le funzioni con Apple Intelligence richiedono un dispositivo compatibile. ElderCare non fornisce consigli medici, fiscali o legali.",
     ],
@@ -276,7 +278,7 @@ export const apps: AppInfo[] = [
       { lang: 'it', label: 'Italiano', heading: 'Informativa sulla privacy', html: eldercarePrivacyIt },
       { lang: 'en', label: 'English', heading: 'Privacy Policy', html: eldercarePrivacyEn },
     ],
-    homeLinks: [],
+    homeLinks: [{ label: 'App Store', href: 'https://apps.apple.com/it/app/eldercare-documenti-e-spese/id6844605328', external: true }],
   },
 ]
 
