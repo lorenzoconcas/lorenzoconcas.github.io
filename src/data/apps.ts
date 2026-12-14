@@ -5,6 +5,7 @@ import curalinkIcon from '../assets/apps/curalink.png'
 import speseIcon from '../assets/apps/spese-immobili.png'
 import eldercareIcon from '../assets/apps/eldercare.png'
 import autogarageIcon from '../assets/apps/autogarage.png'
+import { AUTOGARAGE_APK } from './flags'
 
 import eldercarePrivacyIt from '../content/privacy/eldercare.it.html?raw'
 import eldercarePrivacyEn from '../content/privacy/eldercare.en.html?raw'
@@ -203,41 +204,41 @@ export const apps: AppInfo[] = [
   {
     slug: 'autogarage',
     name: 'AutoGarage',
-    title: 'AutoGarage – Stato e comandi della tua auto, per Android',
-    summary: 'La tua auto sul telefono: autonomia, chiusure, gomme, posizione e comandi a distanza. Senza server intermedi.',
-    lead: 'Un’app personale e non ufficiale per seguire e comandare la propria auto (Ford, Fiat, Jeep, Alfa Romeo e le altre Stellantis) con il proprio account, con un’interfaccia che prende il colore della carrozzeria. Le auto non collegate si aggiungono scrivendo i dati a mano.',
+    title: AUTOGARAGE_APK ? "AutoGarage – La tua auto su iPhone, iPad e Android" : "AutoGarage – La tua auto su iPhone e iPad",
+    summary: "La tua auto sul telefono: autonomia, chiusure, gomme, posizione e comandi a distanza, con i connettori. Senza server intermedi.",
+    lead: "Un garage personale per le tue auto, con un’interfaccia che prende il colore della carrozzeria. Si collega ai servizi online attraverso i connettori che importi tu; le altre auto si aggiungono scrivendo i dati a mano.",
+    features: [
+      { title: "A colpo d’occhio", text: "Autonomia, carburante e stato di chiusura, con tasti e schede che scegli e riordini tu." },
+      { title: "Connettori", text: "File che descrivono come parlare con il servizio di un’auto. Prima di importarne uno vedi con quali domini comunicherà; c’è un’auto di prova per vedere come funziona." },
+      { title: "Comandi a distanza", text: "Chiudi e apri le portiere, avvia il motore, regola il clima, fai suonare l’auto per ritrovarla: ciò che offrono il connettore e l’auto. Aprire e avviare chiedono Face ID, impronta o codice." },
+      { title: "Widget", text: "Sulla schermata Home: stato dell’auto, comandi a distanza e dati dell’adattatore OBD, per l’auto che scegli." },
+      { title: "Stato del veicolo", text: "Pressione delle gomme, olio, spie e chilometri, se l’auto li comunica." },
+      { title: "Dov’è parcheggiata", text: "La posizione sulla mappa e le indicazioni per raggiungerla." },
+      { title: "Diagnostica", text: "Con un adattatore OBD Wi-Fi o Bluetooth LE: dati dal vivo e grafici, errori della centralina motore e filtro antiparticolato." },
+      { title: "In 3D", text: "Per alcuni modelli si può scaricare l’auto in 3D: ruota, mostra le pressioni, apre le portiere, accende fari e frecce." },
+      { title: "Anche senza collegamento", text: "Foto, chilometri, scadenze di assicurazione, bollo, revisione e tagliando." },
+      { title: "Carburante e rifornimenti", text: "I prezzi dei distributori vicini in Italia e il registro dei tuoi pieni, con spesa e consumo." },
+      { title: "Su un altro telefono", text: "Account e auto passano da un telefono all’altro con un QR, sulla rete di casa." },
+    ],
+    notes: [
+      "In arrivo su App Store per iPhone e iPad con iOS 15 o successivo; i widget richiedono iOS 17. L’app è in italiano.",
+      "Per leggere e comandare un’auto serve un connettore, scelto e importato da chi usa l’app. I connettori scritti da altri non sono controllati dallo sviluppatore.",
+      "App indipendente, non affiliata né approvata da costruttori di automobili; i marchi appartengono ai rispettivi proprietari.",
+      ...(AUTOGARAGE_APK ? ["Per Android è disponibile la versione 3.4 come file APK (non è sul Play Store), per telefoni a 64 bit: consenti l’installazione da questa fonte quando Android lo chiede. Si collega direttamente a FordPass e Uconnect con servizi non documentati, derivati dai progetti ha-fordpass (Apache 2.0) e py-uconnect (MIT): può smettere di funzionare in qualsiasi momento e l’uso è a tuo rischio, anche per il tuo account."] : []),
+      "Mappe © OpenStreetMap. Modelli 3D: Ddiaz Design (sketchfab.com/ddiaz-design), CC BY-NC-SA 4.0; Nieve5677 (sketchfab.com), CC BY 4.0; Zifir3D (BlendKit). I modelli sono stati modificati.",
+    ],
     icon: autogarageIcon,
     color: '#6b7a93',
-    platforms: ['Android'],
-    version: '3.4.0',
-    features: [
-      { title: 'A colpo d’occhio', text: 'Autonomia, carburante e stato di chiusura, con tasti e schede che scegli e riordini tu.' },
-      { title: 'Widget', text: 'Sulla schermata Home: stato dell’auto, comandi a distanza e dati dell’adattatore OBD, per l’auto che scegli.' },
-      { title: 'Comandi a distanza', text: 'Chiudi e apri le portiere, avvia il motore, regola il clima, fai suonare l’auto per ritrovarla.' },
-      { title: 'Connettori', text: 'Dalla prossima versione si possono importare connettori: file che descrivono come parlare con il servizio di un’auto. Ci sono un’auto di prova e un esempio con un’API ufficiale.' },
-      { title: 'Stato del veicolo', text: 'Pressione delle gomme, olio, temperature, spie e chilometri, se l’auto li comunica.' },
-      { title: 'Dov’è parcheggiata', text: 'La posizione sulla mappa e le indicazioni per raggiungerla.' },
-      { title: 'Il suo colore', text: 'Il tema segue la carrozzeria, chiaro o scuro. Puoi aggiungere più auto e più account.' },
-      { title: 'In 3D', text: 'Per alcuni modelli si può scaricare l’auto in 3D: ruota, mostra pressioni, apre le portiere, accende fari e frecce.' },
-      { title: 'Diagnostica', text: 'Con un adattatore OBD Wi-Fi o Bluetooth LE: dati dal vivo in Home e nei grafici, errori della centralina motore e filtro antiparticolato.' },
-      { title: 'Anche senza collegamento', text: 'Foto, chilometri, scadenze di assicurazione, bollo, revisione e tagliando, e rifornimenti.' },
-      { title: 'Su un altro telefono', text: 'Account e auto passano da un telefono all’altro con un QR, sulla rete di casa.' },
-      { title: 'Carburante e rifornimenti', text: 'I prezzi dei distributori vicini in Italia e il registro dei tuoi pieni, con spesa e consumo.' },
-    ],
-    stores: [{ kind: 'apk', href: `${base}autogarage/AutoGarage.apk` }],
-    notes: [
-      'App indipendente, non affiliata né approvata da Ford, Stellantis o altri costruttori; i marchi appartengono ai rispettivi proprietari.',
-      'Usa servizi dei costruttori non documentati: può smettere di funzionare in qualsiasi momento e l’uso è a tuo rischio, anche per il tuo account. Per stato e comandi serve un’auto collegata a un account FordPass o Uconnect; le funzioni dipendono dal modello.',
-      'Si installa dal file APK (non è sul Play Store), su telefoni Android a 64 bit: consenti l’installazione da questa fonte quando Android lo chiede. L’app segnala le nuove versioni.',
-      'La comunicazione con Ford deriva dal progetto ha-fordpass di marq24 (licenza Apache 2.0), quella con Uconnect da py-uconnect (licenza MIT). Mappe © OpenStreetMap.',
-      'Modelli 3D: Ford di Ddiaz Design (sketchfab.com/ddiaz-design), CC BY-NC-SA 4.0; Peugeot 208 di Nieve5677 (sketchfab.com), CC BY 4.0; Jeep Avenger di Zifir3D (BlendKit). I modelli sono stati modificati.',
-    ],
+    platforms: AUTOGARAGE_APK ? ['iOS', 'iPadOS', 'Android'] : ['iOS', 'iPadOS'],
+    soon: !AUTOGARAGE_APK,
+    // Il link allo store va aggiunto qui ({ kind: 'ios', href }) quando l'app è approvata.
+    stores: AUTOGARAGE_APK ? [{ kind: 'apk', href: `${base}autogarage/AutoGarage.apk` }] : [],
     privacy: [
       { lang: 'it', label: 'Italiano', heading: 'Informativa sulla privacy', html: autogaragePrivacyIt },
       { lang: 'en', label: 'English', heading: 'Privacy Policy', html: autogaragePrivacyEn },
     ],
     homeLinks: [
-      { label: 'APK Android', href: `${base}autogarage/AutoGarage.apk`, external: true },
+      ...(AUTOGARAGE_APK ? [{ label: 'APK Android', href: `${base}autogarage/AutoGarage.apk`, external: true }] : []),
       { label: 'Connettori', href: `${base}autogarage/connettori/index.html`, external: true },
     ],
   },

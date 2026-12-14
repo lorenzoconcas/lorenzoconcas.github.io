@@ -1,4 +1,5 @@
 import type { Locale } from './it'
+import { AUTOGARAGE_APK } from '../../data/flags'
 
 export const de: Locale = {
   ui: {
@@ -63,21 +64,28 @@ export const de: Locale = {
   },
   apps: {
     autogarage: {
-      title: "AutoGarage – Status und Steuerung deines Ford, für Android",
-      summary: "Dein Auto auf dem Handy: Reichweite, Verriegelung, Reifen, Standort und Fernbefehle. Ohne Zwischenserver.",
-      lead: "Eine persönliche, inoffizielle App, um einen Ford mit dem eigenen Konto zu verfolgen und zu steuern, mit einer Oberfläche in der Farbe des Lacks.",
+      title: AUTOGARAGE_APK ? "AutoGarage – Dein Auto auf iPhone, iPad und Android" : "AutoGarage – Dein Auto auf iPhone und iPad",
+      summary: "Dein Auto auf dem Telefon: Reichweite, Verriegelung, Reifen, Standort und Fernbefehle, über Konnektoren. Ohne Zwischenserver.",
+      lead: "Eine persönliche Garage für deine Autos, mit einer Oberfläche in der Farbe des Lacks. Sie verbindet sich über die Konnektoren, die du importierst, mit Online-Diensten; andere Autos legst du durch Eintippen der Daten an.",
       features: [
-        { title: "Auf einen Blick", text: "Reichweite, Kraftstoff und Verriegelung, mit Schnellkarten, die du wählst und sortierst." },
-        { title: "Fernbefehle", text: "Ver- und entriegeln, Motor starten, Klima einstellen, hupen lassen, um das Auto zu finden." },
-        { title: "Fahrzeugstatus", text: "Reifendruck, Öl, Temperaturen, Warnleuchten und Kilometerstand, sofern das Auto sie meldet." },
-        { title: "Wo du geparkt hast", text: "Der Standort auf der Karte und die Route dorthin." },
-        { title: "Seine Farbe", text: "Das Design folgt dem Lack, hell oder dunkel. Mehrere Autos und Konten möglich." },
+        { title: "Auf einen Blick", text: "Reichweite, Kraftstoff und Verriegelung, mit Tasten und Karten, die du wählst und anordnest." },
+        { title: "Konnektoren", text: "Dateien, die beschreiben, wie man mit dem Dienst eines Autos spricht. Vor dem Import siehst du, mit welchen Domains er kommuniziert; ein Demo-Auto zeigt, wie es funktioniert." },
+        { title: "Fernbefehle", text: "Ver- und entriegeln, Motor starten, Klima einstellen, hupen lassen, um das Auto zu finden: je nach Konnektor und Auto. Öffnen und Starten verlangen Face ID, Fingerabdruck oder Code." },
+        { title: "Widgets", text: "Auf dem Home-Bildschirm: Fahrzeugstatus, Fernbefehle und Werte des OBD-Adapters, für das gewählte Auto." },
+        { title: "Fahrzeugstatus", text: "Reifendruck, Öl, Warnleuchten und Kilometerstand, wenn das Auto sie meldet." },
+        { title: "Wo es parkt", text: "Der Standort auf der Karte und die Route dorthin." },
+        { title: "Diagnose", text: "Mit einem OBD-Adapter über WLAN oder Bluetooth LE: Live-Daten und Diagramme, Fehler des Motorsteuergeräts und Partikelfilter." },
+        { title: "In 3D", text: "Einige Modelle lassen sich in 3D laden: drehen, Reifendrücke sehen, Türen öffnen, Licht und Blinker einschalten." },
+        { title: "Auch ohne Verbindung", text: "Foto, Kilometerstand, Fristen für Versicherung, Steuer, Hauptuntersuchung und Wartung." },
+        { title: "Kraftstoff und Tankfüllungen", text: "Preise nahegelegener Tankstellen in Italien und ein Tankbuch mit Kosten und Verbrauch." },
+        { title: "Auf einem anderen Telefon", text: "Konten und Autos wandern per QR-Code über das Heimnetz von einem Telefon zum anderen." },
       ],
       notes: [
-        "Unabhängige App, weder mit der Ford Motor Company verbunden noch von ihr genehmigt; Marken gehören ihren Inhabern.",
-        "Sie nutzt nicht dokumentierte Ford-Dienste: Sie kann jederzeit aufhören zu funktionieren, die Nutzung erfolgt auf eigenes Risiko, auch für dein Konto. Nötig ist ein Auto in einem FordPass-Konto; die Funktionen hängen vom Modell ab.",
-        "Installation per APK-Datei (nicht im Play Store) auf 64-Bit-Android: Erlaube die Installation aus dieser Quelle, wenn Android fragt. Die App meldet neue Versionen.",
-        "Die Kommunikation mit Ford stammt vom Projekt ha-fordpass von marq24 (Apache-2.0-Lizenz). Karten © OpenStreetMap.",
+        "Bald im App Store für iPhone und iPad mit iOS 15 oder neuer; Widgets benötigen iOS 17. Die App ist auf Italienisch.",
+        "Zum Auslesen und Steuern eines Autos braucht es einen Konnektor, den die Nutzerin oder der Nutzer selbst auswählt und importiert. Konnektoren von anderen werden vom Entwickler nicht geprüft.",
+        "Unabhängige App, weder verbunden mit noch genehmigt von einem Autohersteller; die Marken gehören ihren Inhabern.",
+        ...(AUTOGARAGE_APK ? ["Für Android gibt es Version 3.4 als APK-Datei (nicht im Play Store), für 64-Bit-Telefone: Erlaube die Installation aus dieser Quelle, wenn Android danach fragt. Sie verbindet sich direkt mit FordPass und Uconnect über undokumentierte Dienste, abgeleitet von den Projekten ha-fordpass (Apache 2.0) und py-uconnect (MIT): Sie kann jederzeit ausfallen, die Nutzung erfolgt auf eigenes Risiko, auch für dein Konto."] : []),
+        "Karten © OpenStreetMap. 3D-Modelle: Ddiaz Design (sketchfab.com/ddiaz-design), CC BY-NC-SA 4.0; Nieve5677 (sketchfab.com), CC BY 4.0; Zifir3D (BlendKit). Die Modelle wurden verändert.",
       ],
     },
     eldercare: {

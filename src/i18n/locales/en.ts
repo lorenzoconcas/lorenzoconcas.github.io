@@ -1,4 +1,5 @@
 import type { Locale } from './it'
+import { AUTOGARAGE_APK } from '../../data/flags'
 
 export const en: Locale = {
   ui: {
@@ -63,21 +64,28 @@ export const en: Locale = {
   },
   apps: {
     autogarage: {
-      title: "AutoGarage – Status and controls for your Ford, on Android",
-      summary: "Your car on your phone: range, locks, tyres, position and remote commands. No middle servers.",
-      lead: "A personal, unofficial app to follow and control a Ford with your own account, with an interface that takes on the colour of the paintwork.",
+      title: AUTOGARAGE_APK ? "AutoGarage – Your car on iPhone, iPad and Android" : "AutoGarage – Your car on iPhone and iPad",
+      summary: "Your car on your phone: range, locks, tyres, position and remote commands, through connectors. No middle servers.",
+      lead: "A personal garage for your cars, with an interface that takes on the colour of the paintwork. It connects to online services through the connectors you import; other cars can be added by typing in their details.",
       features: [
-        { title: "At a glance", text: "Range, fuel and lock status, with quick cards you choose and reorder." },
-        { title: "Remote commands", text: "Lock and unlock, start the engine, set the climate, make the car honk to find it." },
-        { title: "Vehicle status", text: "Tyre pressure, oil, temperatures, warning lights and mileage, when the car reports them." },
+        { title: "At a glance", text: "Range, fuel and lock status, with buttons and cards you choose and reorder." },
+        { title: "Connectors", text: "Files that describe how to talk to a car’s service. Before importing one you see which domains it will talk to; a demo car shows how it works." },
+        { title: "Remote commands", text: "Lock and unlock, start the engine, set the climate, make the car honk to find it: whatever the connector and the car offer. Unlocking and starting ask for Face ID, fingerprint or passcode." },
+        { title: "Widgets", text: "On the Home Screen: car status, remote commands and OBD adapter readings, for the car you choose." },
+        { title: "Vehicle status", text: "Tyre pressure, oil, warning lights and mileage, when the car reports them." },
         { title: "Where you parked", text: "The position on a map and directions to get there." },
-        { title: "Its colour", text: "The theme follows the paintwork, light or dark. Add more cars and accounts." },
+        { title: "Diagnostics", text: "With a Wi-Fi or Bluetooth LE OBD adapter: live data and charts, engine control unit faults and particulate filter." },
+        { title: "In 3D", text: "Some models can be downloaded in 3D: rotate the car, see tyre pressures, open doors, switch on lights and indicators." },
+        { title: "Without a connection too", text: "Photo, mileage, and insurance, tax, inspection and service deadlines." },
+        { title: "Fuel and refuels", text: "Prices at nearby stations in Italy and a log of your fill-ups, with cost and consumption." },
+        { title: "On another phone", text: "Accounts and cars move between phones with a QR code, over your home network." },
       ],
       notes: [
-        "Independent app, not affiliated with or endorsed by Ford Motor Company; trademarks belong to their owners.",
-        "It uses undocumented Ford services: it may stop working at any time and you use it at your own risk, including for your account. You need a car linked to a FordPass account; features depend on the model.",
-        "Installed from an APK file (not on the Play Store), on 64-bit Android phones: allow installation from this source when Android asks. The app tells you about new versions.",
-        "Communication with Ford is derived from marq24’s ha-fordpass project (Apache 2.0 licence). Maps © OpenStreetMap.",
+        "Coming to the App Store for iPhone and iPad with iOS 15 or later; widgets need iOS 17. The app is in Italian.",
+        "Reading and controlling a car requires a connector, chosen and imported by the user. Connectors written by others are not reviewed by the developer.",
+        "Independent app, not affiliated with or endorsed by any car manufacturer; trademarks belong to their owners.",
+        ...(AUTOGARAGE_APK ? ["For Android, version 3.4 is available as an APK file (not on the Play Store), for 64-bit phones: allow installation from this source when Android asks. It connects directly to FordPass and Uconnect through undocumented services, derived from the ha-fordpass (Apache 2.0) and py-uconnect (MIT) projects: it may stop working at any time and you use it at your own risk, including for your account."] : []),
+        "Maps © OpenStreetMap. 3D models: Ddiaz Design (sketchfab.com/ddiaz-design), CC BY-NC-SA 4.0; Nieve5677 (sketchfab.com), CC BY 4.0; Zifir3D (BlendKit). The models have been modified.",
       ],
     },
     eldercare: {
