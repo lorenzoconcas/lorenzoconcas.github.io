@@ -32,7 +32,7 @@ export const CONTACT_EMAIL = 'contact@lorenzoconcas.it'
 export const SUPPORT_EMAIL = 'appstore@lorenzoconcas.it'
 const base = import.meta.env.BASE_URL
 
-export type StoreKind = 'ios' | 'mac' | 'apk' | 'web' | 'testflight'
+export type StoreKind = 'ios' | 'mac' | 'apk' | 'apk-preview' | 'web' | 'testflight'
 
 export interface Store { kind: StoreKind; href: string }
 export interface PrivacyDoc { lang: string; label: string; heading: string; html: string }
@@ -232,7 +232,13 @@ export const apps: AppInfo[] = [
     platforms: AUTOGARAGE_APK ? ['iOS', 'iPadOS', 'Android'] : ['iOS', 'iPadOS'],
     soon: !AUTOGARAGE_APK,
     // Il link allo store va aggiunto qui ({ kind: 'ios', href }) quando l'app è approvata.
-    stores: AUTOGARAGE_APK ? [{ kind: 'apk', href: `${base}autogarage/AutoGarage.apk` }] : [],
+    // La 3.5 è di prova: non è in android.json, quindi l'app non la propone come aggiornamento.
+    stores: AUTOGARAGE_APK
+      ? [
+          { kind: 'apk', href: `${base}autogarage/AutoGarage.apk` },
+          { kind: 'apk-preview', href: `${base}autogarage/AutoGarage-3.5.apk` },
+        ]
+      : [],
     privacy: [
       { lang: 'it', label: 'Italiano', heading: 'Informativa sulla privacy', html: autogaragePrivacyIt },
       { lang: 'en', label: 'English', heading: 'Privacy Policy', html: autogaragePrivacyEn },

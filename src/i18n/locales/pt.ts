@@ -34,6 +34,7 @@ export const pt: Locale = {
     'store.ios': 'Transferir na App Store',
     'store.mac': 'Transferir na Mac App Store',
     'store.apk': 'Transferir o APK Android',
+    'store.apkPreview': 'APK 3.5 de teste · conectores',
     'store.testflight': 'Experimente no TestFlight',
     'store.web': 'Abrir a app web',
     'extras.m3u': 'Ver um exemplo de lista M3U',

@@ -34,6 +34,7 @@ export const de: Locale = {
     'store.ios': 'Laden im App Store',
     'store.mac': 'Laden im Mac App Store',
     'store.apk': 'Android-APK herunterladen',
+    'store.apkPreview': 'Test-APK 3.5 · Konnektoren',
     'store.testflight': 'Auf TestFlight testen',
     'store.web': 'Web-App öffnen',
     'extras.m3u': 'Beispiel einer M3U-Playlist ansehen',

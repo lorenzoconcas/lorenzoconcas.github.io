@@ -31,6 +31,7 @@ export const ui = {
   'store.ios': 'Scarica da App Store',
   'store.mac': 'Scarica da Mac App Store',
   'store.apk': 'Scarica APK per Android',
+  'store.apkPreview': 'APK 3.5 di prova · connettori',
   'store.testflight': 'Provalo su TestFlight',
   'store.web': "Apri l'app web",
   'extras.m3u': 'Vedi un esempio di playlist M3U',
