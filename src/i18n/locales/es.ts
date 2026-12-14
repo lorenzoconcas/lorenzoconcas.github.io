@@ -29,7 +29,8 @@ export const es: Locale = {
     'app.privacyOnlyIt': 'Esta política solo está disponible en italiano.',
     'app.privacyLang': 'Idioma',
     'support.title': 'Soporte',
-    'support.body': 'Para recibir ayuda o resolver dudas sobre {name}, puedes contactarnos por correo electrónico en: {email}.',
+    'support.body':
+      'Para recibir ayuda o resolver dudas sobre {name}, puedes contactarnos por correo electrónico en: {email}.',
     'support.reply': 'Responderemos a tus solicitudes lo antes posible.',
     'store.ios': 'Descargar en App Store',
     'store.mac': 'Descargar en Mac App Store',
@@ -64,73 +65,148 @@ export const es: Locale = {
   },
   apps: {
     photonium: {
-      title: "Photonium – Astrofotografía y apilado para iPhone y iPad",
-      summary: "Estrellas, Vía Láctea, Luna y macro: dispara en secuencia, apila y revela en el teléfono.",
-      lead: "Un cuarto oscuro para el cielo nocturno y la macro: toma una serie de fotos, las alinea, las apila y te deja revelar el resultado, todo en el teléfono.",
+      title: 'Photonium – Astrofotografía y apilado para iPhone y iPad',
+      summary: 'Estrellas, Vía Láctea, Luna y macro: dispara en secuencia, apila y revela en el teléfono.',
+      lead: 'Un cuarto oscuro para el cielo nocturno y la macro: toma una serie de fotos, las alinea, las apila y te deja revelar el resultado, todo en el teléfono.',
       features: [
-        { title: "Disparo en secuencia", text: "Exposición, ISO, enfoque y balance de blancos manuales o automáticos, en RAW y, en los modelos que lo ofrecen, ProRAW." },
-        { title: "Apilado", text: "Alineación automática, selección por calidad, sigma clipping y calibración con darks, flats y bias." },
-        { title: "Macro", text: "Apilado de enfoque: varios planos de enfoque en una sola imagen nítida." },
-        { title: "Revelado", text: "Degradados y contaminación lumínica, color de las estrellas, ruido y nitidez; exporta en TIFF, FITS, JPEG, PNG y HEIF." },
-        { title: "Cielo", text: "Fase lunar, crepúsculos, planetas y mapa del cielo, incluso sin conexión." },
-        { title: "Visión nocturna", text: "Toda la interfaz en rojo, para no deslumbrar los ojos acostumbrados a la oscuridad." },
+        {
+          title: 'Disparo en secuencia',
+          text: 'Exposición, ISO, enfoque y balance de blancos manuales o automáticos, en RAW y, en los modelos que lo ofrecen, ProRAW.',
+        },
+        {
+          title: 'Apilado',
+          text: 'Alineación automática, selección por calidad, sigma clipping y calibración con darks, flats y bias.',
+        },
+        { title: 'Macro', text: 'Apilado de enfoque: varios planos de enfoque en una sola imagen nítida.' },
+        {
+          title: 'Revelado',
+          text: 'Degradados y contaminación lumínica, color de las estrellas, ruido y nitidez; exporta en TIFF, FITS, JPEG, PNG y HEIF.',
+        },
+        { title: 'Cielo', text: 'Fase lunar, crepúsculos, planetas y mapa del cielo, incluso sin conexión.' },
+        {
+          title: 'Visión nocturna',
+          text: 'Toda la interfaz en rojo, para no deslumbrar los ojos acostumbrados a la oscuridad.',
+        },
       ],
       notes: [
-        "Próximamente en el App Store para iPhone y iPad con iOS 18 o posterior. La app está en italiano.",
-        "La exposición máxima de una foto es la que iOS permite a las apps: el tiempo largo se consigue apilando muchas fotos, con el teléfono sobre un apoyo estable.",
+        'Próximamente en el App Store para iPhone y iPad con iOS 18 o posterior. La app está en italiano.',
+        'La exposición máxima de una foto es la que iOS permite a las apps: el tiempo largo se consigue apilando muchas fotos, con el teléfono sobre un apoyo estable.',
       ],
     },
     autogarage: {
-      title: AUTOGARAGE_APK ? "AutoGarage – Tu coche en iPhone, iPad y Android" : "AutoGarage – Tu coche en iPhone y iPad",
-      summary: "Tu coche en el teléfono: autonomía, cierre, neumáticos, posición y órdenes a distancia, mediante conectores. Sin servidores intermedios.",
-      lead: "Un garaje personal para tus coches, con una interfaz que toma el color de la carrocería. Se conecta a los servicios en línea mediante los conectores que importas; los demás coches se añaden escribiendo sus datos.",
+      title: AUTOGARAGE_APK
+        ? 'AutoGarage – Tu coche en iPhone, iPad y Android'
+        : 'AutoGarage – Tu coche en iPhone y iPad',
+      summary:
+        'Tu coche en el teléfono: autonomía, cierre, neumáticos, posición y órdenes a distancia, mediante conectores. Sin servidores intermedios.',
+      lead: 'Un garaje personal para tus coches, con una interfaz que toma el color de la carrocería. Se conecta a los servicios en línea mediante los conectores que importas; los demás coches se añaden escribiendo sus datos.',
       features: [
-        { title: "De un vistazo", text: "Autonomía, combustible y cierre, con botones y tarjetas que eliges y ordenas." },
-        { title: "Conectores", text: "Archivos que describen cómo hablar con el servicio de un coche. Antes de importar uno ves con qué dominios se comunicará; un coche de prueba muestra cómo funciona." },
-        { title: "Órdenes a distancia", text: "Cerrar y abrir, arrancar el motor, ajustar el climatizador, hacer sonar el coche para encontrarlo: según el conector y el coche. Abrir y arrancar piden Face ID, huella o código." },
-        { title: "Widgets", text: "En la pantalla de inicio: estado del coche, órdenes a distancia y datos del adaptador OBD, del coche que elijas." },
-        { title: "Estado del vehículo", text: "Presión de los neumáticos, aceite, testigos y kilometraje, si el coche los comunica." },
-        { title: "Dónde está aparcado", text: "La posición en el mapa y las indicaciones para llegar." },
-        { title: "Diagnóstico", text: "Con un adaptador OBD Wi-Fi o Bluetooth LE: datos en directo y gráficas, errores de la centralita del motor y filtro de partículas." },
-        { title: "En 3D", text: "Algunos modelos se descargan en 3D: girar el coche, ver las presiones, abrir las puertas, encender faros e intermitentes." },
-        { title: "También sin conexión", text: "Foto, kilómetros y vencimientos de seguro, impuesto, inspección y revisión." },
-        { title: "Combustible y repostajes", text: "Los precios de las gasolineras cercanas en Italia y el registro de tus repostajes, con gasto y consumo." },
-        { title: "En otro teléfono", text: "Cuentas y coches pasan de un teléfono a otro con un código QR, por la red de casa." },
+        {
+          title: 'De un vistazo',
+          text: 'Autonomía, combustible y cierre, con botones y tarjetas que eliges y ordenas.',
+        },
+        {
+          title: 'Conectores',
+          text: 'Archivos que describen cómo hablar con el servicio de un coche. Antes de importar uno ves con qué dominios se comunicará; un coche de prueba muestra cómo funciona.',
+        },
+        {
+          title: 'Órdenes a distancia',
+          text: 'Cerrar y abrir, arrancar el motor, ajustar el climatizador, hacer sonar el coche para encontrarlo: según el conector y el coche. Abrir y arrancar piden Face ID, huella o código.',
+        },
+        {
+          title: 'Widgets',
+          text: 'En la pantalla de inicio: estado del coche, órdenes a distancia y datos del adaptador OBD, del coche que elijas.',
+        },
+        {
+          title: 'Estado del vehículo',
+          text: 'Presión de los neumáticos, aceite, testigos y kilometraje, si el coche los comunica.',
+        },
+        { title: 'Dónde está aparcado', text: 'La posición en el mapa y las indicaciones para llegar.' },
+        {
+          title: 'Diagnóstico',
+          text: 'Con un adaptador OBD Wi-Fi o Bluetooth LE: datos en directo y gráficas, errores de la centralita del motor y filtro de partículas.',
+        },
+        {
+          title: 'En 3D',
+          text: 'Algunos modelos se descargan en 3D: girar el coche, ver las presiones, abrir las puertas, encender faros e intermitentes.',
+        },
+        {
+          title: 'También sin conexión',
+          text: 'Foto, kilómetros y vencimientos de seguro, impuesto, inspección y revisión.',
+        },
+        {
+          title: 'Combustible y repostajes',
+          text: 'Los precios de las gasolineras cercanas en Italia y el registro de tus repostajes, con gasto y consumo.',
+        },
+        {
+          title: 'En otro teléfono',
+          text: 'Cuentas y coches pasan de un teléfono a otro con un código QR, por la red de casa.',
+        },
       ],
       notes: [
-        "Próximamente en App Store para iPhone y iPad con iOS 15 o posterior; los widgets requieren iOS 17. La app está en italiano.",
-        "Para leer y controlar un coche hace falta un conector, elegido e importado por quien usa la app. El desarrollador no revisa los conectores escritos por otras personas.",
-        "App independiente, sin afiliación ni aprobación de ningún fabricante de automóviles; las marcas pertenecen a sus propietarios.",
-        ...(AUTOGARAGE_APK ? ["Para Android está disponible la versión 4.0 como archivo APK (no está en Play Store), para teléfonos de 64 bits: permite la instalación desde esta fuente cuando Android lo pida. Como en el iPhone, se conecta a los servicios en línea mediante conectores."] : []),
-        "Mapas © OpenStreetMap. Modelos 3D: Ddiaz Design (sketchfab.com/ddiaz-design), CC BY-NC-SA 4.0; Nieve5677 (sketchfab.com), CC BY 4.0; Zifir3D (BlendKit). Los modelos se han modificado.",
+        'Próximamente en App Store para iPhone y iPad con iOS 15 o posterior; los widgets requieren iOS 17. La app está en italiano.',
+        'Para leer y controlar un coche hace falta un conector, elegido e importado por quien usa la app. El desarrollador no revisa los conectores escritos por otras personas.',
+        'App independiente, sin afiliación ni aprobación de ningún fabricante de automóviles; las marcas pertenecen a sus propietarios.',
+        ...(AUTOGARAGE_APK
+          ? [
+              'Para Android está disponible la versión 4.0 como archivo APK (no está en Play Store), para teléfonos de 64 bits: permite la instalación desde esta fuente cuando Android lo pida. Como en el iPhone, se conecta a los servicios en línea mediante conectores.',
+            ]
+          : []),
+        'Mapas © OpenStreetMap. Modelos 3D: Ddiaz Design (sketchfab.com/ddiaz-design), CC BY-NC-SA 4.0; Nieve5677 (sketchfab.com), CC BY 4.0; Zifir3D (BlendKit). Los modelos se han modificado.',
       ],
     },
     eldercare: {
-      title: "ElderCare: documentos y gastos",
-      summary: "Documentos, gastos, plazos, medicamentos y cuidados de una persona mayor, en orden para los familiares que se ocupan de ella.",
-      lead: "Ten en orden documentos, gastos, plazos, medicamentos y cuidados de un familiar mayor, en iPhone, iPad y Mac.",
+      title: 'ElderCare: documentos y gastos',
+      summary:
+        'Documentos, gastos, plazos, medicamentos y cuidados de una persona mayor, en orden para los familiares que se ocupan de ella.',
+      lead: 'Ten en orden documentos, gastos, plazos, medicamentos y cuidados de un familiar mayor, en iPhone, iPad y Mac.',
       features: [
-        { title: "Documentos en orden", text: "Escanea, fotografía o importa: el texto se lee en el dispositivo y propone importe, fecha y proveedor. Los documentos de identidad quedan a mano." },
-        { title: "Medicamentos y cuidados", text: "Horarios, dosis tomadas, existencias con una estimación de cuándo se acaban, cuidados diarios y mediciones con gráfico." },
-        { title: "Gastos y plazos", text: "Totales del mes y del año, importación del extracto en CSV, informe en PDF, gastos sanitarios para la declaración italiana, calendario y recordatorios." },
-        { title: "Mensaje al médico", text: "La petición de receta ya está escrita: la revisas y la envías." },
-        { title: "Datos desde el documento", text: "Nombre, fecha de nacimiento y código fiscal italiano leídos del documento, en el dispositivo." },
-        { title: "Sin servidores de terceros", text: "Los datos están en tu dispositivo y en tu iCloud. Sin cuenta, publicidad ni rastreo." },
+        {
+          title: 'Documentos en orden',
+          text: 'Escanea, fotografía o importa: el texto se lee en el dispositivo y propone importe, fecha y proveedor. Los documentos de identidad quedan a mano.',
+        },
+        {
+          title: 'Medicamentos y cuidados',
+          text: 'Horarios, dosis tomadas, existencias con una estimación de cuándo se acaban, cuidados diarios y mediciones con gráfico.',
+        },
+        {
+          title: 'Gastos y plazos',
+          text: 'Totales del mes y del año, importación del extracto en CSV, informe en PDF, gastos sanitarios para la declaración italiana, calendario y recordatorios.',
+        },
+        { title: 'Mensaje al médico', text: 'La petición de receta ya está escrita: la revisas y la envías.' },
+        {
+          title: 'Datos desde el documento',
+          text: 'Nombre, fecha de nacimiento y código fiscal italiano leídos del documento, en el dispositivo.',
+        },
+        {
+          title: 'Sin servidores de terceros',
+          text: 'Los datos están en tu dispositivo y en tu iCloud. Sin cuenta, publicidad ni rastreo.',
+        },
       ],
       notes: [
-        "Requiere iOS 26 o iPadOS 26. La versión para Mac, con macOS 26, llegará pronto. La app está en italiano.",
-        "Gratis. ElderCare Pro es una compra única, compartible «En familia»: Apple Intelligence para leer y explicar documentos, preguntas sobre tus datos, informes y uso compartido con familiares. Precio de lanzamiento 5,99 € hasta el 28 de febrero de 2027, después 9,99 €.",
-        "Las funciones con Apple Intelligence requieren un dispositivo compatible. ElderCare no ofrece consejos médicos, fiscales ni legales.",
+        'Requiere iOS 26 o iPadOS 26. La versión para Mac, con macOS 26, llegará pronto. La app está en italiano.',
+        'Gratis. ElderCare Pro es una compra única, compartible «En familia»: Apple Intelligence para leer y explicar documentos, preguntas sobre tus datos, informes y uso compartido con familiares. Precio de lanzamiento 5,99 € hasta el 28 de febrero de 2027, después 9,99 €.',
+        'Las funciones con Apple Intelligence requieren un dispositivo compatible. ElderCare no ofrece consejos médicos, fiscales ni legales.',
       ],
     },
     travelbuddy: {
       title: 'TravelBuddy: mapa y documentos',
-      summary: 'Viajes, billetes, documentos y recuerdos en una sola app, también sin conexión, con el mapa de los países visitados.',
+      summary:
+        'Viajes, billetes, documentos y recuerdos en una sola app, también sin conexión, con el mapa de los países visitados.',
       lead: 'Planifica tus viajes, ten a mano billetes y documentos y rasca en el mapa los países que has visitado. Sin cuenta ni publicidad.',
       features: [
-        { title: 'Viajes con días y paradas', text: 'Plan, lugares, gastos, listas, calendario y recordatorios para cada viaje.' },
-        { title: 'Billetes y documentos', text: 'PDF, fotos, escaneos y pases de Wallet: el texto se lee en el dispositivo y se puede buscar en los documentos.' },
-        { title: 'Durante el viaje', text: 'Qué pasa ahora y qué viene después, el tiempo, widgets y cuenta atrás de la salida.' },
+        {
+          title: 'Viajes con días y paradas',
+          text: 'Plan, lugares, gastos, listas, calendario y recordatorios para cada viaje.',
+        },
+        {
+          title: 'Billetes y documentos',
+          text: 'PDF, fotos, escaneos y pases de Wallet: el texto se lee en el dispositivo y se puede buscar en los documentos.',
+        },
+        {
+          title: 'Durante el viaje',
+          text: 'Qué pasa ahora y qué viene después, el tiempo, widgets y cuenta atrás de la salida.',
+        },
         { title: 'Mapa de países visitados', text: 'Un mapamundi para rascar, con recuerdos, resumen y estadísticas.' },
       ],
       notes: [
@@ -140,12 +216,22 @@ export const es: Locale = {
     },
     minitv: {
       title: 'MiniTV – Reproductor de radio y vídeo en streaming para iOS, macOS, tvOS y Android',
-      summary: 'Un reproductor ligero para radio y vídeo en streaming. Añade tus listas y organiza los canales en una cuadrícula limpia y rápida.',
+      summary:
+        'Un reproductor ligero para radio y vídeo en streaming. Añade tus listas y organiza los canales en una cuadrícula limpia y rápida.',
       lead: 'Añade tus listas M3U/M3U8 o JSON, organiza los canales a tu manera y disfruta de una reproducción fluida con una interfaz limpia y rápida.',
       features: [
-        { title: 'Importación sencilla', text: 'Compatible con URL remotas y archivos locales. Reconoce M3U/M3U8 y el formato JSON.' },
-        { title: 'Reproducción estable', text: 'Reproductor del sistema con VLC como alternativa automática en iPhone, iPad y Mac; en Android, ExoPlayer con HLS y DASH, imagen en imagen y Google Cast.' },
-        { title: 'Los canales a tu manera', text: 'Tarjetas con logotipo y colores, orden alfabético, manual o por grupo; puedes personalizar u ocultar cada canal.' },
+        {
+          title: 'Importación sencilla',
+          text: 'Compatible con URL remotas y archivos locales. Reconoce M3U/M3U8 y el formato JSON.',
+        },
+        {
+          title: 'Reproducción estable',
+          text: 'Reproductor del sistema con VLC como alternativa automática en iPhone, iPad y Mac; en Android, ExoPlayer con HLS y DASH, imagen en imagen y Google Cast.',
+        },
+        {
+          title: 'Los canales a tu manera',
+          text: 'Tarjetas con logotipo y colores, orden alfabético, manual o por grupo; puedes personalizar u ocultar cada canal.',
+        },
       ],
       notes: [
         'Nota: la app no incluye canales preinstalados. Usa solo fuentes de las que tengas los derechos de visualización/redistribución.',
@@ -154,16 +240,38 @@ export const es: Locale = {
     },
     racemap: {
       title: 'RaceMap – Calendario, circuitos y clasificaciones para iPhone, iPad y Apple Watch',
-      summary: 'Calendario, circuitos, clasificaciones y Live Activities para seguir cada fin de semana de carreras. También en Apple Watch.',
+      summary:
+        'Calendario, circuitos, clasificaciones y Live Activities para seguir cada fin de semana de carreras. También en Apple Watch.',
       lead: 'Tu fin de semana de carreras siempre a mano: cuenta atrás, Live Activities, widgets, recordatorios para cada sesión, fichas de los circuitos y clasificaciones actualizadas tras cada carrera.',
       features: [
-        { title: 'La próxima carrera de un vistazo', text: 'Cuenta atrás hasta la próxima sesión y programa completo del fin de semana en tu zona horaria.' },
-        { title: 'Live Activities y Dynamic Island', text: 'Sigue una sesión desde la pantalla de bloqueo o la Dynamic Island, con cuenta atrás y progreso (iPhone).' },
-        { title: 'Widgets', text: 'Próxima sesión, clasificación de pilotos, clasificación de constructores y mapa de la carrera, también en la pantalla de bloqueo.' },
-        { title: 'Recordatorios y Calendario', text: 'Un aviso 15 minutos antes de cada sesión y la posibilidad de añadir el fin de semana al Calendario con un toque.' },
-        { title: 'Fichas de los circuitos', text: 'Trazado animado, curvas, vueltas, récords de vuelta y vista satélite 3D. Los trazados funcionan también sin conexión.' },
-        { title: 'Clasificaciones y estadísticas', text: 'Pilotos y constructores con los colores de los equipos, gráficos de puntos de cada piloto y equipo, y tus favoritos.' },
-        { title: 'Apple Watch', text: 'Calendario, clasificaciones y detalle de la carrera directamente desde la muñeca.' },
+        {
+          title: 'La próxima carrera de un vistazo',
+          text: 'Cuenta atrás hasta la próxima sesión y programa completo del fin de semana en tu zona horaria.',
+        },
+        {
+          title: 'Live Activities y Dynamic Island',
+          text: 'Sigue una sesión desde la pantalla de bloqueo o la Dynamic Island, con cuenta atrás y progreso (iPhone).',
+        },
+        {
+          title: 'Widgets',
+          text: 'Próxima sesión, clasificación de pilotos, clasificación de constructores y mapa de la carrera, también en la pantalla de bloqueo.',
+        },
+        {
+          title: 'Recordatorios y Calendario',
+          text: 'Un aviso 15 minutos antes de cada sesión y la posibilidad de añadir el fin de semana al Calendario con un toque.',
+        },
+        {
+          title: 'Fichas de los circuitos',
+          text: 'Trazado animado, curvas, vueltas, récords de vuelta y vista satélite 3D. Los trazados funcionan también sin conexión.',
+        },
+        {
+          title: 'Clasificaciones y estadísticas',
+          text: 'Pilotos y constructores con los colores de los equipos, gráficos de puntos de cada piloto y equipo, y tus favoritos.',
+        },
+        {
+          title: 'Apple Watch',
+          text: 'Calendario, clasificaciones y detalle de la carrera directamente desde la muñeca.',
+        },
       ],
       notes: [
         'Nota: la app es independiente y no está afiliada, aprobada ni patrocinada por la Fórmula 1, la FIA ni los equipos; las marcas pertenecen a sus respectivos propietarios. No muestra telemetría ni tiempos en directo: los resultados y las clasificaciones se actualizan después de las sesiones.',
@@ -172,35 +280,60 @@ export const es: Locale = {
     },
     curalink: {
       title: 'CuraLink – Comunícate con tu médico',
-      summary: 'Prepara en pocos segundos las solicitudes de medicamentos y terapias para enviar a tu médico. Tus datos permanecen en el dispositivo.',
+      summary:
+        'Prepara en pocos segundos las solicitudes de medicamentos y terapias para enviar a tu médico. Tus datos permanecen en el dispositivo.',
       lead: 'CuraLink te ayuda a preparar mensajes para enviar a tu médico sobre medicamentos y terapias, manteniendo todos los datos exclusivamente en el dispositivo.',
       features: [
-        { title: 'Mensajes listos en pocos segundos', text: 'Organiza tus medicamentos y prepara fácilmente solicitudes para enviar a tu médico.' },
+        {
+          title: 'Mensajes listos en pocos segundos',
+          text: 'Organiza tus medicamentos y prepara fácilmente solicitudes para enviar a tu médico.',
+        },
         { title: 'Privacidad total', text: 'Todos los datos se guardan exclusivamente en el dispositivo.' },
-        { title: 'Envío con tus apps favoritas', text: 'CuraLink prepara el mensaje y lo envía mediante las apps de correo o mensajería ya instaladas en el dispositivo.' },
+        {
+          title: 'Envío con tus apps favoritas',
+          text: 'CuraLink prepara el mensaje y lo envía mediante las apps de correo o mensajería ya instaladas en el dispositivo.',
+        },
       ],
-      notes: ['Nota: CuraLink no ofrece consejos médicos, diagnósticos ni prescripciones. La app solo ayuda a preparar mensajes dirigidos a tu propio médico.'],
+      notes: [
+        'Nota: CuraLink no ofrece consejos médicos, diagnósticos ni prescripciones. La app solo ayuda a preparar mensajes dirigidos a tu propio médico.',
+      ],
     },
     'spese-immobili': {
       title: 'Spese Immobili – Gastos y cuotas de inmuebles en copropiedad',
-      summary: 'Gastos, cuotas y venta de inmuebles en copropiedad: quién ha pagado, quién debe qué a quién y cómo repartir lo obtenido.',
+      summary:
+        'Gastos, cuotas y venta de inmuebles en copropiedad: quién ha pagado, quién debe qué a quién y cómo repartir lo obtenido.',
       lead: 'Gastos, cuotas y venta de inmuebles en copropiedad: quién ha pagado, quién debe dinero a quién y cómo dividir el precio de venta entre los propietarios.',
       features: [
-        { title: 'Funciona también sin cuenta', text: 'Sin iniciar sesión, tus datos permanecen exclusivamente en tu dispositivo.' },
-        { title: 'Sincronización y uso compartido opcionales', text: 'Con el acceso de Google o Apple puedes usar varios dispositivos y compartir una casa con otras personas, con permiso de edición o solo lectura.' },
-        { title: 'Tus datos, bajo tu control', text: 'Puedes exportarlos y, desde la app, eliminar tu cuenta con todos los datos en la nube.' },
+        {
+          title: 'Funciona también sin cuenta',
+          text: 'Sin iniciar sesión, tus datos permanecen exclusivamente en tu dispositivo.',
+        },
+        {
+          title: 'Sincronización y uso compartido opcionales',
+          text: 'Con el acceso de Google o Apple puedes usar varios dispositivos y compartir una casa con otras personas, con permiso de edición o solo lectura.',
+        },
+        {
+          title: 'Tus datos, bajo tu control',
+          text: 'Puedes exportarlos y, desde la app, eliminar tu cuenta con todos los datos en la nube.',
+        },
       ],
-      notes: ['Próximamente también para Android.', 'Nota: los cálculos son orientativos y no constituyen asesoramiento jurídico, fiscal ni profesional.'],
+      notes: [
+        'Próximamente también para Android.',
+        'Nota: los cálculos son orientativos y no constituyen asesoramiento jurídico, fiscal ni profesional.',
+      ],
     },
   },
   projects: {
     HSB: 'Http Server Boxed: una pequeña biblioteca de C# que incluye un servidor web completo.',
-    GeniaLogic: 'Crea, explora y conserva árboles genealógicos complejos, con los datos guardados localmente en el navegador.',
-    'samsung-m2020-printer-app': "Controlador para las impresoras láser Samsung M2020 solo USB: las convierte en impresoras AirPrint, utilizables desde Mac, iPhone, iPad, Linux y Windows sin instalar controladores. Basado en PAPPL y SpliX.",
+    GeniaLogic:
+      'Crea, explora y conserva árboles genealógicos complejos, con los datos guardados localmente en el navegador.',
+    'samsung-m2020-printer-app':
+      'Controlador para las impresoras láser Samsung M2020 solo USB: las convierte en impresoras AirPrint, utilizables desde Mac, iPhone, iPad, Linux y Windows sin instalar controladores. Basado en PAPPL y SpliX.',
     berryOS: 'Una interfaz web al estilo de un sistema operativo para acceder a los servicios de tu servidor.',
     'typed-linq': 'Extensiones al estilo LINQ para Array.prototype, totalmente tipadas en TypeScript.',
     MqttRemote: 'Expón y controla un servidor Linux mediante MQTT, pensado para Home Assistant.',
-    'HA-PrezziCarburante': 'Integración de Home Assistant con los precios de los carburantes de las gasolineras italianas.',
+    'HA-PrezziCarburante':
+      'Integración de Home Assistant con los precios de los carburantes de las gasolineras italianas.',
     XCEM: 'Xiaomi Camera Effects Manager: crea módulos de Magisk que cambian el sonido de la cámara.',
     Invaders: 'Proyecto de Sistemas Operativos 1 (UniCa): un Space Invaders en C con ncurses.',
   },

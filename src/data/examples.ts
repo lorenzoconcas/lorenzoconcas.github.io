@@ -7,8 +7,14 @@ export const examples = [
     name: 'Idrovento Impianti',
     shot: idrovento,
     stack: 'Vue, Tailwind CSS',
-    it: { kind: 'Sito vetrina', text: 'La pagina di un’azienda di impianti: servizi, marchi trattati, storia e richiesta di preventivo.' },
-    en: { kind: 'Business website', text: 'A one-page site for a heating and solar installer: services, brands, history and quote request. In Italian.' },
+    it: {
+      kind: 'Sito vetrina',
+      text: 'La pagina di un’azienda di impianti: servizi, marchi trattati, storia e richiesta di preventivo.',
+    },
+    en: {
+      kind: 'Business website',
+      text: 'A one-page site for a heating and solar installer: services, brands, history and quote request. In Italian.',
+    },
   },
 ]
 

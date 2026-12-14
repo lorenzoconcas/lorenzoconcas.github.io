@@ -16,13 +16,22 @@ const quickLinks = [
       <div>
         <div class="mb-6 font-headline-md text-headline-md text-on-primary">IDROVENTO</div>
         <p class="mb-8 font-body-md text-body-md text-on-primary/70">
-          Impianti fotovoltaici, termoidraulici, di condizionamento e soluzioni tecnologiche per case e aziende a Villasole e in Sardegna.
+          Impianti fotovoltaici, termoidraulici, di condizionamento e soluzioni tecnologiche per case e aziende a
+          Villasole e in Sardegna.
         </p>
         <div class="flex gap-4">
-          <a href="tel:+390000000000" aria-label="Chiama Idrovento Impianti" class="text-on-primary transition-colors hover:text-secondary-fixed">
+          <a
+            href="tel:+390000000000"
+            aria-label="Chiama Idrovento Impianti"
+            class="text-on-primary transition-colors hover:text-secondary-fixed"
+          >
             <MaterialIcon name="call" />
           </a>
-          <a href="mailto:info@example.com" aria-label="Invia una email a Idrovento Impianti" class="text-on-primary transition-colors hover:text-secondary-fixed">
+          <a
+            href="mailto:info@example.com"
+            aria-label="Invia una email a Idrovento Impianti"
+            class="text-on-primary transition-colors hover:text-secondary-fixed"
+          >
             <MaterialIcon name="mail" />
           </a>
         </div>
@@ -32,7 +41,10 @@ const quickLinks = [
         <h2 class="mb-6 font-bold text-on-primary">Link Veloci</h2>
         <ul class="space-y-3">
           <li v-for="link in quickLinks" :key="link.label">
-            <a :href="link.href" class="font-body-md text-body-md text-on-primary/70 transition-colors hover:text-on-primary hover:underline hover:decoration-secondary hover:underline-offset-4">
+            <a
+              :href="link.href"
+              class="font-body-md text-body-md text-on-primary/70 transition-colors hover:text-on-primary hover:underline hover:decoration-secondary hover:underline-offset-4"
+            >
               {{ link.label }}
             </a>
           </li>
@@ -48,7 +60,10 @@ const quickLinks = [
           <p>P.IVA: 00000000000</p>
         </address>
         <div class="mt-8">
-          <a href="mailto:info@example.com" class="inline-flex rounded-lg bg-on-tertiary-fixed-variant px-6 py-3 font-label-sm text-label-sm font-bold uppercase tracking-widest text-white transition-all hover:bg-secondary-container hover:text-on-secondary-container">
+          <a
+            href="mailto:info@example.com"
+            class="inline-flex rounded-lg bg-on-tertiary-fixed-variant px-6 py-3 font-label-sm text-label-sm font-bold uppercase tracking-widest text-white transition-all hover:bg-secondary-container hover:text-on-secondary-container"
+          >
             Inviaci una Mail
           </a>
         </div>
@@ -57,7 +72,8 @@ const quickLinks = [
 
     <div class="mx-auto mt-20 max-w-container-max border-t border-on-primary/10 px-5 pt-8 md:px-gutter">
       <p class="text-center font-label-sm text-label-sm text-on-primary/50">
-        © {{ currentYear }} Idrovento Impianti (azienda inventata). P.IVA 00000000000. Via dell’Esempio, 1 - 00000 Villasole.
+        © {{ currentYear }} Idrovento Impianti (azienda inventata). P.IVA 00000000000. Via dell’Esempio, 1 - 00000
+        Villasole.
       </p>
     </div>
   </footer>

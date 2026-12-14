@@ -9,9 +9,15 @@ export const routes: RouteRecordRaw[] = [
       { path: 'app', component: () => import('./views/AppsView.vue') },
       { path: 'progetti', component: () => import('./views/ProjectsView.vue') },
       { path: 'esempi', component: () => import('./views/ExamplesView.vue') },
-      { path: 'esempi/idrovento', component: () => import('./views/ExampleViewerView.vue'), props: { slug: 'idrovento' } },
+      {
+        path: 'esempi/idrovento',
+        component: () => import('./views/ExampleViewerView.vue'),
+        props: { slug: 'idrovento' },
+      },
       { path: 'minitv', component: () => import('./views/AppView.vue'), props: { slug: 'minitv' } },
-      ...(__ITALIAN_PLAYLISTS__ ? [{ path: 'minitv/playlists', component: () => import('./views/MiniTvPlaylistsView.vue') }] : []),
+      ...(__ITALIAN_PLAYLISTS__
+        ? [{ path: 'minitv/playlists', component: () => import('./views/MiniTvPlaylistsView.vue') }]
+        : []),
       { path: 'minitv/crea-playlist', component: () => import('./views/MiniTvCreatePlaylistView.vue') },
       { path: 'travelbuddy', component: () => import('./views/AppView.vue'), props: { slug: 'travelbuddy' } },
       { path: 'racemap', component: () => import('./views/AppView.vue'), props: { slug: 'racemap' } },

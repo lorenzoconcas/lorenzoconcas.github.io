@@ -23,26 +23,37 @@ const image = { width: `${side}px`, height: `${side}px`, left: `${offset}px`, to
   overflow: hidden;
   border-radius: 1rem;
   pointer-events: none;
-  transition: opacity .2s;
+  transition: opacity 0.2s;
 }
 /* resta visibile solo la cornice di 1.5px */
 .edge {
   padding: 1.5px;
-  opacity: .5;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  opacity: 0.5;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
 /* sfuma dai bordi verso l'interno, senza margini netti */
 .halo {
-  opacity: .06;
-  mask-image: linear-gradient(to right, #000, transparent 16px), linear-gradient(to bottom, #000, transparent 16px),
+  opacity: 0.06;
+  mask-image:
+    linear-gradient(to right, #000, transparent 16px), linear-gradient(to bottom, #000, transparent 16px),
     linear-gradient(to left, #000, transparent 16px), linear-gradient(to top, #000, transparent 16px);
 }
-.group:hover .edge { opacity: .75; }
-.group:hover .halo { opacity: .12; }
+.group:hover .edge {
+  opacity: 0.75;
+}
+.group:hover .halo {
+  opacity: 0.12;
+}
 /* sul fondo scuro serve un po' più di intensità per ottenere lo stesso effetto */
-:global(.dark .reflection.edge) { opacity: .8; }
-:global(.dark .reflection.halo) { opacity: .09; }
+:global(.dark .reflection.edge) {
+  opacity: 0.8;
+}
+:global(.dark .reflection.halo) {
+  opacity: 0.09;
+}
 .reflection img {
   position: absolute;
   max-width: none;

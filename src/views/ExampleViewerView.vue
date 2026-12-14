@@ -29,20 +29,48 @@ const width = computed(() => devices.find((d) => d.key === device.value)!.width)
   <div class="flex h-[100svh] min-h-[560px] flex-col gap-3 px-3 pb-3 pt-30 sm:px-4 sm:pb-4 sm:pt-34 lg:pt-23">
     <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
       <div class="flex items-center gap-4">
-        <RouterLink :to="to('/esempi')" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold !text-muted no-underline hover:!text-fg"><ArrowLeft class="size-4" />{{ p.examplesPage.title }}</RouterLink>
+        <RouterLink
+          :to="to('/esempi')"
+          class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold !text-muted no-underline hover:!text-fg"
+          ><ArrowLeft class="size-4" />{{ p.examplesPage.title }}</RouterLink
+        >
         <h1 class="m-0 font-display text-lg font-semibold">{{ example.name }}</h1>
       </div>
       <!-- su uno schermo stretto si vede già la versione da telefono -->
-      <div class="hidden gap-1 rounded-full border border-line bg-surface p-1 md:flex" role="group" :aria-label="p.examplesPage.preview">
-        <button v-for="d in devices" :key="d.key" type="button" :aria-pressed="device === d.key" :aria-label="p.examplesPage[d.key]" :title="p.examplesPage[d.key]"
-          class="flex h-9 w-12 cursor-pointer items-center justify-center rounded-full" :class="device === d.key ? 'bg-fg text-bg' : 'text-muted hover:text-fg'" @click="device = d.key">
+      <div
+        class="hidden gap-1 rounded-full border border-line bg-surface p-1 md:flex"
+        role="group"
+        :aria-label="p.examplesPage.preview"
+      >
+        <button
+          v-for="d in devices"
+          :key="d.key"
+          type="button"
+          :aria-pressed="device === d.key"
+          :aria-label="p.examplesPage[d.key]"
+          :title="p.examplesPage[d.key]"
+          class="flex h-9 w-12 cursor-pointer items-center justify-center rounded-full"
+          :class="device === d.key ? 'bg-fg text-bg' : 'text-muted hover:text-fg'"
+          @click="device = d.key"
+        >
           <component :is="d.icon" class="size-4" />
         </button>
       </div>
-      <a :href="demoUrl(slug)" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold">{{ p.examplesPage.open }}<ExternalLink class="size-4" /></a>
+      <a
+        :href="demoUrl(slug)"
+        target="_blank"
+        rel="noopener"
+        class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold"
+        >{{ p.examplesPage.open }}<ExternalLink class="size-4"
+      /></a>
     </div>
     <div class="min-h-0 flex-1">
-      <iframe :src="demoUrl(slug)" :title="example.name" class="mx-auto block h-full max-w-full rounded-2xl border border-line bg-white transition-[width] duration-300" :style="{ width }" />
+      <iframe
+        :src="demoUrl(slug)"
+        :title="example.name"
+        class="mx-auto block h-full max-w-full rounded-2xl border border-line bg-white transition-[width] duration-300"
+        :style="{ width }"
+      />
     </div>
   </div>
 </template>

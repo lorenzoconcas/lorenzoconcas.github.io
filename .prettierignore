@@ -1,0 +1,4 @@
+# File generati o di terze parti
+dist/
+public/demo/
+package-lock.json

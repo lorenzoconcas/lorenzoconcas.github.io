@@ -19,8 +19,13 @@ function onIntersect(entries: IntersectionObserverEntry[]) {
       hidden.delete(el)
       el.style.opacity = ''
       // gli elementi che compaiono insieme entrano uno dopo l'altro
-      el.animate([{ opacity: 0, translate: '0 24px' }, { opacity: 1, translate: '0 0' }],
-        { duration: 600, delay: Math.min(order++, 5) * 80, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' })
+      el.animate(
+        [
+          { opacity: 0, translate: '0 24px' },
+          { opacity: 1, translate: '0 0' },
+        ],
+        { duration: 600, delay: Math.min(order++, 5) * 80, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' },
+      )
     }
   }
 }

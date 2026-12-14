@@ -36,10 +36,8 @@ export const hero = {
   highlightedTitle: 'Impianti',
   description:
     "Installiamo impianti fotovoltaici, termoidraulici e di condizionamento per case e aziende a Villasole e in tutta la Sardegna, con un'esperienza costruita dal 1996.",
-  image:
-    './hero.jpg',
-  imageAlt:
-    'Tetto moderno con pannelli solari durante il tramonto',
+  image: './hero.jpg',
+  imageAlt: 'Tetto moderno con pannelli solari durante il tramonto',
 }
 
 export const featuredServices: FeaturedService[] = [
@@ -48,8 +46,7 @@ export const featuredServices: FeaturedService[] = [
     eyebrow: 'Green Energy',
     description:
       "Progettazione e posa in opera di impianti fotovoltaici ad alto rendimento per l'indipendenza energetica totale.",
-    image:
-      './solare.jpg',
+    image: './solare.jpg',
     imageAlt: 'Installazione professionale di un pannello solare',
   },
   {
@@ -57,8 +54,7 @@ export const featuredServices: FeaturedService[] = [
     eyebrow: 'Termoidraulica',
     description:
       'Sistemi di riscaldamento all’avanguardia e gestione idrica intelligente per il massimo comfort abitativo.',
-    image:
-      './termoidraulica.jpg',
+    image: './termoidraulica.jpg',
     imageAlt: 'Impianto termoidraulico moderno in un ambiente tecnico ordinato',
   },
 ]
@@ -102,7 +98,6 @@ export const commitments: Commitment[] = [
 ]
 
 export const about = {
-  image:
-    './villa.jpg',
+  image: './villa.jpg',
   imageAlt: 'Villa moderna in Sardegna con impianti tecnologici integrati',
 }

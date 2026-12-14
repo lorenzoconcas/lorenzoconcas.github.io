@@ -2,8 +2,21 @@ import { describe, expect, it } from 'vitest'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
-  cleanEntry, importAuto, importJSON, importM3U, initials, isFullBleed, cardStyle, normalizeHex, paletteIndex,
-  parseBulk, toJSON, toM3U, validateEntry, exportable, relaxJSON,
+  cleanEntry,
+  importAuto,
+  importJSON,
+  importM3U,
+  initials,
+  isFullBleed,
+  cardStyle,
+  normalizeHex,
+  paletteIndex,
+  parseBulk,
+  toJSON,
+  toM3U,
+  validateEntry,
+  exportable,
+  relaxJSON,
 } from './minitv-playlist'
 
 describe('normalizeHex', () => {
@@ -44,10 +57,13 @@ describe('validateEntry', () => {
 
 describe('import JSON tollerante', () => {
   it('version stringa, virgole finali, alias, BOM', () => {
-    const txt = '﻿{"version":"1.0","title":"T","channels":[{"title":"A","streamURL":"https://a.it/x.m3u8","logo":"l.png","audioSlaveURL":"https://a.it/a.m3u8","hideTitle":"Sì","extra":1,},]}'
+    const txt =
+      '﻿{"version":"1.0","title":"T","channels":[{"title":"A","streamURL":"https://a.it/x.m3u8","logo":"l.png","audioSlaveURL":"https://a.it/a.m3u8","hideTitle":"Sì","extra":1,},]}'
     const r = importJSON(txt)
     expect(r.title).toBe('T')
-    expect(r.entries).toEqual([{ name: 'A', url: 'https://a.it/x.m3u8', logoURL: 'l.png', hideTitle: true, audioURL: 'https://a.it/a.m3u8' }])
+    expect(r.entries).toEqual([
+      { name: 'A', url: 'https://a.it/x.m3u8', logoURL: 'l.png', hideTitle: true, audioURL: 'https://a.it/a.m3u8' },
+    ])
   })
   it('array alla radice; voci rotte segnalate ma non bloccanti', () => {
     const r = importJSON('[{"name":"ok","url":"https://a.it/x"},{"name":"ko","url":"nope"},5]')
@@ -58,7 +74,15 @@ describe('import JSON tollerante', () => {
     expect(JSON.parse(relaxJSON('{"a":"x,}",}'))).toEqual({ a: 'x,}' })
   })
   it('header: solo i quattro ammessi, Referrer alias, niente controlli', () => {
-    const r = importJSON(JSON.stringify([{ name: 'a', url: 'https://a.it/x', headers: { referrer: 'https://r.it\r\nX: 1', 'X-Foo': 'no', cookie: 'a=b' } }]))
+    const r = importJSON(
+      JSON.stringify([
+        {
+          name: 'a',
+          url: 'https://a.it/x',
+          headers: { referrer: 'https://r.it\r\nX: 1', 'X-Foo': 'no', cookie: 'a=b' },
+        },
+      ]),
+    )
     expect(r.entries[0].headers).toEqual({ Referer: 'https://r.itX: 1', Cookie: 'a=b' })
   })
   it('errore su JSON o struttura non valida', () => {
@@ -80,11 +104,18 @@ non-un-url
 `
   it('legge attributi, opzioni VLC e scarta le righe non valide', () => {
     const r = importM3U(m3u)
-    expect(r.entries).toEqual([{
-      name: 'Radio Uno', url: 'https://a.it/uno.m3u8', logoURL: 'https://a.it/l.png', group: 'Radio, FM',
-      backgroundHex: '#AABBCC', backgroundHex2: '#112233', hideTitle: true,
-      headers: { 'User-Agent': 'UA/1', Referer: 'https://r.it', Origin: 'https://o.it' },
-    }])
+    expect(r.entries).toEqual([
+      {
+        name: 'Radio Uno',
+        url: 'https://a.it/uno.m3u8',
+        logoURL: 'https://a.it/l.png',
+        group: 'Radio, FM',
+        backgroundHex: '#AABBCC',
+        backgroundHex2: '#112233',
+        hideTitle: true,
+        headers: { 'User-Agent': 'UA/1', Referer: 'https://r.it', Origin: 'https://o.it' },
+      },
+    ])
     expect(r.problems.length).toBe(2)
   })
   it('importAuto sceglie il parser', () => {
@@ -96,14 +127,31 @@ non-un-url
 
 describe('export', () => {
   const entries = [
-    { name: 'A', url: 'https://a.it/x', group: 'Radio', backgroundHex: 'abc', backgroundHex2: 'zz', hideTitle: true, audioURL: 'https://a.it/au', headers: { Cookie: 'c=1', 'User-Agent': 'UA' } },
+    {
+      name: 'A',
+      url: 'https://a.it/x',
+      group: 'Radio',
+      backgroundHex: 'abc',
+      backgroundHex2: 'zz',
+      hideTitle: true,
+      audioURL: 'https://a.it/au',
+      headers: { Cookie: 'c=1', 'User-Agent': 'UA' },
+    },
     { name: '', url: '', logoURL: '' },
   ]
   it('JSON: ordine campi, campi vuoti omessi, version 1', () => {
     const o = JSON.parse(toJSON({ title: ' T ', entries: [entries[0]] }))
     expect(o.version).toBe(1)
     expect(o.title).toBe('T')
-    expect(Object.keys(o.entries[0])).toEqual(['name', 'url', 'group', 'backgroundHex', 'hideTitle', 'audioURL', 'headers'])
+    expect(Object.keys(o.entries[0])).toEqual([
+      'name',
+      'url',
+      'group',
+      'backgroundHex',
+      'hideTitle',
+      'audioURL',
+      'headers',
+    ])
     expect(o.entries[0].backgroundHex).toBe('#AABBCC')
   })
   it('esclude le voci non valide', () => {
@@ -116,11 +164,21 @@ describe('export', () => {
     expect(warnings.length).toBe(2)
     expect(text).toContain('#EXTVLCOPT:http-user-agent=UA')
     const back = importM3U(text).entries[0]
-    expect(back).toEqual({ name: 'A', url: 'https://a.it/x', group: 'Radio', backgroundHex: '#AABBCC', hideTitle: true, headers: { 'User-Agent': 'UA' } })
+    expect(back).toEqual({
+      name: 'A',
+      url: 'https://a.it/x',
+      group: 'Radio',
+      backgroundHex: '#AABBCC',
+      hideTitle: true,
+      headers: { 'User-Agent': 'UA' },
+    })
   })
   it('parseBulk: "Nome, URL" e solo URL', () => {
     const r = parseBulk('Rai 1, https://a.it/1\nhttps://a.it/2\n\nrotto, boh')
-    expect(r.entries).toEqual([{ name: 'Rai 1', url: 'https://a.it/1' }, { name: '', url: 'https://a.it/2' }])
+    expect(r.entries).toEqual([
+      { name: 'Rai 1', url: 'https://a.it/1' },
+      { name: '', url: 'https://a.it/2' },
+    ])
     expect(r.problems.length).toBe(1)
   })
 })
@@ -135,8 +193,16 @@ describe('anteprima', () => {
     expect(paletteIndex('a')).toBe(0xe40c292c % 12)
   })
   it('colori personalizzati e contrasto del testo', () => {
-    expect(cardStyle({ name: 'x', backgroundHex: '#FFFFFF' })).toMatchObject({ from: '#FFFFFF', to: '#B3B3B3', dark: true })
-    expect(cardStyle({ name: 'x', backgroundHex: '#000', backgroundHex2: '#fff' })).toMatchObject({ from: '#000000', to: '#FFFFFF', dark: false })
+    expect(cardStyle({ name: 'x', backgroundHex: '#FFFFFF' })).toMatchObject({
+      from: '#FFFFFF',
+      to: '#B3B3B3',
+      dark: true,
+    })
+    expect(cardStyle({ name: 'x', backgroundHex: '#000', backgroundHex2: '#fff' })).toMatchObject({
+      from: '#000000',
+      to: '#FFFFFF',
+      dark: false,
+    })
     expect(cardStyle({ name: 'x' }).dark).toBe(false)
   })
   it('iniziali', () => {

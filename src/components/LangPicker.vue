@@ -58,19 +58,36 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="root" class="relative">
-    <button type="button" :aria-label="t('nav.lang')" aria-haspopup="true" :aria-expanded="open"
+    <button
+      type="button"
+      :aria-label="t('nav.lang')"
+      aria-haspopup="true"
+      :aria-expanded="open"
       class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-line bg-surface-2 px-2.5 py-2 text-sm font-semibold text-muted transition-colors hover:text-fg"
-      @click="toggle">
+      @click="toggle"
+    >
       <Languages class="size-4" />
       <span class="uppercase">{{ lang }}</span>
       <ChevronDown class="size-3.5 transition-transform" :class="{ 'rotate-180': open }" />
     </button>
-    <div v-if="open" ref="menu" role="menu"
-      class="absolute right-0 top-full z-50 mt-2 w-44 overflow-hidden rounded-2xl border border-line bg-surface p-1.5 shadow-xl shadow-slate-900/10">
-      <button v-for="l in LANGS" :key="l" type="button" role="menuitemradio" :aria-checked="l === lang"
-        :aria-current="l === lang ? 'true' : undefined" :lang="l"
+    <div
+      v-if="open"
+      ref="menu"
+      role="menu"
+      class="absolute right-0 top-full z-50 mt-2 w-44 overflow-hidden rounded-2xl border border-line bg-surface p-1.5 shadow-xl shadow-slate-900/10"
+    >
+      <button
+        v-for="l in LANGS"
+        :key="l"
+        type="button"
+        role="menuitemradio"
+        :aria-checked="l === lang"
+        :aria-current="l === lang ? 'true' : undefined"
+        :lang="l"
         class="flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2 text-left text-sm font-medium text-fg transition-colors hover:bg-surface-2"
-        :class="{ 'bg-surface-2 font-semibold': l === lang }" @click="choose(l)">
+        :class="{ 'bg-surface-2 font-semibold': l === lang }"
+        @click="choose(l)"
+      >
         <span class="flex items-center gap-2.5">
           <span class="w-6 text-xs font-bold uppercase text-muted">{{ l }}</span>{{ LANG_NAMES[l] }}
         </span>

@@ -6,7 +6,15 @@ const { t, to, lang } = useI18n()
 
 <template>
   <nav class="flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] font-medium">
-    <RouterLink v-for="a in apps.filter((x) => x.privacy.length)" :key="a.slug" :to="to(privacyPath(a, lang))" class="!text-muted no-underline transition-colors hover:!text-accent">{{ t('footer.privacyOf', { name: a.name }) }}</RouterLink>
-    <a :href="`mailto:${CONTACT_EMAIL}`" class="!text-muted no-underline transition-colors hover:!text-accent">{{ t('footer.contacts') }}</a>
+    <RouterLink
+      v-for="a in apps.filter((x) => x.privacy.length)"
+      :key="a.slug"
+      :to="to(privacyPath(a, lang))"
+      class="!text-muted no-underline transition-colors hover:!text-accent"
+      >{{ t('footer.privacyOf', { name: a.name }) }}</RouterLink
+    >
+    <a :href="`mailto:${CONTACT_EMAIL}`" class="!text-muted no-underline transition-colors hover:!text-accent">{{
+      t('footer.contacts')
+    }}</a>
   </nav>
 </template>

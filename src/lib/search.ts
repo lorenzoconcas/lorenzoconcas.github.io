@@ -6,5 +6,7 @@ const normalize = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLow
 /** Tutte le parole cercate devono comparire in almeno uno dei campi (maiuscole e accenti ignorati). */
 export function matches(query: string, fields: string[]) {
   const text = normalize(fields.join(' '))
-  return normalize(query).split(/\s+/).every((word) => text.includes(word))
+  return normalize(query)
+    .split(/\s+/)
+    .every((word) => text.includes(word))
 }

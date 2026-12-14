@@ -19,13 +19,11 @@ type SectionTarget = {
 const sectionHrefs = [...new Set(navigationItems.map((item) => item.href))]
 let sectionTargets: SectionTarget[] = []
 let scrollLockTimeout: number | null = null
-let lockedNavigation:
-  | {
-      href: string
-      label: string | null
-      top: number
-    }
-  | null = null
+let lockedNavigation: {
+  href: string
+  label: string | null
+  top: number
+} | null = null
 
 function closeMobileMenu() {
   mobileMenuOpen.value = false
@@ -260,7 +258,9 @@ onBeforeUnmount(() => {
 <style scoped>
 .mobile-menu-enter-active,
 .mobile-menu-leave-active {
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 .mobile-menu-enter-from,

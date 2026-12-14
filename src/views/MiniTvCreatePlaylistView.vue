@@ -4,8 +4,19 @@ import { useHead } from '@unhead/vue'
 import MiniTvCard from '../components/MiniTvCard.vue'
 import { bySlug } from '../data/apps'
 import {
-  HEADER_NAMES, emptyEntry, exportable, importAuto, miniTvLink, normalizeHex, parseBulk, toJSON, toM3U,
-  validateEntry, type ImportResult, type MiniTVEntry, type MiniTVHeaderName,
+  HEADER_NAMES,
+  emptyEntry,
+  exportable,
+  importAuto,
+  miniTvLink,
+  normalizeHex,
+  parseBulk,
+  toJSON,
+  toM3U,
+  validateEntry,
+  type ImportResult,
+  type MiniTVEntry,
+  type MiniTVHeaderName,
 } from '../lib/minitv-playlist'
 
 const app = bySlug('minitv')
@@ -15,10 +26,19 @@ const lead = 'Crea, importa ed esporta playlist per MiniTV direttamente dal brow
 useHead({
   htmlAttrs: { lang: 'it' },
   title,
-  meta: [{ name: 'robots', content: 'noindex' }, { name: 'description', content: lead }, { property: 'og:title', content: title }, { property: 'og:description', content: lead }],
+  meta: [
+    { name: 'robots', content: 'noindex' },
+    { name: 'description', content: lead },
+    { property: 'og:title', content: title },
+    { property: 'og:description', content: lead },
+  ],
 })
 
-interface Row { id: number; e: MiniTVEntry; open: boolean }
+interface Row {
+  id: number
+  e: MiniTVEntry
+  open: boolean
+}
 let seq = 0
 const newRow = (e: MiniTVEntry = emptyEntry(), open = true): Row => ({ id: ++seq, e: reactive(e) as MiniTVEntry, open })
 
@@ -46,17 +66,31 @@ onMounted(() => {
       publicUrl.value = typeof d.publicUrl === 'string' ? d.publicUrl : ''
       if (Array.isArray(d.entries) && d.entries.length) rows.value = d.entries.map((e: MiniTVEntry) => newRow(e, false))
     }
-  } catch { /* storage non disponibile o bozza corrotta */ }
+  } catch {
+    /* storage non disponibile o bozza corrotta */
+  }
   loaded.value = true
 })
-watch([playlistTitle, rows, baseUrl, publicUrl], () => {
-  if (!loaded.value) return
-  try {
-    localStorage.setItem(KEY, JSON.stringify({
-      title: playlistTitle.value, baseUrl: baseUrl.value, publicUrl: publicUrl.value, entries: rows.value.map((r) => ({ ...r.e })),
-    }))
-  } catch { /* ignora */ }
-}, { deep: true })
+watch(
+  [playlistTitle, rows, baseUrl, publicUrl],
+  () => {
+    if (!loaded.value) return
+    try {
+      localStorage.setItem(
+        KEY,
+        JSON.stringify({
+          title: playlistTitle.value,
+          baseUrl: baseUrl.value,
+          publicUrl: publicUrl.value,
+          entries: rows.value.map((r) => ({ ...r.e })),
+        }),
+      )
+    } catch {
+      /* ignora */
+    }
+  },
+  { deep: true },
+)
 
 // ---------- editor ----------
 const issues = computed(() => rows.value.map((r) => validateEntry(r.e)))
@@ -66,8 +100,12 @@ const summary = computed(() => {
 })
 const exp = computed(() => exportable(rows.value.map((r) => r.e)))
 
-function add() { rows.value.push(newRow()) }
-function remove(i: number) { rows.value.splice(i, 1) }
+function add() {
+  rows.value.push(newRow())
+}
+function remove(i: number) {
+  rows.value.splice(i, 1)
+}
 function duplicate(i: number) {
   rows.value.splice(i + 1, 0, newRow(JSON.parse(JSON.stringify(rows.value[i].e))))
 }
@@ -127,7 +165,12 @@ function apply(r: ImportResult, replace: boolean, source?: string) {
   notice.value = `Importate ${r.entries.length} voci${r.problems.length ? `, ${r.problems.length} con problemi` : ''}.`
 }
 function run(fn: () => void) {
-  try { fn() } catch (err) { problems.value = [(err as Error).message]; notice.value = 'Importazione non riuscita.' }
+  try {
+    fn()
+  } catch (err) {
+    problems.value = [(err as Error).message]
+    notice.value = 'Importazione non riuscita.'
+  }
 }
 async function onFile(ev: Event) {
   const input = ev.target as HTMLInputElement
@@ -151,9 +194,13 @@ async function importFromUrl() {
     const text = await res.text()
     run(() => apply(importAuto(text), true, abs))
   } catch (err) {
-    problems.value = [`Impossibile scaricare la playlist (${(err as Error).message}). Se il server non permette l’accesso dal browser (CORS), scarica il file e caricalo qui.`]
+    problems.value = [
+      `Impossibile scaricare la playlist (${(err as Error).message}). Se il server non permette l’accesso dal browser (CORS), scarica il file e caricalo qui.`,
+    ]
     notice.value = 'Importazione non riuscita.'
-  } finally { busy.value = false }
+  } finally {
+    busy.value = false
+  }
 }
 function addBulk() {
   const r = parseBulk(bulkText.value)
@@ -164,7 +211,14 @@ function addBulk() {
 // ---------- export ----------
 const jsonText = computed(() => toJSON({ title: playlistTitle.value, entries: exp.value.valid }))
 const m3u = computed(() => toM3U({ title: playlistTitle.value, entries: exp.value.valid }))
-const fileName = computed(() => (playlistTitle.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'playlist'))
+const fileName = computed(
+  () =>
+    playlistTitle.value
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || 'playlist',
+)
 function download(text: string, name: string, type: string) {
   const url = URL.createObjectURL(new Blob([text], { type }))
   const a = document.createElement('a')
@@ -180,16 +234,21 @@ async function copy(text: string, what: string) {
   try {
     await navigator.clipboard.writeText(text)
     copied.value = `${what} copiato negli appunti.`
-  } catch { copied.value = 'Copia non riuscita: seleziona il testo e copialo a mano.' }
+  } catch {
+    copied.value = 'Copia non riuscita: seleziona il testo e copialo a mano.'
+  }
 }
 const deepLink = computed(() => (publicUrl.value.trim() ? miniTvLink(publicUrl.value.trim()) : ''))
 
 // ---------- stile ----------
 const card = 'rounded-3xl border border-line bg-surface p-5'
-const btn = 'inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-surface px-3.5 text-[15px] font-semibold text-fg transition hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0'
+const btn =
+  'inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-surface px-3.5 text-[15px] font-semibold text-fg transition hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0'
 const showItalianPlaylists = __ITALIAN_PLAYLISTS__
-const iconBtn = 'inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface-2 text-fg transition hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40'
-const input = 'h-10 w-full rounded-xl border border-line bg-surface-2 px-3 text-[15px] text-fg placeholder:text-muted/70'
+const iconBtn =
+  'inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface-2 text-fg transition hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40'
+const input =
+  'h-10 w-full rounded-xl border border-line bg-surface-2 px-3 text-[15px] text-fg placeholder:text-muted/70'
 const lbl = 'mb-1 block text-[13px] font-medium text-muted'
 const err = 'mt-1 text-[13px] text-red-500'
 const warnCls = 'mt-1 text-[13px] text-amber-500'
@@ -198,18 +257,32 @@ const warnCls = 'mt-1 text-[13px] text-amber-500'
 <template>
   <div :style="{ '--accent': app.color }" class="mx-auto max-w-4xl px-4 pb-8 pt-28 sm:px-6 sm:pt-32">
     <nav class="mb-6 flex flex-wrap gap-5 text-sm font-semibold">
-      <RouterLink v-if="showItalianPlaylists" to="/minitv/playlists" class="!text-muted no-underline hover:!text-accent">← Playlist di esempio</RouterLink>
+      <RouterLink v-if="showItalianPlaylists" to="/minitv/playlists" class="!text-muted no-underline hover:!text-accent"
+        >← Playlist di esempio</RouterLink
+      >
       <RouterLink to="/minitv" class="!text-muted no-underline hover:!text-accent">MiniTV</RouterLink>
     </nav>
 
     <header class="mb-7 flex flex-col items-start gap-3.5">
-      <img :src="app.icon" alt="Icona MiniTV" width="96" height="96" class="size-24 rounded-[24px] object-cover ring-1 ring-line"
-        :style="{ boxShadow: `0 18px 50px ${app.color}73` }" />
-      <h1 class="m-0 text-[clamp(28px,5vw,44px)] font-bold leading-[1.12] tracking-[-0.03em]">Crea una playlist per MiniTV</h1>
+      <img
+        :src="app.icon"
+        alt="Icona MiniTV"
+        width="96"
+        height="96"
+        class="size-24 rounded-[24px] object-cover ring-1 ring-line"
+        :style="{ boxShadow: `0 18px 50px ${app.color}73` }"
+      />
+      <h1 class="m-0 text-[clamp(28px,5vw,44px)] font-bold leading-[1.12] tracking-[-0.03em]">
+        Crea una playlist per MiniTV
+      </h1>
       <p class="m-0 max-w-[62ch] text-[clamp(16px,2.6vw,19px)] text-muted">{{ lead }}</p>
-      <p class="m-0 max-w-[62ch] rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-[14px] text-muted" role="note">
-        🔒 Tutto resta nel tuo browser: niente viene caricato o inviato a nessun server. Gli URL degli stream e gli header
-        (soprattutto i Cookie) possono contenere dati riservati: la bozza è salvata solo in questo browser, quindi non condividerne il contenuto.
+      <p
+        class="m-0 max-w-[62ch] rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-[14px] text-muted"
+        role="note"
+      >
+        🔒 Tutto resta nel tuo browser: niente viene caricato o inviato a nessun server. Gli URL degli stream e gli
+        header (soprattutto i Cookie) possono contenere dati riservati: la bozza è salvata solo in questo browser,
+        quindi non condividerne il contenuto.
       </p>
     </header>
 
@@ -220,26 +293,52 @@ const warnCls = 'mt-1 text-[13px] text-amber-500'
         <div class="mt-3 grid gap-3 sm:grid-cols-2">
           <div>
             <label :class="lbl" for="imp-file">File .json, .m3u o .m3u8</label>
-            <input id="imp-file" type="file" accept=".json,.m3u,.m3u8,application/json" :class="input + ' py-1.5'" @change="onFile" />
+            <input
+              id="imp-file"
+              type="file"
+              accept=".json,.m3u,.m3u8,application/json"
+              :class="input + ' py-1.5'"
+              @change="onFile"
+            />
           </div>
           <div>
             <label :class="lbl" for="imp-url">Da un indirizzo (anche una playlist di questo sito)</label>
             <div class="flex gap-2">
-              <input id="imp-url" v-model="importUrl" type="url" inputmode="url" :class="input" placeholder="https://…/rai.json" @keydown.enter="importFromUrl" />
-              <button type="button" :class="btn" :disabled="busy || !importUrl.trim()" @click="importFromUrl">Importa</button>
+              <input
+                id="imp-url"
+                v-model="importUrl"
+                type="url"
+                inputmode="url"
+                :class="input"
+                placeholder="https://…/rai.json"
+                @keydown.enter="importFromUrl"
+              />
+              <button type="button" :class="btn" :disabled="busy || !importUrl.trim()" @click="importFromUrl">
+                Importa
+              </button>
             </div>
           </div>
         </div>
         <details class="mt-3">
           <summary class="cursor-pointer text-[15px] font-medium">Incolla il testo di una playlist</summary>
-          <textarea v-model="pasteText" rows="5" :class="input + ' mt-2 h-auto py-2 font-mono text-[13px]'" aria-label="Testo della playlist" placeholder="JSON oppure #EXTM3U…" />
-          <button type="button" :class="btn + ' mt-2'" :disabled="!pasteText.trim()" @click="importPasted">Importa il testo</button>
+          <textarea
+            v-model="pasteText"
+            rows="5"
+            :class="input + ' mt-2 h-auto py-2 font-mono text-[13px]'"
+            aria-label="Testo della playlist"
+            placeholder="JSON oppure #EXTM3U…"
+          />
+          <button type="button" :class="btn + ' mt-2'" :disabled="!pasteText.trim()" @click="importPasted">
+            Importa il testo
+          </button>
         </details>
         <p v-if="notice" class="mb-0 mt-3 text-[15px]" role="status">{{ notice }}</p>
         <ul v-if="problems.length" class="mb-0 mt-2 list-disc pl-5 text-[14px] text-amber-500">
           <li v-for="p in problems" :key="p">{{ p }}</li>
         </ul>
-        <p class="mb-0 mt-3 text-[13px] text-muted">L’importazione sostituisce la bozza attuale. Le voci con errori restano nell’editor per essere corrette.</p>
+        <p class="mb-0 mt-3 text-[13px] text-muted">
+          L’importazione sostituisce la bozza attuale. Le voci con errori restano nell’editor per essere corrette.
+        </p>
       </section>
 
       <!-- editor -->
@@ -257,20 +356,60 @@ const warnCls = 'mt-1 text-[13px] text-amber-500'
         </div>
 
         <ul class="m-0 mt-4 flex list-none flex-col gap-3 p-0">
-          <li v-for="(r, i) in rows" :key="r.id" data-row
+          <li
+            v-for="(r, i) in rows"
+            :key="r.id"
+            data-row
             class="rounded-2xl border bg-surface-2 p-3 transition"
             :class="dragOver === i && dragFrom !== i ? 'border-accent' : 'border-line'"
-            @dragover.prevent="dragOver = i" @dragleave="dragOver = null" @drop.prevent="onDrop(i)">
+            @dragover.prevent="dragOver = i"
+            @dragleave="dragOver = null"
+            @drop.prevent="onDrop(i)"
+          >
             <div class="flex flex-wrap items-center gap-2">
-              <span :class="iconBtn + ' cursor-grab'" draggable="true" role="img" aria-label="Trascina per riordinare" title="Trascina per riordinare"
-                @dragstart="onDragStart($event, i)" @dragend="dragFrom = dragOver = null">⠿</span>
+              <span
+                :class="iconBtn + ' cursor-grab'"
+                draggable="true"
+                role="img"
+                aria-label="Trascina per riordinare"
+                title="Trascina per riordinare"
+                @dragstart="onDragStart($event, i)"
+                @dragend="dragFrom = dragOver = null"
+                >⠿</span
+              >
               <span class="text-[14px] font-semibold text-muted">#{{ i + 1 }}</span>
-              <span v-if="issues[i].errors.length" class="rounded-full bg-red-500/15 px-2 py-0.5 text-[12px] font-semibold text-red-500">Non valida</span>
+              <span
+                v-if="issues[i].errors.length"
+                class="rounded-full bg-red-500/15 px-2 py-0.5 text-[12px] font-semibold text-red-500"
+                >Non valida</span
+              >
               <div class="ml-auto flex gap-1.5">
-                <button type="button" :class="iconBtn" :disabled="i === 0" aria-label="Sposta su" title="Sposta su" @click="move(i, i - 1)">↑</button>
-                <button type="button" :class="iconBtn" :disabled="i === rows.length - 1" aria-label="Sposta giù" title="Sposta giù" @click="move(i, i + 1)">↓</button>
-                <button type="button" :class="iconBtn" aria-label="Duplica" title="Duplica" @click="duplicate(i)">⧉</button>
-                <button type="button" :class="iconBtn" aria-label="Elimina" title="Elimina" @click="remove(i)">✕</button>
+                <button
+                  type="button"
+                  :class="iconBtn"
+                  :disabled="i === 0"
+                  aria-label="Sposta su"
+                  title="Sposta su"
+                  @click="move(i, i - 1)"
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  :class="iconBtn"
+                  :disabled="i === rows.length - 1"
+                  aria-label="Sposta giù"
+                  title="Sposta giù"
+                  @click="move(i, i + 1)"
+                >
+                  ↓
+                </button>
+                <button type="button" :class="iconBtn" aria-label="Duplica" title="Duplica" @click="duplicate(i)">
+                  ⧉
+                </button>
+                <button type="button" :class="iconBtn" aria-label="Elimina" title="Elimina" @click="remove(i)">
+                  ✕
+                </button>
               </div>
             </div>
 
@@ -282,18 +421,36 @@ const warnCls = 'mt-1 text-[13px] text-amber-500'
                   <p v-if="issues[i].fields.name" :class="warnCls">{{ issues[i].fields.name }}</p>
                 </div>
                 <div>
-                  <label :class="lbl" :for="`g${r.id}`">Gruppo <span class="font-normal">(“Radio” = scheda Radio)</span></label>
+                  <label :class="lbl" :for="`g${r.id}`"
+                    >Gruppo <span class="font-normal">(“Radio” = scheda Radio)</span></label
+                  >
                   <input :id="`g${r.id}`" v-model="r.e.group" :class="input" autocomplete="off" />
                 </div>
                 <div class="sm:col-span-2">
                   <label :class="lbl" :for="`u${r.id}`">URL dello stream *</label>
-                  <input :id="`u${r.id}`" v-model="r.e.url" :class="input" inputmode="url" autocomplete="off" spellcheck="false"
-                    :aria-invalid="!!(issues[i].fields.url)" placeholder="https://…/playlist.m3u8" />
+                  <input
+                    :id="`u${r.id}`"
+                    v-model="r.e.url"
+                    :class="input"
+                    inputmode="url"
+                    autocomplete="off"
+                    spellcheck="false"
+                    :aria-invalid="!!issues[i].fields.url"
+                    placeholder="https://…/playlist.m3u8"
+                  />
                   <p v-if="issues[i].fields.url" :class="err">{{ issues[i].fields.url }}</p>
                 </div>
                 <div class="sm:col-span-2">
                   <label :class="lbl" :for="`l${r.id}`">Logo (indirizzo o percorso relativo)</label>
-                  <input :id="`l${r.id}`" v-model="r.e.logoURL" :class="input" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…/logo.png" />
+                  <input
+                    :id="`l${r.id}`"
+                    v-model="r.e.logoURL"
+                    :class="input"
+                    inputmode="url"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="https://…/logo.png"
+                  />
                   <p v-if="issues[i].fields.logoURL" :class="err">{{ issues[i].fields.logoURL }}</p>
                 </div>
               </div>
@@ -304,34 +461,80 @@ const warnCls = 'mt-1 text-[13px] text-amber-500'
               </div>
             </div>
 
-            <button type="button" class="mt-3 cursor-pointer text-[14px] font-medium text-muted hover:text-fg" :aria-expanded="r.open" @click="r.open = !r.open">
+            <button
+              type="button"
+              class="mt-3 cursor-pointer text-[14px] font-medium text-muted hover:text-fg"
+              :aria-expanded="r.open"
+              @click="r.open = !r.open"
+            >
               {{ r.open ? '▾' : '▸' }} Opzioni avanzate (colori, audio, header)
             </button>
             <div v-show="r.open" class="mt-3 grid gap-3 sm:grid-cols-2">
-              <div v-for="k in (['backgroundHex', 'backgroundHex2'] as const)" :key="k">
-                <label :class="lbl" :for="`${k}${r.id}`">{{ k === 'backgroundHex' ? 'Colore sfondo' : 'Secondo colore (gradiente)' }}</label>
+              <div v-for="k in ['backgroundHex', 'backgroundHex2'] as const" :key="k">
+                <label :class="lbl" :for="`${k}${r.id}`">{{
+                  k === 'backgroundHex' ? 'Colore sfondo' : 'Secondo colore (gradiente)'
+                }}</label>
                 <div class="flex gap-2">
-                  <input type="color" :value="colorValue(r.e[k])" class="size-10 shrink-0 cursor-pointer rounded-lg border border-line bg-transparent p-1"
-                    :aria-label="`Selettore: ${k === 'backgroundHex' ? 'colore sfondo' : 'secondo colore'}`" @input="setColor(r.e, k, ($event.target as HTMLInputElement).value)" />
-                  <input :id="`${k}${r.id}`" :value="r.e[k] ?? ''" :class="input" placeholder="#RRGGBB" maxlength="9" spellcheck="false"
-                    @input="setColor(r.e, k, ($event.target as HTMLInputElement).value.trim())" />
-                  <button v-if="r.e[k]" type="button" :class="iconBtn + ' !size-10 shrink-0'" aria-label="Rimuovi colore" @click="setColor(r.e, k, '')">✕</button>
+                  <input
+                    type="color"
+                    :value="colorValue(r.e[k])"
+                    class="size-10 shrink-0 cursor-pointer rounded-lg border border-line bg-transparent p-1"
+                    :aria-label="`Selettore: ${k === 'backgroundHex' ? 'colore sfondo' : 'secondo colore'}`"
+                    @input="setColor(r.e, k, ($event.target as HTMLInputElement).value)"
+                  />
+                  <input
+                    :id="`${k}${r.id}`"
+                    :value="r.e[k] ?? ''"
+                    :class="input"
+                    placeholder="#RRGGBB"
+                    maxlength="9"
+                    spellcheck="false"
+                    @input="setColor(r.e, k, ($event.target as HTMLInputElement).value.trim())"
+                  />
+                  <button
+                    v-if="r.e[k]"
+                    type="button"
+                    :class="iconBtn + ' !size-10 shrink-0'"
+                    aria-label="Rimuovi colore"
+                    @click="setColor(r.e, k, '')"
+                  >
+                    ✕
+                  </button>
                 </div>
                 <p v-if="issues[i].fields[k]" :class="warnCls">{{ issues[i].fields[k] }}</p>
               </div>
               <label class="flex cursor-pointer items-center gap-2.5 text-[15px] sm:col-span-2">
-                <input v-model="r.e.hideTitle" type="checkbox" role="switch" class="size-5 cursor-pointer accent-[var(--accent)]" />
+                <input
+                  v-model="r.e.hideTitle"
+                  type="checkbox"
+                  role="switch"
+                  class="size-5 cursor-pointer accent-[var(--accent)]"
+                />
                 Nascondi il nome sulla scheda
               </label>
               <div class="sm:col-span-2">
                 <label :class="lbl" :for="`a${r.id}`">URL audio separato</label>
-                <input :id="`a${r.id}`" v-model="r.e.audioURL" :class="input" inputmode="url" autocomplete="off" spellcheck="false" />
+                <input
+                  :id="`a${r.id}`"
+                  v-model="r.e.audioURL"
+                  :class="input"
+                  inputmode="url"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
                 <p v-if="issues[i].fields.audioURL" :class="err">{{ issues[i].fields.audioURL }}</p>
               </div>
               <div v-for="h in HEADER_NAMES" :key="h">
                 <label :class="lbl" :for="`h${h}${r.id}`">{{ h }}</label>
-                <input :id="`h${h}${r.id}`" :value="r.e.headers?.[h] ?? ''" :class="input" autocomplete="off" spellcheck="false"
-                  :type="h === 'Cookie' ? 'password' : 'text'" @input="setHeader(r.e, h, ($event.target as HTMLInputElement).value)" />
+                <input
+                  :id="`h${h}${r.id}`"
+                  :value="r.e.headers?.[h] ?? ''"
+                  :class="input"
+                  autocomplete="off"
+                  spellcheck="false"
+                  :type="h === 'Cookie' ? 'password' : 'text'"
+                  @input="setHeader(r.e, h, ($event.target as HTMLInputElement).value)"
+                />
               </div>
             </div>
           </li>
@@ -345,8 +548,16 @@ const warnCls = 'mt-1 text-[13px] text-amber-500'
         <details class="mt-4">
           <summary class="cursor-pointer text-[15px] font-medium">Aggiungi più voci da un elenco</summary>
           <label :class="lbl + ' mt-2'" for="bulk">Una riga per voce, nel formato “Nome, URL”</label>
-          <textarea id="bulk" v-model="bulkText" rows="5" :class="input + ' h-auto py-2 font-mono text-[13px]'" placeholder="Rai 1, https://…/rai1.m3u8&#10;Rai 2, https://…/rai2.m3u8" />
-          <button type="button" :class="btn + ' mt-2'" :disabled="!bulkText.trim()" @click="addBulk">Aggiungi all’elenco</button>
+          <textarea
+            id="bulk"
+            v-model="bulkText"
+            rows="5"
+            :class="input + ' h-auto py-2 font-mono text-[13px]'"
+            placeholder="Rai 1, https://…/rai1.m3u8&#10;Rai 2, https://…/rai2.m3u8"
+          />
+          <button type="button" :class="btn + ' mt-2'" :disabled="!bulkText.trim()" @click="addBulk">
+            Aggiungi all’elenco
+          </button>
         </details>
       </section>
 
@@ -362,16 +573,36 @@ const warnCls = 'mt-1 text-[13px] text-amber-500'
       <section :class="card" aria-labelledby="h-exp">
         <h2 id="h-exp" class="m-0 text-xl font-bold tracking-tight">Esporta</h2>
         <p v-if="exp.skipped" class="mb-0 mt-2 text-[14px] text-amber-500" role="status">
-          {{ exp.skipped }} {{ exp.skipped === 1 ? 'voce non valida è esclusa' : 'voci non valide sono escluse' }} dall’export finché non {{ exp.skipped === 1 ? 'viene corretta' : 'vengono corrette' }}.
+          {{ exp.skipped }}
+          {{ exp.skipped === 1 ? 'voce non valida è esclusa' : 'voci non valide sono escluse' }} dall’export finché non
+          {{ exp.skipped === 1 ? 'viene corretta' : 'vengono corrette' }}.
         </p>
         <ul v-if="m3u.warnings.length" class="mb-0 mt-2 list-disc pl-5 text-[13px] text-muted">
           <li v-for="w in m3u.warnings" :key="w">{{ w }}</li>
         </ul>
         <div class="mt-3 flex flex-wrap gap-2.5">
-          <button type="button" :class="btn" :disabled="!exp.valid.length" @click="download(jsonText, `${fileName}.json`, 'application/json')">Scarica .json</button>
-          <button type="button" :class="btn" :disabled="!exp.valid.length" @click="download(m3u.text, `${fileName}.m3u`, 'audio/x-mpegurl')">Scarica .m3u</button>
-          <button type="button" :class="btn" :disabled="!exp.valid.length" @click="copy(jsonText, 'JSON')">Copia JSON</button>
-          <button type="button" :class="btn" :disabled="!exp.valid.length" @click="copy(m3u.text, 'M3U')">Copia M3U</button>
+          <button
+            type="button"
+            :class="btn"
+            :disabled="!exp.valid.length"
+            @click="download(jsonText, `${fileName}.json`, 'application/json')"
+          >
+            Scarica .json
+          </button>
+          <button
+            type="button"
+            :class="btn"
+            :disabled="!exp.valid.length"
+            @click="download(m3u.text, `${fileName}.m3u`, 'audio/x-mpegurl')"
+          >
+            Scarica .m3u
+          </button>
+          <button type="button" :class="btn" :disabled="!exp.valid.length" @click="copy(jsonText, 'JSON')">
+            Copia JSON
+          </button>
+          <button type="button" :class="btn" :disabled="!exp.valid.length" @click="copy(m3u.text, 'M3U')">
+            Copia M3U
+          </button>
         </div>
         <p v-if="copied" class="mb-0 mt-2 text-[14px]" role="status">{{ copied }}</p>
 
@@ -383,14 +614,22 @@ const warnCls = 'mt-1 text-[13px] text-amber-500'
         <div class="mt-4 border-t border-line pt-4">
           <label :class="lbl" for="pub">Indirizzo pubblico della playlist (dopo averla pubblicata)</label>
           <div class="flex flex-wrap gap-2">
-            <input id="pub" v-model="publicUrl" type="url" inputmode="url" :class="input + ' min-w-0 flex-1'" placeholder="https://…/mia-playlist.json" />
+            <input
+              id="pub"
+              v-model="publicUrl"
+              type="url"
+              inputmode="url"
+              :class="input + ' min-w-0 flex-1'"
+              placeholder="https://…/mia-playlist.json"
+            />
             <a v-if="deepLink" :href="deepLink" :class="btn + ' no-underline'">Aggiungi a MiniTV</a>
             <span v-else :class="btn + ' pointer-events-none opacity-50'" aria-disabled="true">Aggiungi a MiniTV</span>
           </div>
-          <p class="mb-0 mt-1.5 text-[13px] text-muted">Funziona solo se il file è già raggiungibile online: il link apre MiniTV con quell’indirizzo.</p>
+          <p class="mb-0 mt-1.5 text-[13px] text-muted">
+            Funziona solo se il file è già raggiungibile online: il link apre MiniTV con quell’indirizzo.
+          </p>
         </div>
       </section>
     </div>
-
   </div>
 </template>

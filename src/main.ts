@@ -14,7 +14,8 @@ export const createApp = ViteSSG(
     scrollBehavior(to, from, saved) {
       const newPage = to.path !== from.path
       if (saved) return { ...saved, behavior: 'instant' }
-      if (to.hash && !to.hash.startsWith('#privacy-')) return { el: to.hash, top: 80, behavior: newPage ? 'instant' : 'smooth' }
+      if (to.hash && !to.hash.startsWith('#privacy-'))
+        return { el: to.hash, top: 80, behavior: newPage ? 'instant' : 'smooth' }
       if (newPage) return { top: 0, behavior: 'instant' }
     },
   },

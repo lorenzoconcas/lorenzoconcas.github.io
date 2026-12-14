@@ -22,7 +22,10 @@ const router = useRouter()
 
 // Il link in cima torna alla home se si arriva da lì, altrimenti porta a tutte le app.
 const previous = ref('')
-const readPrevious = () => (previous.value = String(window.history.state?.back ?? '').split(/[?#]/)[0].replace(/(.)\/$/, '$1'))
+const readPrevious = () =>
+  (previous.value = String(window.history.state?.back ?? '')
+    .split(/[?#]/)[0]
+    .replace(/(.)\/$/, '$1'))
 onMounted(readPrevious)
 watch(() => route.path, readPrevious, { flush: 'post' })
 const fromHome = computed(() => previous.value === to('/'))
@@ -39,13 +42,13 @@ useLocalizedHead(() => ({ title: app.value.title, description: app.value.lead, t
 
 const multi = computed(() => app.value.privacy.length > 1)
 // Tab dell'informativa: parte dalla lingua del sito se disponibile.
-const lang = ref(
-  (app.value.privacy.find((p) => p.lang === siteLang.value) ?? app.value.privacy[0])?.lang ?? 'it',
-)
+const lang = ref((app.value.privacy.find((p) => p.lang === siteLang.value) ?? app.value.privacy[0])?.lang ?? 'it')
 const privacyRef = ref<HTMLDetailsElement | null>(null)
 // L'informativa è richiusa; i link #privacy e #privacy-<lingua> (usati anche dagli store) la aprono.
 const privacyOpen = ref(false)
-const devices = computed(() => app.value.platforms.map((p) => (p === 'Android in arrivo' ? t('platform.androidSoon') : p)).join(', '))
+const devices = computed(() =>
+  app.value.platforms.map((p) => (p === 'Android in arrivo' ? t('platform.androidSoon') : p)).join(', '),
+)
 
 function syncFromHash() {
   const m = /^#privacy-(\w+)$/.exec(route.hash)
@@ -62,11 +65,14 @@ function pick(l: string) {
 onMounted(syncFromHash)
 watch(() => route.hash, syncFromHash)
 // Passando da un'app all'altra il componente viene riusato: si riparte da capo.
-watch(() => props.slug, () => {
-  privacyOpen.value = false
-  lang.value = (app.value.privacy.find((p) => p.lang === siteLang.value) ?? app.value.privacy[0])?.lang ?? 'it'
-  syncFromHash()
-})
+watch(
+  () => props.slug,
+  () => {
+    privacyOpen.value = false
+    lang.value = (app.value.privacy.find((p) => p.lang === siteLang.value) ?? app.value.privacy[0])?.lang ?? 'it'
+    syncFromHash()
+  },
+)
 
 const h2 = 'mb-8 mt-0 font-display text-3xl font-semibold leading-tight'
 </script>
@@ -75,17 +81,37 @@ const h2 = 'mb-8 mt-0 font-display text-3xl font-semibold leading-tight'
   <div :style="{ '--accent': app.color }" class="relative">
     <AppBackground :color="app.color" />
     <div class="relative z-10 mx-auto max-w-6xl px-6 pb-8 pt-32 sm:pt-36">
-      <a :href="router.resolve(backTo).href" class="mb-8 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold !text-muted no-underline hover:!text-fg" @click="goBack"><ArrowLeft class="size-4" />{{ t(fromHome ? 'app.backHome' : 'app.back') }}</a>
+      <a
+        :href="router.resolve(backTo).href"
+        class="mb-8 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold !text-muted no-underline hover:!text-fg"
+        @click="goBack"
+        ><ArrowLeft class="size-4" />{{ t(fromHome ? 'app.backHome' : 'app.back') }}</a
+      >
 
       <header class="pb-12">
         <div>
-          <img :src="app.icon" :alt="t('card.icon', { name: app.name })" width="96" height="96" class="size-24 rounded-[22px] ring-1 ring-line" :style="{ viewTransitionName: `icon-${slug}` }" />
-          <h1 class="mb-4 mt-6 font-display text-[clamp(40px,6vw,64px)] font-semibold leading-[1.05] tracking-tight">{{ app.name }}</h1>
+          <img
+            :src="app.icon"
+            :alt="t('card.icon', { name: app.name })"
+            width="96"
+            height="96"
+            class="size-24 rounded-[22px] ring-1 ring-line"
+            :style="{ viewTransitionName: `icon-${slug}` }"
+          />
+          <h1 class="mb-4 mt-6 font-display text-[clamp(40px,6vw,64px)] font-semibold leading-[1.05] tracking-tight">
+            {{ app.name }}
+          </h1>
           <p class="m-0 max-w-[46ch] text-xl text-muted">{{ app.summary }}</p>
-          <span v-if="app.soon" class="mt-6 inline-flex min-h-11 items-center rounded-full border border-fg px-5 text-sm font-semibold">{{ t('app.soon') }}</span>
+          <span
+            v-if="app.soon"
+            class="mt-6 inline-flex min-h-11 items-center rounded-full border border-fg px-5 text-sm font-semibold"
+            >{{ t('app.soon') }}</span
+          >
           <StoreBadges v-else :stores="app.stores" />
           <AutoGarageExtras v-if="slug === 'autogarage'" />
-          <p class="mb-0 mt-4 text-sm text-muted">{{ devices }}<template v-if="app.version"> · {{ t('app.version', { v: app.version }) }}</template></p>
+          <p class="mb-0 mt-4 text-sm text-muted">
+            {{ devices }}<template v-if="app.version"> · {{ t('app.version', { v: app.version }) }}</template>
+          </p>
         </div>
       </header>
 
@@ -104,8 +130,17 @@ const h2 = 'mb-8 mt-0 font-display text-3xl font-semibold leading-tight'
 
       <SupportSection v-reveal :name="app.name" />
 
-      <details v-if="app.privacy.length" id="privacy" ref="privacyRef" class="group border-t border-line" :open="privacyOpen" @toggle="privacyOpen = ($event.target as HTMLDetailsElement).open">
-        <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between font-display text-xl font-semibold">
+      <details
+        v-if="app.privacy.length"
+        id="privacy"
+        ref="privacyRef"
+        class="group border-t border-line"
+        :open="privacyOpen"
+        @toggle="privacyOpen = ($event.target as HTMLDetailsElement).open"
+      >
+        <summary
+          class="flex min-h-16 cursor-pointer list-none items-center justify-between font-display text-xl font-semibold"
+        >
           {{ t('app.privacyHeading') }}<ChevronDown class="size-5 transition-transform group-open:rotate-180" />
         </summary>
         <div class="max-w-[72ch] pb-8 text-[15px]">
@@ -115,11 +150,27 @@ const h2 = 'mb-8 mt-0 font-display text-3xl font-semibold leading-tight'
           </template>
           <template v-else>
             <div class="mb-2 flex flex-wrap gap-2" role="tablist" :aria-label="t('app.privacyLang')">
-              <button v-for="p in app.privacy" :key="p.lang" type="button" role="tab" :aria-selected="lang === p.lang"
+              <button
+                v-for="p in app.privacy"
+                :key="p.lang"
+                type="button"
+                role="tab"
+                :aria-selected="lang === p.lang"
                 class="min-h-9 cursor-pointer rounded-full border px-3.5 text-sm font-medium"
-                :class="lang === p.lang ? 'border-fg bg-fg text-bg' : 'border-line bg-surface text-muted hover:text-fg'" @click="pick(p.lang)">{{ p.label }}</button>
+                :class="lang === p.lang ? 'border-fg bg-fg text-bg' : 'border-line bg-surface text-muted hover:text-fg'"
+                @click="pick(p.lang)"
+              >
+                {{ p.label }}
+              </button>
             </div>
-            <div v-for="p in app.privacy" v-show="lang === p.lang" :id="`privacy-${p.lang}`" :key="p.lang" :lang="p.lang" role="tabpanel">
+            <div
+              v-for="p in app.privacy"
+              v-show="lang === p.lang"
+              :id="`privacy-${p.lang}`"
+              :key="p.lang"
+              :lang="p.lang"
+              role="tabpanel"
+            >
               <h2 class="mb-1 mt-5 font-display text-xl font-semibold">{{ p.heading }}</h2>
               <div class="policy" v-html="p.html" />
             </div>

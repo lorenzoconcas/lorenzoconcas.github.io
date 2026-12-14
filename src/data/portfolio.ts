@@ -25,7 +25,8 @@ const it = {
       claim: 'Un solo player, cinque piattaforme.',
       meta: 'iOS, iPadOS, macOS, tvOS, Android',
       problem: 'Guardare le proprie playlist senza un’interfaccia confusa.',
-      choices: 'Player di sistema con VLC come alternativa automatica su Apple; ExoPlayer, PiP e Google Cast su Android.',
+      choices:
+        'Player di sistema con VLC come alternativa automatica su Apple; ExoPlayer, PiP e Google Cast su Android.',
       result: 'Su App Store e come APK.',
     },
   },
@@ -33,7 +34,8 @@ const it = {
   openSource: 'Open source',
   allGithub: 'Tutto il resto su GitHub',
   aboutTitle: 'Su di me',
-  about: 'Sono laureato in Informatica all’Università di Cagliari e programmo dal 2014. Oggi lavoro come Software Engineer e UX Designer in VisioScientiae Srl / SovranAI.',
+  about:
+    'Sono laureato in Informatica all’Università di Cagliari e programmo dal 2014. Oggi lavoro come Software Engineer e UX Designer in VisioScientiae Srl / SovranAI.',
   howTitle: 'Come lavoro',
   how: [
     ['Semplicità', 'Semplice, ma non ingenuo: niente astrazioni inutili.'],
@@ -49,9 +51,29 @@ const it = {
   talk: 'Parliamone',
   allApps: 'Tutte le app',
   allProjects: 'Tutti i progetti',
-  appsPage: { title: 'Le mie app', lead: 'App per iPhone, iPad, Mac, Apple TV, Android e web.', filter: 'Filtra per piattaforma', all: 'Tutte', search: 'Cerca un’app', empty: 'Nessuna app trovata.' },
-  projectsPage: { title: 'Progetti', lead: 'Il codice che pubblico: librerie, strumenti, integrazioni e qualche esperimento.', search: 'Cerca per nome o linguaggio', empty: 'Nessun progetto trovato.' },
-  examplesPage: { title: 'Esempi', lead: 'Siti dimostrativi da provare. Aziende, dati e marchi sono inventati.', preview: 'Anteprima', phone: 'Telefono', tablet: 'Tablet', desktop: 'Computer', open: 'Apri a tutto schermo' },
+  appsPage: {
+    title: 'Le mie app',
+    lead: 'App per iPhone, iPad, Mac, Apple TV, Android e web.',
+    filter: 'Filtra per piattaforma',
+    all: 'Tutte',
+    search: 'Cerca un’app',
+    empty: 'Nessuna app trovata.',
+  },
+  projectsPage: {
+    title: 'Progetti',
+    lead: 'Il codice che pubblico: librerie, strumenti, integrazioni e qualche esperimento.',
+    search: 'Cerca per nome o linguaggio',
+    empty: 'Nessun progetto trovato.',
+  },
+  examplesPage: {
+    title: 'Esempi',
+    lead: 'Siti dimostrativi da provare. Aziende, dati e marchi sono inventati.',
+    preview: 'Anteprima',
+    phone: 'Telefono',
+    tablet: 'Tablet',
+    desktop: 'Computer',
+    open: 'Apri a tutto schermo',
+  },
 }
 
 const en: typeof it = {
@@ -87,7 +109,8 @@ const en: typeof it = {
   openSource: 'Open source',
   allGithub: 'Everything else on GitHub',
   aboutTitle: 'About me',
-  about: 'I hold a degree in Computer Science from the University of Cagliari and have been programming since 2014. I currently work as a Software Engineer and UX Designer at VisioScientiae Srl / SovranAI.',
+  about:
+    'I hold a degree in Computer Science from the University of Cagliari and have been programming since 2014. I currently work as a Software Engineer and UX Designer at VisioScientiae Srl / SovranAI.',
   howTitle: 'How I work',
   how: [
     ['Simplicity', 'Simple, but not naive: no needless abstractions.'],
@@ -103,9 +126,29 @@ const en: typeof it = {
   talk: 'Let’s talk',
   allApps: 'All apps',
   allProjects: 'All projects',
-  appsPage: { title: 'My apps', lead: 'Apps for iPhone, iPad, Mac, Apple TV, Android and the web.', filter: 'Filter by platform', all: 'All', search: 'Search apps', empty: 'No apps found.' },
-  projectsPage: { title: 'Projects', lead: 'The code I publish: libraries, tools, integrations and a few experiments.', search: 'Search by name or language', empty: 'No projects found.' },
-  examplesPage: { title: 'Examples', lead: 'Demo websites you can try. Companies, details and brands are made up.', preview: 'Preview', phone: 'Phone', tablet: 'Tablet', desktop: 'Desktop', open: 'Open full screen' },
+  appsPage: {
+    title: 'My apps',
+    lead: 'Apps for iPhone, iPad, Mac, Apple TV, Android and the web.',
+    filter: 'Filter by platform',
+    all: 'All',
+    search: 'Search apps',
+    empty: 'No apps found.',
+  },
+  projectsPage: {
+    title: 'Projects',
+    lead: 'The code I publish: libraries, tools, integrations and a few experiments.',
+    search: 'Search by name or language',
+    empty: 'No projects found.',
+  },
+  examplesPage: {
+    title: 'Examples',
+    lead: 'Demo websites you can try. Companies, details and brands are made up.',
+    preview: 'Preview',
+    phone: 'Phone',
+    tablet: 'Tablet',
+    desktop: 'Desktop',
+    open: 'Open full screen',
+  },
 }
 
 export const portfolio = (lang: string) => (lang === 'it' ? it : en)

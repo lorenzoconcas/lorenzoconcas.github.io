@@ -5,7 +5,10 @@ import { START_LOCATION, type Router } from 'vue-router'
 export function pageTransitions(router: Router) {
   // Se il browser ha già animato da sé (es. swipe indietro su iPhone) non si anima due volte.
   let browserAnimated = false
-  window.addEventListener('popstate', (e) => (browserAnimated = !!(e as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition))
+  window.addEventListener(
+    'popstate',
+    (e) => (browserAnimated = !!(e as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition),
+  )
 
   let done: (() => void) | undefined
   const finish = () => {
@@ -24,10 +27,13 @@ export function pageTransitions(router: Router) {
     if (from === START_LOCATION || to.path === from.path || browserAnimated) return
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     return new Promise<void>((proceed) => {
-      document.startViewTransition(() => new Promise<void>((resolve) => {
-        done = resolve
-        proceed()
-      }))
+      document.startViewTransition(
+        () =>
+          new Promise<void>((resolve) => {
+            done = resolve
+            proceed()
+          }),
+      )
     })
   })
 }

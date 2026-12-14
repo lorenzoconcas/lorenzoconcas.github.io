@@ -21,10 +21,23 @@ onBeforeUnmount(() => themeObserver?.disconnect())
 </script>
 
 <template>
-  <div v-if="mounted" aria-hidden="true" class="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_65%,transparent)]">
+  <div
+    v-if="mounted"
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_65%,transparent)]"
+  >
     <!-- Più tenue sotto il testo (a sinistra, o ovunque su schermi stretti), pieno a destra. -->
-    <div class="h-full opacity-60 lg:opacity-100 lg:[mask-image:linear-gradient(to_right,rgb(0_0_0/0.15)_25%,black_80%)]">
-      <Threads :color="dark ? '#8ea2ff' : '#1f3fbf'" :line-count="40" :angle="12" :opacity="0.45" :speed="0.4" enable-mouse-interaction />
+    <div
+      class="h-full opacity-60 lg:opacity-100 lg:[mask-image:linear-gradient(to_right,rgb(0_0_0/0.15)_25%,black_80%)]"
+    >
+      <Threads
+        :color="dark ? '#8ea2ff' : '#1f3fbf'"
+        :line-count="40"
+        :angle="12"
+        :opacity="0.45"
+        :speed="0.4"
+        enable-mouse-interaction
+      />
     </div>
   </div>
 </template>

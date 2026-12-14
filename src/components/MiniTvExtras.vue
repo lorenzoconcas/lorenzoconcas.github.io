@@ -21,7 +21,8 @@ const json = `{
     }
   ]
 }`
-const btn = 'inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-base font-semibold !text-fg no-underline transition hover:-translate-y-px'
+const btn =
+  'inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-base font-semibold !text-fg no-underline transition hover:-translate-y-px'
 </script>
 
 <template>
@@ -35,6 +36,8 @@ const btn = 'inline-flex items-center gap-2 rounded-xl border border-line bg-sur
   </details>
   <details v-if="showItalianPlaylists" class="mt-4">
     <summary class="cursor-pointer font-medium">{{ t('extras.tv') }}</summary>
-    <div class="mt-3"><RouterLink :to="to('/minitv/playlists')" :class="btn">{{ t('extras.button') }}</RouterLink></div>
+    <div class="mt-3">
+      <RouterLink :to="to('/minitv/playlists')" :class="btn">{{ t('extras.button') }}</RouterLink>
+    </div>
   </details>
 </template>

@@ -10,7 +10,9 @@ import { hero } from '@/data/site-content'
       <div class="hero-gradient absolute inset-0"></div>
     </div>
 
-    <div class="relative z-10 mx-auto grid w-full max-w-container-max grid-cols-1 gap-gutter px-5 py-24 md:px-gutter md:py-section-gap lg:grid-cols-2">
+    <div
+      class="relative z-10 mx-auto grid w-full max-w-container-max grid-cols-1 gap-gutter px-5 py-24 md:px-gutter md:py-section-gap lg:grid-cols-2"
+    >
       <div class="flex flex-col justify-center">
         <span class="mb-4 font-label-sm text-label-sm uppercase tracking-widest text-secondary-fixed-dim">
           {{ hero.eyebrow }}

@@ -1,16 +1,16 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 /* i siti di esempio hanno il loro Tailwind: le loro classi non vanno nel CSS del portfolio */
 @source not '../examples';
 @source not '../public/demo';
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/space-grotesk";
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
 
 /* tema scuro controllato dalla classe .dark su <html> (vedi index.html) */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
   --color-bg: var(--bg);
   --color-fg: var(--text);
   --color-muted: var(--muted);
@@ -43,37 +43,108 @@
   --code: #0a0c0f;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 96px; }
-body {
-  background: var(--bg); color: var(--text); font-family: var(--font-sans);
-  font-size: 16px; line-height: 1.65;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-  transition: background-color .3s, color .3s;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
-a { color: color-mix(in srgb, var(--accent) 85%, var(--text)); }
-::selection { background: #1f3fbf; color: #fff; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+a {
+  color: color-mix(in srgb, var(--accent) 85%, var(--text));
+}
+::selection {
+  background: #1f3fbf;
+  color: #fff;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
 
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, .4); border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, .6); }
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.4);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.6);
+}
 
 /* passaggio tra pagine: dissolvenza, con l'icona dell'app che si sposta; l'intestazione resta ferma sopra */
-::view-transition-old(*), ::view-transition-new(*) { animation-duration: .25s; }
-::view-transition-old(*):only-child { animation-duration: .12s; } /* le icone delle altre app escono subito */
-::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
-.glass-nav { view-transition-name: site-header; }
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+}
+::view-transition-old(*):only-child {
+  animation-duration: 0.12s;
+} /* le icone delle altre app escono subito */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.glass-nav {
+  view-transition-name: site-header;
+}
 
-.glass-nav { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.glass-nav {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
 
 /* testi delle informative (HTML importato) */
-.policy h3 { margin: 22px 0 6px; font-size: 1.05rem; font-weight: 650; font-family: var(--font-display); }
-.policy p, .policy li { color: var(--muted); }
-.policy p { margin: 0 0 10px; }
-.policy ul { padding-left: 20px; list-style: disc; margin: 0 0 10px; }
-.policy b { color: var(--text); font-weight: 600; }
-.policy .note { font-size: 15px; }
+.policy h3 {
+  margin: 22px 0 6px;
+  font-size: 1.05rem;
+  font-weight: 650;
+  font-family: var(--font-display);
+}
+.policy p,
+.policy li {
+  color: var(--muted);
+}
+.policy p {
+  margin: 0 0 10px;
+}
+.policy ul {
+  padding-left: 20px;
+  list-style: disc;
+  margin: 0 0 10px;
+}
+.policy b {
+  color: var(--text);
+  font-weight: 600;
+}
+.policy .note {
+  font-size: 15px;
+}
 
-pre { background: var(--code); border: 1px solid var(--border); border-radius: 12px; padding: 14px; overflow: auto; font-size: 14px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+pre {
+  background: var(--code);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  overflow: auto;
+  font-size: 14px;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+}

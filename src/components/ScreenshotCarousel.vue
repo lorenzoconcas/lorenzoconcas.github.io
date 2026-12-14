@@ -35,18 +35,36 @@ onMounted(() => {
 })
 onBeforeUnmount(() => observer?.disconnect())
 
-const arrow = 'flex size-11 cursor-pointer items-center justify-center rounded-full border border-line bg-surface hover:border-fg disabled:cursor-default disabled:opacity-35 disabled:hover:border-line'
+const arrow =
+  'flex size-11 cursor-pointer items-center justify-center rounded-full border border-line bg-surface hover:border-fg disabled:cursor-default disabled:opacity-35 disabled:hover:border-line'
 </script>
 
 <template>
   <section v-if="shots.length" :aria-label="t('app.screens', { name })" class="pb-14">
-    <div ref="track" tabindex="0" class="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:thin]" @scroll.passive="update">
-      <img v-for="(src, i) in shots" :key="src" :src="src" :alt="`${name} – ${i + 1}/${shots.length}`" width="600" height="1300" :loading="i < 5 ? 'eager' : 'lazy'"
-        class="h-[460px] w-auto shrink-0 snap-start rounded-2xl border border-line sm:h-[540px]" />
+    <div
+      ref="track"
+      tabindex="0"
+      class="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:thin]"
+      @scroll.passive="update"
+    >
+      <img
+        v-for="(src, i) in shots"
+        :key="src"
+        :src="src"
+        :alt="`${name} – ${i + 1}/${shots.length}`"
+        width="600"
+        height="1300"
+        :loading="i < 5 ? 'eager' : 'lazy'"
+        class="h-[460px] w-auto shrink-0 snap-start rounded-2xl border border-line sm:h-[540px]"
+      />
     </div>
     <div class="mt-2 hidden justify-end gap-2 sm:flex">
-      <button type="button" :class="arrow" :disabled="atStart" :aria-label="t('app.prev')" @click="move(-1)"><ChevronLeft class="size-5" /></button>
-      <button type="button" :class="arrow" :disabled="atEnd" :aria-label="t('app.next')" @click="move(1)"><ChevronRight class="size-5" /></button>
+      <button type="button" :class="arrow" :disabled="atStart" :aria-label="t('app.prev')" @click="move(-1)">
+        <ChevronLeft class="size-5" />
+      </button>
+      <button type="button" :class="arrow" :disabled="atEnd" :aria-label="t('app.next')" @click="move(1)">
+        <ChevronRight class="size-5" />
+      </button>
     </div>
   </section>
 </template>

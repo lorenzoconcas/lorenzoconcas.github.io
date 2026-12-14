@@ -26,7 +26,8 @@ export const ui = {
   'app.privacyOnlyIt': 'Questa informativa è disponibile solo in italiano.',
   'app.privacyLang': 'Lingua',
   'support.title': 'Supporto',
-  'support.body': "Per assistenza o domande relative all'app {name}, puoi contattarci via email all'indirizzo: {email}.",
+  'support.body':
+    "Per assistenza o domande relative all'app {name}, puoi contattarci via email all'indirizzo: {email}.",
   'support.reply': 'Risponderemo alle tue richieste il prima possibile.',
   'store.ios': 'Scarica da App Store',
   'store.mac': 'Scarica da Mac App Store',
@@ -70,7 +71,8 @@ export interface AppText {
   features: { title: string; text: string }[]
   notes: string[]
 }
-export type AppSlug = 'travelbuddy' | 'minitv' | 'racemap' | 'curalink' | 'spese-immobili' | 'eldercare' | 'autogarage' | 'photonium'
+export type AppSlug =
+  'travelbuddy' | 'minitv' | 'racemap' | 'curalink' | 'spese-immobili' | 'eldercare' | 'autogarage' | 'photonium'
 export type ProjectKey =
   | 'HSB'
   | 'GeniaLogic'

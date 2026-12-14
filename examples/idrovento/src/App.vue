@@ -17,14 +17,16 @@ function onAnchor(e: MouseEvent) {
 
 <template>
   <div @click="onAnchor">
-  <p class="bg-secondary-container px-5 py-2 text-center text-sm font-semibold text-on-secondary-fixed">Sito dimostrativo: azienda, dati e marchi sono inventati.</p>
-  <AppHeader />
-  <main>
-    <HeroSection />
-    <ServicesSection />
-    <PartnersSection />
-    <AboutSection />
-  </main>
-  <AppFooter />
+    <p class="bg-secondary-container px-5 py-2 text-center text-sm font-semibold text-on-secondary-fixed">
+      Sito dimostrativo: azienda, dati e marchi sono inventati.
+    </p>
+    <AppHeader />
+    <main>
+      <HeroSection />
+      <ServicesSection />
+      <PartnersSection />
+      <AboutSection />
+    </main>
+    <AppFooter />
   </div>
 </template>

@@ -119,11 +119,15 @@ function cleanHeaders(h: unknown): Partial<Record<MiniTVHeaderName, string>> | u
   for (const [k, v] of Object.entries(h as Record<string, unknown>)) {
     const key = k.trim().toLowerCase()
     const name: MiniTVHeaderName | undefined =
-      key === 'user-agent' ? 'User-Agent'
-      : key === 'referer' || key === 'referrer' ? 'Referer'
-      : key === 'origin' ? 'Origin'
-      : key === 'cookie' ? 'Cookie'
-      : undefined
+      key === 'user-agent'
+        ? 'User-Agent'
+        : key === 'referer' || key === 'referrer'
+          ? 'Referer'
+          : key === 'origin'
+            ? 'Origin'
+            : key === 'cookie'
+              ? 'Cookie'
+              : undefined
     if (!name) continue
     const val = stripControl(trim(v)).trim()
     if (val) out[name] = val
@@ -381,9 +385,18 @@ export function parseBulk(text: string): ImportResult {
 // ---------- anteprima scheda ----------
 
 export const PALETTE: [string, string][] = [
-  ['#3A7BD5', '#2753A8'], ['#7B5FE0', '#4B34A6'], ['#D6558B', '#9B2A5E'], ['#E4574B', '#A52B2B'],
-  ['#E8873A', '#B0521A'], ['#D9A02B', '#9A6C0E'], ['#3DA878', '#1F6F4E'], ['#2AA9A9', '#17727A'],
-  ['#5B8DEF', '#3558C9'], ['#A3568F', '#6B2F5E'], ['#6C7A89', '#3E4A57'], ['#8C6E4E', '#5A4129'],
+  ['#3A7BD5', '#2753A8'],
+  ['#7B5FE0', '#4B34A6'],
+  ['#D6558B', '#9B2A5E'],
+  ['#E4574B', '#A52B2B'],
+  ['#E8873A', '#B0521A'],
+  ['#D9A02B', '#9A6C0E'],
+  ['#3DA878', '#1F6F4E'],
+  ['#2AA9A9', '#17727A'],
+  ['#5B8DEF', '#3558C9'],
+  ['#A3568F', '#6B2F5E'],
+  ['#6C7A89', '#3E4A57'],
+  ['#8C6E4E', '#5A4129'],
 ]
 
 /** FNV-1a 32 bit sui byte UTF-8 del nome (minuscolo, senza spazi ai bordi). */
@@ -398,7 +411,10 @@ export function paletteIndex(name: string): number {
 
 function mixWithBlack(hex: string, keep: number): string {
   const n = parseInt(hex.slice(1), 16)
-  const ch = (v: number) => Math.round(v * keep).toString(16).padStart(2, '0')
+  const ch = (v: number) =>
+    Math.round(v * keep)
+      .toString(16)
+      .padStart(2, '0')
   return `#${ch((n >> 16) & 255)}${ch((n >> 8) & 255)}${ch(n & 255)}`.toUpperCase()
 }
 

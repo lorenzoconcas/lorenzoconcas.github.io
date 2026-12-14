@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" href="/src/assets/avatar.png" />
     <title>Lorenzo Concas – App</title>
-    <meta name="description" content="Le app di Lorenzo Concas per iOS, macOS e Android: TravelBuddy, MiniTV, RaceMap, CuraLink, Spese Immobili e progetti open source." />
+    <meta
+      name="description"
+      content="Le app di Lorenzo Concas per iOS, macOS e Android: TravelBuddy, MiniTV, RaceMap, CuraLink, Spese Immobili e progetti open source."
+    />
     <meta name="author" content="Lorenzo Concas" />
     <meta name="robots" content="index, follow" />
     <meta name="color-scheme" content="light dark" />
@@ -16,32 +19,57 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="it_IT" />
     <meta property="og:title" content="Lorenzo Concas – App" />
-    <meta property="og:description" content="Le app di Lorenzo Concas per iOS, macOS e Android e i suoi progetti open source." />
+    <meta
+      property="og:description"
+      content="Le app di Lorenzo Concas per iOS, macOS e Android e i suoi progetti open source."
+    />
     <meta property="og:image" content="https://lorenzoconcas.it/avatar.png" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Lorenzo Concas – App" />
-    <meta name="twitter:description" content="Le app di Lorenzo Concas per iOS, macOS e Android e i suoi progetti open source." />
+    <meta
+      name="twitter:description"
+      content="Le app di Lorenzo Concas per iOS, macOS e Android e i suoi progetti open source."
+    />
     <meta name="twitter:image" content="https://lorenzoconcas.it/avatar.png" />
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"Person","name":"Lorenzo Concas","url":"https://lorenzoconcas.it/","image":"https://lorenzoconcas.it/avatar.png","jobTitle":"Sviluppatore","sameAs":["https://github.com/lorenzoconcas"]}
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Lorenzo Concas",
+        "url": "https://lorenzoconcas.it/",
+        "image": "https://lorenzoconcas.it/avatar.png",
+        "jobTitle": "Sviluppatore",
+        "sameAs": ["https://github.com/lorenzoconcas"]
+      }
     </script>
     <script>
       // Reindirizzamento alla lingua preferita: solo dalle pagine italiane (senza prefisso),
       // così i link condivisi con una lingua esplicita vengono rispettati.
-      (function () {
+      ;(function () {
         try {
-          var B = '%BASE_URL%', p = location.pathname
+          var B = '%BASE_URL%',
+            p = location.pathname
           if (p.indexOf(B) !== 0) return
           p = '/' + p.slice(B.length)
-          if (!/^\/(app|progetti|esempi|minitv(\/playlists)?|travelbuddy|racemap|curalink|eldercare|spese-immobili|photonium)?\/?$/.test(p)) return
+          if (
+            !/^\/(app|progetti|esempi|minitv(\/playlists)?|travelbuddy|racemap|curalink|eldercare|spese-immobili|photonium)?\/?$/.test(
+              p,
+            )
+          )
+            return
           if (/bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent)) return
-          var L = ['it', 'en', 'fr', 'de', 'es', 'pt'], t = null
-          try { t = localStorage.getItem('lang') } catch (e) {}
+          var L = ['it', 'en', 'fr', 'de', 'es', 'pt'],
+            t = null
+          try {
+            t = localStorage.getItem('lang')
+          } catch (e) {}
           if (L.indexOf(t) < 0) {
             t = null
             var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]
             for (var i = 0; i < prefs.length && !t; i++) {
-              var c = String(prefs[i] || '').slice(0, 2).toLowerCase()
+              var c = String(prefs[i] || '')
+                .slice(0, 2)
+                .toLowerCase()
               if (L.indexOf(c) > -1) t = c
             }
           }
@@ -53,7 +81,8 @@
       // tema salvato (o preferenza di sistema) applicato prima del primo paint
       try {
         var t = localStorage.theme
-        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
+          document.documentElement.classList.add('dark')
       } catch (e) {}
     </script>
   </head>
