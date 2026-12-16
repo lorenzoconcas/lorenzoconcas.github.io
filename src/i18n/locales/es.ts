@@ -72,7 +72,7 @@ export const es: Locale = {
       title: 'Loom – Cliente Git para macOS y Windows',
       summary:
         'Un cliente Git para mantener en orden muchos repositorios: espacios de trabajo, carpetas, cambios, historial y merges con vista previa.',
-      lead: 'Organiza tus repositorios en espacios de trabajo y carpetas, haz commit incluso por bloques, recorre el historial y prueba un merge antes de ejecutarlo.',
+      lead: 'Organiza tus repositorios en espacios de trabajo y carpetas, haz commit incluso por bloques, recorre el historial y prueba un merge antes de ejecutarlo. Todavía en beta: puede tener errores.',
       features: [
         {
           title: 'Repositorios en orden',

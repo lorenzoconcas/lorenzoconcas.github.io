@@ -72,7 +72,7 @@ export const fr: Locale = {
       title: 'Loom – Client Git pour macOS et Windows',
       summary:
         'Un client Git pour garder de nombreux dépôts en ordre : espaces de travail, dossiers, modifications, historique et fusions avec aperçu.',
-      lead: 'Organisez vos dépôts en espaces de travail et dossiers, validez même bloc par bloc, parcourez l’historique et essayez une fusion avant de l’exécuter.',
+      lead: 'Organisez vos dépôts en espaces de travail et dossiers, validez même bloc par bloc, parcourez l’historique et essayez une fusion avant de l’exécuter. Encore en bêta : des bugs sont possibles.',
       features: [
         {
           title: 'Des dépôts en ordre',

@@ -71,7 +71,7 @@ export const en: Locale = {
       title: 'Loom – Git client for macOS and Windows',
       summary:
         'A Git client to keep many repositories in order: workspaces, folders, changes, history and merges with a preview.',
-      lead: 'Organise your repositories into workspaces and folders, commit even single hunks, browse history and try a merge before running it.',
+      lead: 'Organise your repositories into workspaces and folders, commit even single hunks, browse history and try a merge before running it. It is still in beta and may have bugs.',
       features: [
         {
           title: 'Repositories in order',

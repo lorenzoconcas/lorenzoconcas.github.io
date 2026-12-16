@@ -461,11 +461,11 @@ export const apps: AppInfo[] = [
     title: 'Loom – Client Git per macOS e Windows',
     summary:
       'Un client Git per tenere in ordine molti repository: workspace, cartelle, modifiche, cronologia e merge con anteprima.',
-    lead: 'Organizza i repository in workspace e cartelle, fai commit anche per singolo blocco, sfoglia la cronologia e prova un merge prima di eseguirlo.',
+    lead: 'Organizza i repository in workspace e cartelle, fai commit anche per singolo blocco, sfoglia la cronologia e prova un merge prima di eseguirlo. È ancora in beta: può avere errori.',
     icon: loomIcon,
     color: '#0a5a80',
     platforms: ['macOS', 'Windows'],
-    version: '1.0.0',
+    version: '1.0.0 beta',
     features: [
       {
         title: 'Repository in ordine',
