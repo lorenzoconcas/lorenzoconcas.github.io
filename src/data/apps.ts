@@ -483,6 +483,7 @@ export const apps: AppInfo[] = [
     ],
     stores: [{ kind: 'dmg', href: LOOM_DMG }],
     notes: [
+      'La versione per Windows è in arrivo.',
       'Richiede macOS 12 o successivo (Apple silicon o Intel) e Git installato, per esempio con gli strumenti da riga di comando di Xcode. L’app è in italiano e inglese.',
       'L’app non è firmata né notarizzata da Apple. Al primo avvio macOS la blocca: apri Impostazioni di Sistema → Privacy e sicurezza e scegli «Apri comunque».',
       'L’app controlla su lorenzoconcas.it se c’è una nuova versione; si può disattivare nelle impostazioni.',

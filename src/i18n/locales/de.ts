@@ -94,6 +94,7 @@ export const de: Locale = {
         },
       ],
       notes: [
+        'Die Windows-Version folgt in Kürze.',
         'Erfordert macOS 12 oder neuer (Apple Silicon oder Intel) und ein installiertes Git, zum Beispiel mit den Xcode Command Line Tools. Die App ist auf Italienisch und Englisch.',
         'Die App ist weder von Apple signiert noch notarisiert. macOS blockiert sie beim ersten Start: Öffne Systemeinstellungen → Datenschutz & Sicherheit und wähle „Dennoch öffnen“.',
         'Die App prüft auf lorenzoconcas.it, ob es eine neue Version gibt; das lässt sich in den Einstellungen abschalten.',

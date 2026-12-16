@@ -90,6 +90,7 @@ export const en: Locale = {
         { title: 'Identity per project', text: 'A different name and email per workspace, folder or repository.' },
       ],
       notes: [
+        'A Windows version is coming soon.',
         'Requires macOS 12 or later (Apple silicon or Intel) and Git installed, for example with the Xcode command line tools. The app is in Italian and English.',
         'The app is not signed or notarised by Apple. macOS blocks it at first launch: open System Settings → Privacy & Security and choose “Open Anyway”.',
         'The app checks lorenzoconcas.it for new versions; you can turn this off in the settings.',
