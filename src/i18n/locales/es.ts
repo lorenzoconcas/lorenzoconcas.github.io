@@ -12,6 +12,8 @@ export const es: Locale = {
     'link.appStore': 'App Store',
     'link.apk': 'APK de Android',
     'link.dmg': 'Descargar para macOS',
+    'link.win': 'Descargar para Windows',
+    'link.winArm': 'Windows en ARM',
     'link.testflight': 'TestFlight',
     'link.webApp': 'Abrir la app web',
     'platform.androidSoon': 'Android próximamente',
@@ -37,6 +39,8 @@ export const es: Locale = {
     'store.mac': 'Descargar en Mac App Store',
     'store.apk': 'Descargar el APK de Android',
     'store.dmg': 'Descargar para macOS',
+    'store.win': 'Descargar para Windows',
+    'store.winArm': 'Windows en ARM',
     'store.testflight': 'Pruébala en TestFlight',
     'store.web': 'Abrir la app web',
     'extras.m3u': 'Ver un ejemplo de lista M3U',
@@ -67,7 +71,7 @@ export const es: Locale = {
   },
   apps: {
     loom: {
-      title: 'Loom – Cliente Git para macOS',
+      title: 'Loom – Cliente Git para macOS y Windows',
       summary:
         'Un cliente Git para mantener en orden muchos repositorios: espacios de trabajo, carpetas, cambios, historial y merges con vista previa.',
       lead: 'Organiza tus repositorios en espacios de trabajo y carpetas, haz commit incluso por bloques, recorre el historial y prueba un merge antes de ejecutarlo.',
@@ -94,8 +98,8 @@ export const es: Locale = {
         },
       ],
       notes: [
-        'La versión para Windows llegará pronto.',
         'Requiere macOS 12 o posterior (Apple silicon o Intel) y Git instalado, por ejemplo con las herramientas de línea de comandos de Xcode. La app está en italiano e inglés.',
+        'Windows: requiere Windows 10 u 11 con Git for Windows instalado. El instalador no está firmado: si SmartScreen lo bloquea, elige «Más información» y después «Ejecutar de todas formas».',
         'La app no está firmada ni notarizada por Apple. macOS la bloquea en el primer arranque: abre Ajustes del Sistema → Privacidad y seguridad y elige «Abrir igualmente».',
         'La app comprueba en lorenzoconcas.it si hay una versión nueva; se puede desactivar en los ajustes.',
       ],

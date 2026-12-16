@@ -12,6 +12,8 @@ export const pt: Locale = {
     'link.appStore': 'App Store',
     'link.apk': 'APK Android',
     'link.dmg': 'Transferir para macOS',
+    'link.win': 'Transferir para Windows',
+    'link.winArm': 'Windows em ARM',
     'link.testflight': 'TestFlight',
     'link.webApp': 'Abrir a app web',
     'platform.androidSoon': 'Android em breve',
@@ -37,6 +39,8 @@ export const pt: Locale = {
     'store.mac': 'Transferir na Mac App Store',
     'store.apk': 'Transferir o APK Android',
     'store.dmg': 'Transferir para macOS',
+    'store.win': 'Transferir para Windows',
+    'store.winArm': 'Windows em ARM',
     'store.testflight': 'Experimente no TestFlight',
     'store.web': 'Abrir a app web',
     'extras.m3u': 'Ver um exemplo de lista M3U',
@@ -67,7 +71,7 @@ export const pt: Locale = {
   },
   apps: {
     loom: {
-      title: 'Loom – Cliente Git para macOS',
+      title: 'Loom – Cliente Git para macOS e Windows',
       summary:
         'Um cliente Git para manter em ordem muitos repositórios: espaços de trabalho, pastas, alterações, histórico e merges com pré-visualização.',
       lead: 'Organize os repositórios em espaços de trabalho e pastas, faça commit até de blocos individuais, percorra o histórico e experimente um merge antes de o executar.',
@@ -94,8 +98,8 @@ export const pt: Locale = {
         },
       ],
       notes: [
-        'A versão para Windows está a chegar.',
         'Requer macOS 12 ou posterior (Apple silicon ou Intel) e o Git instalado, por exemplo com as ferramentas de linha de comandos do Xcode. A app está em italiano e inglês.',
+        'Windows: requer o Windows 10 ou 11 com o Git for Windows instalado. O instalador não está assinado: se o SmartScreen o bloquear, escolha «Mais informações» e depois «Executar mesmo assim».',
         'A app não é assinada nem notarizada pela Apple. O macOS bloqueia-a no primeiro arranque: abra Definições do Sistema → Privacidade e segurança e escolha «Abrir mesmo assim».',
         'A app verifica em lorenzoconcas.it se há uma versão nova; pode desativar isto nas definições.',
       ],

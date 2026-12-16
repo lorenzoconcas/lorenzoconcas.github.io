@@ -12,6 +12,8 @@ export const de: Locale = {
     'link.appStore': 'App Store',
     'link.apk': 'Android-APK',
     'link.dmg': 'Für macOS laden',
+    'link.win': 'Für Windows laden',
+    'link.winArm': 'Windows auf ARM',
     'link.testflight': 'TestFlight',
     'link.webApp': 'Web-App öffnen',
     'platform.androidSoon': 'Android in Kürze',
@@ -36,6 +38,8 @@ export const de: Locale = {
     'store.mac': 'Laden im Mac App Store',
     'store.apk': 'Android-APK herunterladen',
     'store.dmg': 'Für macOS laden',
+    'store.win': 'Für Windows laden',
+    'store.winArm': 'Windows auf ARM',
     'store.testflight': 'Auf TestFlight testen',
     'store.web': 'Web-App öffnen',
     'extras.m3u': 'Beispiel einer M3U-Playlist ansehen',
@@ -67,7 +71,7 @@ export const de: Locale = {
   },
   apps: {
     loom: {
-      title: 'Loom – Git-Client für macOS',
+      title: 'Loom – Git-Client für macOS und Windows',
       summary:
         'Ein Git-Client, der viele Repositorys ordnet: Arbeitsbereiche, Ordner, Änderungen, Verlauf und Merges mit Vorschau.',
       lead: 'Ordne deine Repositorys in Arbeitsbereiche und Ordner, committe auch einzelne Blöcke, durchsuche den Verlauf und probiere einen Merge, bevor du ihn ausführst.',
@@ -94,8 +98,8 @@ export const de: Locale = {
         },
       ],
       notes: [
-        'Die Windows-Version folgt in Kürze.',
         'Erfordert macOS 12 oder neuer (Apple Silicon oder Intel) und ein installiertes Git, zum Beispiel mit den Xcode Command Line Tools. Die App ist auf Italienisch und Englisch.',
+        'Windows: erfordert Windows 10 oder 11 mit installiertem Git for Windows. Das Installationsprogramm ist nicht signiert: Falls SmartScreen es blockiert, wähle „Weitere Informationen“ und dann „Trotzdem ausführen“.',
         'Die App ist weder von Apple signiert noch notarisiert. macOS blockiert sie beim ersten Start: Öffne Systemeinstellungen → Datenschutz & Sicherheit und wähle „Dennoch öffnen“.',
         'Die App prüft auf lorenzoconcas.it, ob es eine neue Version gibt; das lässt sich in den Einstellungen abschalten.',
       ],

@@ -37,8 +37,12 @@ export const SUPPORT_EMAIL = 'appstore@lorenzoconcas.it'
 const base = import.meta.env.BASE_URL
 // I pacchetti sono allegati alle GitHub Releases del repository «releases».
 const LOOM_DMG = 'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.0/Loom-1.0.0.dmg'
+const LOOM_WIN =
+  'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.0/Loom-1.0.0-windows-x64-setup.exe'
+const LOOM_WIN_ARM =
+  'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.0/Loom-1.0.0-windows-arm64-setup.exe'
 
-export type StoreKind = 'ios' | 'mac' | 'apk' | 'web' | 'testflight' | 'dmg'
+export type StoreKind = 'ios' | 'mac' | 'apk' | 'web' | 'testflight' | 'dmg' | 'win' | 'winArm'
 
 export interface Store {
   kind: StoreKind
@@ -454,13 +458,13 @@ export const apps: AppInfo[] = [
   {
     slug: 'loom',
     name: 'Loom',
-    title: 'Loom – Client Git per macOS',
+    title: 'Loom – Client Git per macOS e Windows',
     summary:
       'Un client Git per tenere in ordine molti repository: workspace, cartelle, modifiche, cronologia e merge con anteprima.',
     lead: 'Organizza i repository in workspace e cartelle, fai commit anche per singolo blocco, sfoglia la cronologia e prova un merge prima di eseguirlo.',
     icon: loomIcon,
     color: '#0a5a80',
-    platforms: ['macOS'],
+    platforms: ['macOS', 'Windows'],
     version: '1.0.0',
     features: [
       {
@@ -481,15 +485,22 @@ export const apps: AppInfo[] = [
       },
       { title: 'Identità per progetto', text: 'Nome ed email diversi per workspace, cartella o repository.' },
     ],
-    stores: [{ kind: 'dmg', href: LOOM_DMG }],
+    stores: [
+      { kind: 'dmg', href: LOOM_DMG },
+      { kind: 'win', href: LOOM_WIN },
+      { kind: 'winArm', href: LOOM_WIN_ARM },
+    ],
     notes: [
-      'La versione per Windows è in arrivo.',
       'Richiede macOS 12 o successivo (Apple silicon o Intel) e Git installato, per esempio con gli strumenti da riga di comando di Xcode. L’app è in italiano e inglese.',
+      'Windows: serve Windows 10 o 11 con Git for Windows installato. L’installer non è firmato: se SmartScreen lo blocca, scegli «Ulteriori informazioni» e poi «Esegui comunque».',
       'L’app non è firmata né notarizzata da Apple. Al primo avvio macOS la blocca: apri Impostazioni di Sistema → Privacy e sicurezza e scegli «Apri comunque».',
       'L’app controlla su lorenzoconcas.it se c’è una nuova versione; si può disattivare nelle impostazioni.',
     ],
     privacy: [],
-    homeLinks: [{ label: 'DMG macOS', href: LOOM_DMG, external: true }],
+    homeLinks: [
+      { label: 'DMG macOS', href: LOOM_DMG, external: true },
+      { label: 'Setup Windows', href: LOOM_WIN, external: true },
+    ],
   },
 ]
 

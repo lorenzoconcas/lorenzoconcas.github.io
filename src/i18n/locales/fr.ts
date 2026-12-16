@@ -12,6 +12,8 @@ export const fr: Locale = {
     'link.appStore': 'App Store',
     'link.apk': 'APK Android',
     'link.dmg': 'Télécharger pour macOS',
+    'link.win': 'Télécharger pour Windows',
+    'link.winArm': 'Windows sur ARM',
     'link.testflight': 'TestFlight',
     'link.webApp': "Ouvrir l'app web",
     'platform.androidSoon': 'Android bientôt',
@@ -37,6 +39,8 @@ export const fr: Locale = {
     'store.mac': 'Télécharger sur le Mac App Store',
     'store.apk': 'Télécharger l’APK Android',
     'store.dmg': 'Télécharger pour macOS',
+    'store.win': 'Télécharger pour Windows',
+    'store.winArm': 'Windows sur ARM',
     'store.testflight': 'Essayer sur TestFlight',
     'store.web': "Ouvrir l'app web",
     'extras.m3u': 'Voir un exemple de playlist M3U',
@@ -67,7 +71,7 @@ export const fr: Locale = {
   },
   apps: {
     loom: {
-      title: 'Loom – Client Git pour macOS',
+      title: 'Loom – Client Git pour macOS et Windows',
       summary:
         'Un client Git pour garder de nombreux dépôts en ordre : espaces de travail, dossiers, modifications, historique et fusions avec aperçu.',
       lead: 'Organisez vos dépôts en espaces de travail et dossiers, validez même bloc par bloc, parcourez l’historique et essayez une fusion avant de l’exécuter.',
@@ -94,8 +98,8 @@ export const fr: Locale = {
         },
       ],
       notes: [
-        'La version Windows arrive bientôt.',
         'Nécessite macOS 12 ou ultérieur (Apple silicon ou Intel) et Git installé, par exemple avec les outils en ligne de commande de Xcode. L’app est en italien et en anglais.',
+        'Windows : nécessite Windows 10 ou 11 avec Git for Windows installé. Le programme d’installation n’est pas signé : si SmartScreen le bloque, choisissez « Informations complémentaires » puis « Exécuter quand même ».',
         'L’app n’est ni signée ni notarisée par Apple. macOS la bloque au premier lancement : ouvrez Réglages Système → Confidentialité et sécurité et choisissez « Ouvrir quand même ».',
         'L’app vérifie sur lorenzoconcas.it s’il existe une nouvelle version ; vous pouvez le désactiver dans les réglages.',
       ],

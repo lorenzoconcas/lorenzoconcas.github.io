@@ -12,6 +12,8 @@ export const en: Locale = {
     'link.appStore': 'App Store',
     'link.apk': 'Android APK',
     'link.dmg': 'Download for macOS',
+    'link.win': 'Download for Windows',
+    'link.winArm': 'Windows on ARM',
     'link.testflight': 'TestFlight',
     'link.webApp': 'Open the web app',
     'platform.androidSoon': 'Android coming soon',
@@ -36,6 +38,8 @@ export const en: Locale = {
     'store.mac': 'Download on the Mac App Store',
     'store.apk': 'Download the Android APK',
     'store.dmg': 'Download for macOS',
+    'store.win': 'Download for Windows',
+    'store.winArm': 'Windows on ARM',
     'store.testflight': 'Try it on TestFlight',
     'store.web': 'Open the web app',
     'extras.m3u': 'See an example M3U playlist',
@@ -66,7 +70,7 @@ export const en: Locale = {
   },
   apps: {
     loom: {
-      title: 'Loom – Git client for macOS',
+      title: 'Loom – Git client for macOS and Windows',
       summary:
         'A Git client to keep many repositories in order: workspaces, folders, changes, history and merges with a preview.',
       lead: 'Organise your repositories into workspaces and folders, commit even single hunks, browse history and try a merge before running it.',
@@ -90,8 +94,8 @@ export const en: Locale = {
         { title: 'Identity per project', text: 'A different name and email per workspace, folder or repository.' },
       ],
       notes: [
-        'A Windows version is coming soon.',
         'Requires macOS 12 or later (Apple silicon or Intel) and Git installed, for example with the Xcode command line tools. The app is in Italian and English.',
+        'Windows: requires Windows 10 or 11 with Git for Windows installed. The installer is not signed: if SmartScreen blocks it, choose “More info” and then “Run anyway”.',
         'The app is not signed or notarised by Apple. macOS blocks it at first launch: open System Settings → Privacy & Security and choose “Open Anyway”.',
         'The app checks lorenzoconcas.it for new versions; you can turn this off in the settings.',
       ],

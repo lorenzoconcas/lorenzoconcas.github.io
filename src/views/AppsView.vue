@@ -17,6 +17,7 @@ const filters = [
   { key: 'all', label: '', re: /./ },
   { key: 'ios', label: 'iOS', re: /ios|ipados|apple watch/i },
   { key: 'mac', label: 'macOS', re: /macos/i },
+  { key: 'windows', label: 'Windows', re: /^windows$/i },
   { key: 'android', label: 'Android', re: /^android$/i },
   { key: 'web', label: 'Web', re: /^web$/i },
 ]
@@ -36,11 +37,13 @@ const shown = computed(() => {
 const linkLabel = (label: string) =>
   label === 'DMG macOS'
     ? t('link.dmg')
-    : label === 'APK Android'
-      ? t('link.apk')
-      : label === "Apri l'app web"
-        ? t('link.webApp')
-        : label
+    : label === 'Setup Windows'
+      ? t('link.win')
+      : label === 'APK Android'
+        ? t('link.apk')
+        : label === "Apri l'app web"
+          ? t('link.webApp')
+          : label
 </script>
 
 <template>
