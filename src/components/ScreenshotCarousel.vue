@@ -56,7 +56,7 @@ const arrow =
         :height="slug === 'loom' ? 1125 : 1300"
         :loading="i < 5 ? 'eager' : 'lazy'"
         class="shrink-0 snap-start rounded-2xl border border-line"
-        :class="slug === 'loom' ? 'h-auto w-full max-w-[900px]' : 'h-[460px] w-auto sm:h-[540px]'"
+        :class="slug === 'loom' ? 'h-auto w-full max-w-[900px] self-start' : 'h-[460px] w-auto sm:h-[540px]'"
       />
     </div>
     <div class="mt-2 hidden justify-end gap-2 sm:flex">

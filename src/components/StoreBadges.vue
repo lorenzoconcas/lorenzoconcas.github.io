@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Store } from '../data/apps'
 import { useI18n } from '../i18n'
+import DesktopDownload from './DesktopDownload.vue'
 import appStore from '../assets/badges/appStore.svg'
 import macAppStore from '../assets/badges/macAppStore.svg'
 import androidApk from '../assets/badges/androidapk.svg'
@@ -29,6 +30,11 @@ const badge = {
           :style="{ height: badge[s.kind].h + 'px', width: 'auto' }"
         />
       </a>
+      <DesktopDownload
+        v-else-if="s.kind === 'dmg' || s.kind === 'win' || s.kind === 'winArm'"
+        :kind="s.kind"
+        :href="s.href"
+      />
       <a
         v-else-if="s.kind === 'testflight'"
         :href="s.href"
@@ -43,7 +49,7 @@ const badge = {
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex rounded-xl bg-accent px-4 py-2.5 text-base font-semibold !text-white no-underline transition hover:-translate-y-px"
-        >{{ t(s.kind === 'web' ? 'store.web' : `store.${s.kind}`) }}</a
+        >{{ t('store.web') }}</a
       >
     </template>
   </div>
