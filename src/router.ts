@@ -25,6 +25,7 @@ export const routes: RouteRecordRaw[] = [
       { path: 'autogarage', component: () => import('./views/AppView.vue'), props: { slug: 'autogarage' } },
       { path: 'eldercare', component: () => import('./views/AppView.vue'), props: { slug: 'eldercare' } },
       { path: 'photonium', component: () => import('./views/AppView.vue'), props: { slug: 'photonium' } },
+      { path: 'loom', component: () => import('./views/AppView.vue'), props: { slug: 'loom' } },
       { path: 'spese-immobili', component: () => import('./views/AppView.vue'), props: { slug: 'spese-immobili' } },
     ],
   },

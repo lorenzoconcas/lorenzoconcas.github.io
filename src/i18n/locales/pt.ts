@@ -11,6 +11,7 @@ export const pt: Locale = {
     'card.icon': 'Ícone de {name}',
     'link.appStore': 'App Store',
     'link.apk': 'APK Android',
+    'link.dmg': 'Transferir para macOS',
     'link.testflight': 'TestFlight',
     'link.webApp': 'Abrir a app web',
     'platform.androidSoon': 'Android em breve',
@@ -35,6 +36,7 @@ export const pt: Locale = {
     'store.ios': 'Transferir na App Store',
     'store.mac': 'Transferir na Mac App Store',
     'store.apk': 'Transferir o APK Android',
+    'store.dmg': 'Transferir para macOS',
     'store.testflight': 'Experimente no TestFlight',
     'store.web': 'Abrir a app web',
     'extras.m3u': 'Ver um exemplo de lista M3U',
@@ -64,6 +66,39 @@ export const pt: Locale = {
     'footer.contacts': 'Contacto',
   },
   apps: {
+    loom: {
+      title: 'Loom – Cliente Git para macOS',
+      summary:
+        'Um cliente Git para manter em ordem muitos repositórios: espaços de trabalho, pastas, alterações, histórico e merges com pré-visualização.',
+      lead: 'Organize os repositórios em espaços de trabalho e pastas, faça commit até de blocos individuais, percorra o histórico e experimente um merge antes de o executar.',
+      features: [
+        {
+          title: 'Repositórios em ordem',
+          text: 'Espaços de trabalho, pastas aninhadas, favoritos, etiquetas e pastas inteligentes. A organização existe apenas na app: os ficheiros no disco não são movidos nem apagados.',
+        },
+        {
+          title: 'Alterações e commits',
+          text: 'Prepare ficheiros ou blocos, faça commit e amend, diferenças em linha ou lado a lado.',
+        },
+        {
+          title: 'Histórico e branches',
+          text: 'Grafo de commits, branches, tags, stashes, worktrees e remotos, com menus de contexto.',
+        },
+        {
+          title: 'Merge com pré-visualização',
+          text: 'A simulação decorre numa cópia isolada e assinala os conflitos antes de tocar no repositório. Sem push automático.',
+        },
+        {
+          title: 'Identidade por projeto',
+          text: 'Nome e e-mail diferentes por espaço de trabalho, pasta ou repositório.',
+        },
+      ],
+      notes: [
+        'Requer macOS 12 ou posterior (Apple silicon ou Intel) e o Git instalado, por exemplo com as ferramentas de linha de comandos do Xcode. A app está em italiano e inglês.',
+        'A app não é assinada nem notarizada pela Apple. O macOS bloqueia-a no primeiro arranque: abra Definições do Sistema → Privacidade e segurança e escolha «Abrir mesmo assim».',
+        'A app verifica em lorenzoconcas.it se há uma versão nova; pode desativar isto nas definições.',
+      ],
+    },
     photonium: {
       title: 'Photonium – Astrofotografia e empilhamento para iPhone e iPad',
       summary: 'Estrelas, Via Láctea, Lua e macro: fotografe em sequência, empilhe e revele no telemóvel.',

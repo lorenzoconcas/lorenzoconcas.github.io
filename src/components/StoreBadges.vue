@@ -43,7 +43,7 @@ const badge = {
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex rounded-xl bg-accent px-4 py-2.5 text-base font-semibold !text-white no-underline transition hover:-translate-y-px"
-        >{{ t('store.web') }}</a
+        >{{ t(s.kind === 'dmg' ? 'store.dmg' : 'store.web') }}</a
       >
     </template>
   </div>

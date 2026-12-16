@@ -50,6 +50,7 @@ export default defineConfig({
         '/eldercare',
         '/autogarage',
         '/photonium',
+        '/loom',
       ]
       const langs = ['en', 'fr', 'de', 'es', 'pt']
       return [

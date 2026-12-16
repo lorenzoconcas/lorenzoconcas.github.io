@@ -6,6 +6,7 @@ import speseIcon from '../assets/apps/spese-immobili.png'
 import eldercareIcon from '../assets/apps/eldercare.png'
 import autogarageIcon from '../assets/apps/autogarage.png'
 import photoniumIcon from '../assets/apps/photonium.png'
+import loomIcon from '../assets/apps/loom.png'
 import { AUTOGARAGE_APK } from './flags'
 
 import eldercarePrivacyIt from '../content/privacy/eldercare.it.html?raw'
@@ -34,8 +35,10 @@ export const CONTACT_EMAIL = 'contact@lorenzoconcas.it'
 // Assistenza delle app: la stessa degli store e delle informative.
 export const SUPPORT_EMAIL = 'appstore@lorenzoconcas.it'
 const base = import.meta.env.BASE_URL
+// I pacchetti sono allegati alle GitHub Releases del repository «releases».
+const LOOM_DMG = 'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.0/Loom-1.0.0.dmg'
 
-export type StoreKind = 'ios' | 'mac' | 'apk' | 'web' | 'testflight'
+export type StoreKind = 'ios' | 'mac' | 'apk' | 'web' | 'testflight' | 'dmg'
 
 export interface Store {
   kind: StoreKind
@@ -447,6 +450,45 @@ export const apps: AppInfo[] = [
       { lang: 'en', label: 'English', heading: 'Privacy Policy', html: photoniumPrivacyEn },
     ],
     homeLinks: [],
+  },
+  {
+    slug: 'loom',
+    name: 'Loom',
+    title: 'Loom – Client Git per macOS',
+    summary:
+      'Un client Git per tenere in ordine molti repository: workspace, cartelle, modifiche, cronologia e merge con anteprima.',
+    lead: 'Organizza i repository in workspace e cartelle, fai commit anche per singolo blocco, sfoglia la cronologia e prova un merge prima di eseguirlo.',
+    icon: loomIcon,
+    color: '#0a5a80',
+    platforms: ['macOS'],
+    version: '1.0.0',
+    features: [
+      {
+        title: 'Repository in ordine',
+        text: 'Workspace, cartelle annidate, preferiti, tag e cartelle intelligenti. L’organizzazione è solo nell’app: i file sul disco non vengono spostati né cancellati.',
+      },
+      {
+        title: 'Modifiche e commit',
+        text: 'Stage di file o di singoli blocchi, commit e amend, differenze in linea o affiancate.',
+      },
+      {
+        title: 'Cronologia e branch',
+        text: 'Grafo dei commit, branch, tag, stash, worktree e remoti, con menu contestuali.',
+      },
+      {
+        title: 'Merge con anteprima',
+        text: 'La simulazione avviene in una copia isolata e segnala i conflitti prima di toccare il repository. Nessun push automatico.',
+      },
+      { title: 'Identità per progetto', text: 'Nome ed email diversi per workspace, cartella o repository.' },
+    ],
+    stores: [{ kind: 'dmg', href: LOOM_DMG }],
+    notes: [
+      'Richiede macOS 12 o successivo (Apple silicon o Intel) e Git installato, per esempio con gli strumenti da riga di comando di Xcode. L’app è in italiano e inglese.',
+      'L’app non è firmata né notarizzata da Apple. Al primo avvio macOS la blocca: apri Impostazioni di Sistema → Privacy e sicurezza e scegli «Apri comunque».',
+      'L’app controlla su lorenzoconcas.it se c’è una nuova versione; si può disattivare nelle impostazioni.',
+    ],
+    privacy: [],
+    homeLinks: [{ label: 'DMG macOS', href: LOOM_DMG, external: true }],
   },
 ]
 

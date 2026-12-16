@@ -11,6 +11,7 @@ export const en: Locale = {
     'card.icon': '{name} icon',
     'link.appStore': 'App Store',
     'link.apk': 'Android APK',
+    'link.dmg': 'Download for macOS',
     'link.testflight': 'TestFlight',
     'link.webApp': 'Open the web app',
     'platform.androidSoon': 'Android coming soon',
@@ -34,6 +35,7 @@ export const en: Locale = {
     'store.ios': 'Download on the App Store',
     'store.mac': 'Download on the Mac App Store',
     'store.apk': 'Download the Android APK',
+    'store.dmg': 'Download for macOS',
     'store.testflight': 'Try it on TestFlight',
     'store.web': 'Open the web app',
     'extras.m3u': 'See an example M3U playlist',
@@ -63,6 +65,36 @@ export const en: Locale = {
     'footer.contacts': 'Contact',
   },
   apps: {
+    loom: {
+      title: 'Loom – Git client for macOS',
+      summary:
+        'A Git client to keep many repositories in order: workspaces, folders, changes, history and merges with a preview.',
+      lead: 'Organise your repositories into workspaces and folders, commit even single hunks, browse history and try a merge before running it.',
+      features: [
+        {
+          title: 'Repositories in order',
+          text: 'Workspaces, nested folders, favourites, tags and smart folders. The organisation lives only in the app: files on disk are never moved or deleted.',
+        },
+        {
+          title: 'Changes and commits',
+          text: 'Stage files or single hunks, commit and amend, inline or side-by-side diffs.',
+        },
+        {
+          title: 'History and branches',
+          text: 'Commit graph, branches, tags, stashes, worktrees and remotes, with context menus.',
+        },
+        {
+          title: 'Merge with preview',
+          text: 'The simulation runs in an isolated copy and reports conflicts before touching your repository. No automatic push.',
+        },
+        { title: 'Identity per project', text: 'A different name and email per workspace, folder or repository.' },
+      ],
+      notes: [
+        'Requires macOS 12 or later (Apple silicon or Intel) and Git installed, for example with the Xcode command line tools. The app is in Italian and English.',
+        'The app is not signed or notarised by Apple. macOS blocks it at first launch: open System Settings → Privacy & Security and choose “Open Anyway”.',
+        'The app checks lorenzoconcas.it for new versions; you can turn this off in the settings.',
+      ],
+    },
     photonium: {
       title: 'Photonium – Astrophotography and stacking for iPhone and iPad',
       summary: 'Stars, Milky Way, Moon and macro: shoot a sequence, stack it and process it on your phone.',

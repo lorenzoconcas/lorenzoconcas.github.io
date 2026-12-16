@@ -34,7 +34,13 @@ const shown = computed(() => {
     .filter((a) => matches(query.value, [a.name, a.summary, a.devices]))
 })
 const linkLabel = (label: string) =>
-  label === 'APK Android' ? t('link.apk') : label === "Apri l'app web" ? t('link.webApp') : label
+  label === 'DMG macOS'
+    ? t('link.dmg')
+    : label === 'APK Android'
+      ? t('link.apk')
+      : label === "Apri l'app web"
+        ? t('link.webApp')
+        : label
 </script>
 
 <template>

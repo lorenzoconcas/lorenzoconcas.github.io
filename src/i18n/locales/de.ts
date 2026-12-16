@@ -11,6 +11,7 @@ export const de: Locale = {
     'card.icon': '{name}-Symbol',
     'link.appStore': 'App Store',
     'link.apk': 'Android-APK',
+    'link.dmg': 'Für macOS laden',
     'link.testflight': 'TestFlight',
     'link.webApp': 'Web-App öffnen',
     'platform.androidSoon': 'Android in Kürze',
@@ -34,6 +35,7 @@ export const de: Locale = {
     'store.ios': 'Laden im App Store',
     'store.mac': 'Laden im Mac App Store',
     'store.apk': 'Android-APK herunterladen',
+    'store.dmg': 'Für macOS laden',
     'store.testflight': 'Auf TestFlight testen',
     'store.web': 'Web-App öffnen',
     'extras.m3u': 'Beispiel einer M3U-Playlist ansehen',
@@ -64,6 +66,39 @@ export const de: Locale = {
     'footer.contacts': 'Kontakt',
   },
   apps: {
+    loom: {
+      title: 'Loom – Git-Client für macOS',
+      summary:
+        'Ein Git-Client, der viele Repositorys ordnet: Arbeitsbereiche, Ordner, Änderungen, Verlauf und Merges mit Vorschau.',
+      lead: 'Ordne deine Repositorys in Arbeitsbereiche und Ordner, committe auch einzelne Blöcke, durchsuche den Verlauf und probiere einen Merge, bevor du ihn ausführst.',
+      features: [
+        {
+          title: 'Repositorys in Ordnung',
+          text: 'Arbeitsbereiche, verschachtelte Ordner, Favoriten, Tags und intelligente Ordner. Die Ordnung besteht nur in der App: Dateien auf der Festplatte werden weder verschoben noch gelöscht.',
+        },
+        {
+          title: 'Änderungen und Commits',
+          text: 'Dateien oder einzelne Blöcke vormerken, committen und ändern, Diffs fortlaufend oder nebeneinander.',
+        },
+        {
+          title: 'Verlauf und Branches',
+          text: 'Commit-Graph, Branches, Tags, Stashes, Worktrees und Remotes, mit Kontextmenüs.',
+        },
+        {
+          title: 'Merge mit Vorschau',
+          text: 'Die Simulation läuft in einer isolierten Kopie und meldet Konflikte, bevor dein Repository verändert wird. Kein automatischer Push.',
+        },
+        {
+          title: 'Identität je Projekt',
+          text: 'Eigener Name und eigene E-Mail je Arbeitsbereich, Ordner oder Repository.',
+        },
+      ],
+      notes: [
+        'Erfordert macOS 12 oder neuer (Apple Silicon oder Intel) und ein installiertes Git, zum Beispiel mit den Xcode Command Line Tools. Die App ist auf Italienisch und Englisch.',
+        'Die App ist weder von Apple signiert noch notarisiert. macOS blockiert sie beim ersten Start: Öffne Systemeinstellungen → Datenschutz & Sicherheit und wähle „Dennoch öffnen“.',
+        'Die App prüft auf lorenzoconcas.it, ob es eine neue Version gibt; das lässt sich in den Einstellungen abschalten.',
+      ],
+    },
     photonium: {
       title: 'Photonium – Astrofotografie und Stacking für iPhone und iPad',
       summary: 'Sterne, Milchstraße, Mond und Makro: in Serie aufnehmen, stacken und auf dem Telefon entwickeln.',
