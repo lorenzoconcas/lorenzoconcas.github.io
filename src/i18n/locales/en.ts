@@ -72,6 +72,10 @@ export const en: Locale = {
       summary:
         'A Git client to keep many repositories in order: workspaces, folders, changes, history and merges with a preview.',
       lead: 'Organise your repositories into workspaces and folders, commit even single hunks, browse history and try a merge before running it. It is still in beta and may have bugs.',
+      disclaimer: {
+        title: "Beta version: use at your own risk",
+        text: "Loom is still in development, may contain bugs and is provided “as is”, without warranty. It works on your repositories, and some operations, such as discarding changes or deleting files and branches, cannot be undone: keep a copy of anything you need. To the extent permitted by law, the author is not liable for data loss or other damage arising from the use of the app.",
+      },
       features: [
         {
           title: 'Repositories in order',
@@ -94,7 +98,7 @@ export const en: Locale = {
       notes: [
         'Requires macOS 12 or later (Apple silicon or Intel) and Git installed, for example with the Xcode command line tools. The app is in Italian and English.',
         'Windows: requires Windows 10 or 11 with Git for Windows installed. The installer is not signed: if SmartScreen blocks it, choose “More info” and then “Run anyway”.',
-        'The app is not signed or notarised by Apple. macOS blocks it at first launch: open System Settings → Privacy & Security and choose “Open Anyway”.',
+        'The macOS version is signed and notarised by Apple.',
         'The app checks lorenzoconcas.it for new versions; you can turn this off in the settings.',
       ],
     },

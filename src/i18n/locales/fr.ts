@@ -73,6 +73,10 @@ export const fr: Locale = {
       summary:
         'Un client Git pour garder de nombreux dépôts en ordre : espaces de travail, dossiers, modifications, historique et fusions avec aperçu.',
       lead: 'Organisez vos dépôts en espaces de travail et dossiers, validez même bloc par bloc, parcourez l’historique et essayez une fusion avant de l’exécuter. Encore en bêta : des bugs sont possibles.',
+      disclaimer: {
+        title: "Version bêta : à utiliser à vos risques",
+        text: "Loom est encore en développement, peut contenir des erreurs et est fournie « en l’état », sans garantie. Elle agit sur vos dépôts et certaines opérations, comme abandonner des modifications ou supprimer des fichiers et des branches, sont irréversibles : gardez une copie de ce qui compte. Dans les limites autorisées par la loi, l’auteur n’est pas responsable des pertes de données ou autres dommages liés à l’utilisation de l’application.",
+      },
       features: [
         {
           title: 'Des dépôts en ordre',
@@ -98,7 +102,7 @@ export const fr: Locale = {
       notes: [
         'Nécessite macOS 12 ou ultérieur (Apple silicon ou Intel) et Git installé, par exemple avec les outils en ligne de commande de Xcode. L’app est en italien et en anglais.',
         'Windows : nécessite Windows 10 ou 11 avec Git for Windows installé. Le programme d’installation n’est pas signé : si SmartScreen le bloque, choisissez « Informations complémentaires » puis « Exécuter quand même ».',
-        'L’app n’est ni signée ni notarisée par Apple. macOS la bloque au premier lancement : ouvrez Réglages Système → Confidentialité et sécurité et choisissez « Ouvrir quand même ».',
+        'La version macOS est signée et notariée par Apple.',
         'L’app vérifie sur lorenzoconcas.it s’il existe une nouvelle version ; vous pouvez le désactiver dans les réglages.',
       ],
     },

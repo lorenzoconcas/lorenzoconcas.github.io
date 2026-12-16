@@ -3,7 +3,7 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useLocalizedHead } from '../i18n/head'
 import { useI18n } from '../i18n'
-import { ArrowLeft, ChevronDown } from 'lucide-vue-next'
+import { ArrowLeft, ChevronDown, TriangleAlert } from 'lucide-vue-next'
 import SupportSection from '../components/SupportSection.vue'
 import StoreBadges from '../components/StoreBadges.vue'
 import MiniTvExtras from '../components/MiniTvExtras.vue'
@@ -107,7 +107,20 @@ const h2 = 'mb-8 mt-0 font-display text-3xl font-semibold leading-tight'
             class="mt-6 inline-flex min-h-11 items-center rounded-full border border-fg px-5 text-sm font-semibold"
             >{{ t('app.soon') }}</span
           >
-          <StoreBadges v-else :stores="app.stores" />
+          <template v-else>
+            <div
+              v-if="app.disclaimer"
+              role="note"
+              class="mt-6 flex max-w-[70ch] gap-3 rounded-2xl border-2 border-amber-500 bg-surface p-4"
+            >
+              <TriangleAlert class="mt-0.5 size-5 shrink-0 text-amber-600" aria-hidden="true" />
+              <div>
+                <p class="m-0 font-display font-semibold">{{ app.disclaimer.title }}</p>
+                <p class="mb-0 mt-1 text-sm text-muted">{{ app.disclaimer.text }}</p>
+              </div>
+            </div>
+            <StoreBadges :stores="app.stores" />
+          </template>
           <AutoGarageExtras v-if="slug === 'autogarage'" />
           <p class="mb-0 mt-4 text-sm text-muted">
             {{ devices }}<template v-if="app.version"> · {{ t('app.version', { v: app.version }) }}</template>

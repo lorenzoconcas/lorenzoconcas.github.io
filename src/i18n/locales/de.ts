@@ -73,6 +73,10 @@ export const de: Locale = {
       summary:
         'Ein Git-Client, der viele Repositorys ordnet: Arbeitsbereiche, Ordner, Änderungen, Verlauf und Merges mit Vorschau.',
       lead: 'Ordne deine Repositorys in Arbeitsbereiche und Ordner, committe auch einzelne Blöcke, durchsuche den Verlauf und probiere einen Merge, bevor du ihn ausführst. Noch in der Beta: Fehler sind möglich.',
+      disclaimer: {
+        title: "Beta-Version: Nutzung auf eigene Gefahr",
+        text: "Loom befindet sich noch in der Entwicklung, kann Fehler enthalten und wird ohne Gewähr, „wie besehen“, bereitgestellt. Die App arbeitet mit deinen Repositorys, und manche Vorgänge, etwa das Verwerfen von Änderungen oder das Löschen von Dateien und Branches, lassen sich nicht rückgängig machen: Bewahre eine Kopie von allem Wichtigen auf. Soweit gesetzlich zulässig, haftet der Autor nicht für Datenverlust oder andere Schäden durch die Nutzung der App.",
+      },
       features: [
         {
           title: 'Repositorys in Ordnung',
@@ -98,7 +102,7 @@ export const de: Locale = {
       notes: [
         'Erfordert macOS 12 oder neuer (Apple Silicon oder Intel) und ein installiertes Git, zum Beispiel mit den Xcode Command Line Tools. Die App ist auf Italienisch und Englisch.',
         'Windows: erfordert Windows 10 oder 11 mit installiertem Git for Windows. Das Installationsprogramm ist nicht signiert: Falls SmartScreen es blockiert, wähle „Weitere Informationen“ und dann „Trotzdem ausführen“.',
-        'Die App ist weder von Apple signiert noch notarisiert. macOS blockiert sie beim ersten Start: Öffne Systemeinstellungen → Datenschutz & Sicherheit und wähle „Dennoch öffnen“.',
+        'Die macOS-Version ist von Apple signiert und notarisiert.',
         'Die App prüft auf lorenzoconcas.it, ob es eine neue Version gibt; das lässt sich in den Einstellungen abschalten.',
       ],
     },

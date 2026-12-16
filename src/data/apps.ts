@@ -36,11 +36,11 @@ export const CONTACT_EMAIL = 'contact@lorenzoconcas.it'
 export const SUPPORT_EMAIL = 'appstore@lorenzoconcas.it'
 const base = import.meta.env.BASE_URL
 // I pacchetti sono allegati alle GitHub Releases del repository «releases».
-const LOOM_DMG = 'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.0/Loom-1.0.0.dmg'
+const LOOM_DMG = 'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.1/Loom-1.0.1.dmg'
 const LOOM_WIN =
-  'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.0/Loom-1.0.0-windows-x64-setup.exe'
+  'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.1/Loom-1.0.1-windows-x64-setup.exe'
 const LOOM_WIN_ARM =
-  'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.0/Loom-1.0.0-windows-arm64-setup.exe'
+  'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.1/Loom-1.0.1-windows-arm64-setup.exe'
 
 export type StoreKind = 'ios' | 'mac' | 'apk' | 'web' | 'testflight' | 'dmg' | 'win' | 'winArm'
 
@@ -69,6 +69,7 @@ export interface AppInfo {
   features: { title: string; text: string }[]
   stores: Store[]
   notes: string[]
+  disclaimer?: { title: string; text: string } // avviso ben visibile sopra i download
   privacy: PrivacyDoc[]
   homeLinks: { label: string; href: string; external?: boolean }[]
 }
@@ -465,7 +466,11 @@ export const apps: AppInfo[] = [
     icon: loomIcon,
     color: '#0a5a80',
     platforms: ['macOS', 'Windows'],
-    version: '1.0.0 beta',
+    version: '1.0.1 beta',
+    disclaimer: {
+      title: "Versione beta: la usi a tuo rischio",
+      text: "Loom è ancora in sviluppo, può contenere errori ed è fornita «così com’è», senza garanzie. Lavora sui tuoi repository e alcune operazioni, come scartare modifiche o eliminare file e branch, non si possono annullare: tieni una copia di ciò che ti serve. Nei limiti consentiti dalla legge, l’autore non risponde di perdite di dati o di altri danni derivanti dall’uso dell’app.",
+    },
     features: [
       {
         title: 'Repository in ordine',
@@ -493,7 +498,7 @@ export const apps: AppInfo[] = [
     notes: [
       'Richiede macOS 12 o successivo (Apple silicon o Intel) e Git installato, per esempio con gli strumenti da riga di comando di Xcode. L’app è in italiano e inglese.',
       'Windows: serve Windows 10 o 11 con Git for Windows installato. L’installer non è firmato: se SmartScreen lo blocca, scegli «Ulteriori informazioni» e poi «Esegui comunque».',
-      'L’app non è firmata né notarizzata da Apple. Al primo avvio macOS la blocca: apri Impostazioni di Sistema → Privacy e sicurezza e scegli «Apri comunque».',
+      'La versione macOS è firmata e notarizzata da Apple.',
       'L’app controlla su lorenzoconcas.it se c’è una nuova versione; si può disattivare nelle impostazioni.',
     ],
     privacy: [],
