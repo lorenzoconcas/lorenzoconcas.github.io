@@ -2,3 +2,6 @@ node_modules
 dist
 .DS_Store
 /.idea
+
+# anteprima temporanee (archivi di revisione)
+/anteprima*.zip
