@@ -55,8 +55,7 @@ export const de: Locale = {
     'playlists.ariaSave': '{file} herunterladen',
     'playlists.ariaCopy': 'Link zu {file} kopieren',
     'playlists.ariaOpenIn': '{file} in MiniTV öffnen',
-    'playlists.errDownload':
-      'Die Datei kann derzeit nicht heruntergeladen werden. Bitte versuche es später erneut.',
+    'playlists.errDownload': 'Die Datei kann derzeit nicht heruntergeladen werden. Bitte versuche es später erneut.',
     'playlists.copied': 'Link in die Zwischenablage kopiert.',
     'playlists.other': 'Sonstige',
     'playlists.regional': 'Regional',
@@ -75,7 +74,7 @@ export const de: Locale = {
       lead: 'Ordne deine Repositorys in Arbeitsbereiche und Ordner, committe auch einzelne Blöcke, durchsuche den Verlauf und probiere einen Merge, bevor du ihn ausführst. Diese Beta-Version kann sich unerwartet verhalten.',
       disclaimer: {
         title: 'Beta-Version',
-        text: "Loom befindet sich derzeit in der Entwicklung: Einzelne Funktionen können sich ändern oder unerwartet verhalten. Manche Vorgänge, etwa das Verwerfen von Änderungen oder das Löschen von Dateien und Branches, lassen sich nicht rückgängig machen: Lege vor der Ausführung eine Sicherungskopie deiner Daten an. Die App wird ohne Gewähr, „wie besehen“, bereitgestellt. Soweit gesetzlich zulässig, haftet der Autor nicht für Datenverlust oder andere Schäden durch die Nutzung der App.",
+        text: 'Loom befindet sich derzeit in der Entwicklung: Einzelne Funktionen können sich ändern oder unerwartet verhalten. Manche Vorgänge, etwa das Verwerfen von Änderungen oder das Löschen von Dateien und Branches, lassen sich nicht rückgängig machen: Lege vor der Ausführung eine Sicherungskopie deiner Daten an. Die App wird ohne Gewähr, „wie besehen“, bereitgestellt. Soweit gesetzlich zulässig, haftet der Autor nicht für Datenverlust oder andere Schäden durch die Nutzung der App.',
       },
       features: [
         {

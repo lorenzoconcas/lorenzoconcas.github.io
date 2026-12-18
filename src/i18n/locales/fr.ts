@@ -31,8 +31,7 @@ export const fr: Locale = {
     'app.privacyUnavailable': 'Cette politique n’est pas encore disponible dans la langue du site.',
     'app.privacyLang': 'Langue',
     'support.title': 'Assistance',
-    'support.body':
-      'Pour toute assistance concernant {name}, écrivez à {email}.',
+    'support.body': 'Pour toute assistance concernant {name}, écrivez à {email}.',
     'support.reply': '',
     'store.ios': 'Télécharger sur l’App Store',
     'store.mac': 'Télécharger sur le Mac App Store',
@@ -75,7 +74,7 @@ export const fr: Locale = {
       lead: 'Organisez vos dépôts en espaces de travail et dossiers, validez même bloc par bloc, parcourez l’historique et essayez une fusion avant de l’exécuter. Cette version bêta peut présenter des comportements inattendus.',
       disclaimer: {
         title: 'Version bêta',
-        text: "Loom est actuellement en développement : certaines fonctions peuvent évoluer ou présenter des comportements inattendus. Certaines opérations, comme abandonner des modifications ou supprimer des fichiers et des branches, sont irréversibles : avant de les exécuter, conservez une copie de sauvegarde de vos données. L’application est fournie « en l’état », sans garantie. Dans les limites autorisées par la loi, l’auteur n’est pas responsable des pertes de données ou autres dommages liés à l’utilisation de l’application.",
+        text: 'Loom est actuellement en développement : certaines fonctions peuvent évoluer ou présenter des comportements inattendus. Certaines opérations, comme abandonner des modifications ou supprimer des fichiers et des branches, sont irréversibles : avant de les exécuter, conservez une copie de sauvegarde de vos données. L’application est fournie « en l’état », sans garantie. Dans les limites autorisées par la loi, l’auteur n’est pas responsable des pertes de données ou autres dommages liés à l’utilisation de l’application.',
       },
       features: [
         {

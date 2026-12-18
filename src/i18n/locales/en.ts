@@ -74,7 +74,7 @@ export const en: Locale = {
       lead: 'Organise your repositories into workspaces and folders, commit even single hunks, browse history and try a merge before running it. It is in beta: some features may behave unexpectedly.',
       disclaimer: {
         title: 'Beta version',
-        text: "Loom is currently in development: some features may change or behave unexpectedly. Some operations, such as discarding changes or deleting files and branches, cannot be undone: before running them, keep a backup copy of your data. The app is provided “as is”, without warranty. To the extent permitted by law, the author is not liable for data loss or other damage arising from the use of the app.",
+        text: 'Loom is currently in development: some features may change or behave unexpectedly. Some operations, such as discarding changes or deleting files and branches, cannot be undone: before running them, keep a backup copy of your data. The app is provided “as is”, without warranty. To the extent permitted by law, the author is not liable for data loss or other damage arising from the use of the app.',
       },
       features: [
         {
@@ -93,7 +93,10 @@ export const en: Locale = {
           title: 'Merge with preview',
           text: 'The simulation runs in an isolated copy and reports conflicts before applying changes to the repository. No automatic push.',
         },
-        { title: 'Identity per project', text: 'Configure Git identities specific to a workspace, folder or repository.' },
+        {
+          title: 'Identity per project',
+          text: 'Configure Git identities specific to a workspace, folder or repository.',
+        },
       ],
       notes: [
         'macOS: requires macOS 12 or later (Apple silicon or Intel) and Git installed, for example through the Xcode command line tools. The macOS version is signed with a Developer ID certificate and notarised by Apple.',
@@ -136,7 +139,10 @@ export const en: Locale = {
         'Your car on your phone: range, locks, tyres, position and remote commands, through connectors. No servers managed by the developer.',
       lead: 'A personal garage for your cars, with an interface that takes on the colour of the paintwork. It connects to online services through the connectors you import; other vehicles are added by entering their details manually.',
       features: [
-        { title: 'At a glance', text: 'Range, fuel and lock status, with buttons and cards you can customise and reorder.' },
+        {
+          title: 'At a glance',
+          text: 'Range, fuel and lock status, with buttons and cards you can customise and reorder.',
+        },
         {
           title: 'Connectors',
           text: 'Files that describe the connection to a vehicle’s online services. Before importing one you see which domains it will communicate with. Explore the features with a demo vehicle.',
@@ -149,7 +155,10 @@ export const en: Locale = {
           title: 'Widgets',
           text: 'On the Home Screen: car status, remote commands and OBD adapter readings, for the car you choose.',
         },
-        { title: 'Vehicle status', text: 'Tyre pressure, oil, warning lights and mileage, when the vehicle reports them.' },
+        {
+          title: 'Vehicle status',
+          text: 'Tyre pressure, oil, warning lights and mileage, when the vehicle reports them.',
+        },
         { title: 'Vehicle position', text: 'The position on a map and directions to get there.' },
         {
           title: 'Diagnostics',

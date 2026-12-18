@@ -31,8 +31,7 @@ export const es: Locale = {
     'app.privacyUnavailable': 'Esta política aún no está disponible en el idioma del sitio.',
     'app.privacyLang': 'Idioma',
     'support.title': 'Soporte',
-    'support.body':
-      'Para recibir ayuda con {name}, escribe a {email}.',
+    'support.body': 'Para recibir ayuda con {name}, escribe a {email}.',
     'support.reply': '',
     'store.ios': 'Descargar en App Store',
     'store.mac': 'Descargar en Mac App Store',
@@ -75,7 +74,7 @@ export const es: Locale = {
       lead: 'Organiza tus repositorios en espacios de trabajo y carpetas, haz commit incluso por bloques, recorre el historial y prueba un merge antes de ejecutarlo. Esta versión beta puede comportarse de forma inesperada.',
       disclaimer: {
         title: 'Versión beta',
-        text: "Loom está actualmente en desarrollo: algunas funciones pueden cambiar o comportarse de forma inesperada. Algunas operaciones, como descartar cambios o eliminar archivos y ramas, no se pueden deshacer: antes de ejecutarlas, guarda una copia de seguridad de tus datos. La app se ofrece «tal cual», sin garantías. En la medida en que la ley lo permita, el autor no responde de pérdidas de datos ni de otros daños derivados del uso de la app.",
+        text: 'Loom está actualmente en desarrollo: algunas funciones pueden cambiar o comportarse de forma inesperada. Algunas operaciones, como descartar cambios o eliminar archivos y ramas, no se pueden deshacer: antes de ejecutarlas, guarda una copia de seguridad de tus datos. La app se ofrece «tal cual», sin garantías. En la medida en que la ley lo permita, el autor no responde de pérdidas de datos ni de otros daños derivados del uso de la app.',
       },
       features: [
         {
