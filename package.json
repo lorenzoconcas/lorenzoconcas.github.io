@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite-ssg build && cp dist/404/index.html dist/404.html",
+    "build": "vite-ssg build && node tools/seo.mjs && cp dist/404/index.html dist/404.html",
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "vue-tsc --noEmit",
