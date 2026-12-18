@@ -1,16 +1,43 @@
 <script setup lang="ts">
 import type { Store } from '../data/apps'
-import { useI18n } from '../i18n'
+import { useI18n, type Lang } from '../i18n'
 import DesktopDownload from './DesktopDownload.vue'
-import appStore from '../assets/badges/appStore.svg'
-import macAppStore from '../assets/badges/macAppStore.svg'
+// Badge ufficiali Apple, nella lingua della pagina, senza modifiche alla grafica.
+import appStoreIt from '../assets/badges/app-store/it.svg'
+import appStoreEn from '../assets/badges/app-store/en.svg'
+import appStoreFr from '../assets/badges/app-store/fr.svg'
+import appStoreDe from '../assets/badges/app-store/de.svg'
+import appStoreEs from '../assets/badges/app-store/es.svg'
+import appStorePt from '../assets/badges/app-store/pt.svg'
+import macAppStoreIt from '../assets/badges/mac-app-store/it.svg'
+import macAppStoreEn from '../assets/badges/mac-app-store/en.svg'
+import macAppStoreFr from '../assets/badges/mac-app-store/fr.svg'
+import macAppStoreDe from '../assets/badges/mac-app-store/de.svg'
+import macAppStoreEs from '../assets/badges/mac-app-store/es.svg'
+import macAppStorePt from '../assets/badges/mac-app-store/pt.svg'
 import androidApk from '../assets/badges/androidapk.svg'
 defineProps<{ stores: Store[] }>()
-const { t } = useI18n()
+const { t, lang } = useI18n()
+const appStore: Record<Lang, string> = {
+  it: appStoreIt,
+  en: appStoreEn,
+  fr: appStoreFr,
+  de: appStoreDe,
+  es: appStoreEs,
+  pt: appStorePt,
+}
+const macAppStore: Record<Lang, string> = {
+  it: macAppStoreIt,
+  en: macAppStoreEn,
+  fr: macAppStoreFr,
+  de: macAppStoreDe,
+  es: macAppStoreEs,
+  pt: macAppStorePt,
+}
 const badge = {
-  ios: { src: appStore, key: 'store.ios', h: 60 },
-  mac: { src: macAppStore, key: 'store.mac', h: 60 },
-  apk: { src: androidApk, key: 'store.apk', h: 60 },
+  ios: { src: (l: Lang) => appStore[l], key: 'store.ios', h: 60 },
+  mac: { src: (l: Lang) => macAppStore[l], key: 'store.mac', h: 60 },
+  apk: { src: () => androidApk, key: 'store.apk', h: 60 },
 } as const
 </script>
 
@@ -25,7 +52,7 @@ const badge = {
         :aria-label="t(badge[s.kind].key)"
       >
         <img
-          :src="badge[s.kind].src"
+          :src="badge[s.kind].src(lang)"
           :alt="t(badge[s.kind].key)"
           :style="{ height: badge[s.kind].h + 'px', width: 'auto' }"
         />
