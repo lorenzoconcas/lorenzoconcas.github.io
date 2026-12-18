@@ -74,7 +74,7 @@ const shapes: Record<Shape, string> = {
         <img
           v-if="src(s.file)"
           :src="src(s.file)"
-          :alt="`${name} – screenshot`"
+          :alt="p.shotAlt.replace('{name}', name)"
           loading="lazy"
           class="rounded-xl object-contain"
           :class="shapes[s.shape]"

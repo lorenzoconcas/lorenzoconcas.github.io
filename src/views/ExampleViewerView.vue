@@ -13,7 +13,7 @@ const p = computed(() => portfolio(lang.value))
 const example = computed(() => examples.find((e) => e.slug === props.slug)!)
 useLocalizedHead(() => ({
   title: `${example.value.name} – ${p.value.examplesPage.title}`,
-  description: example.value[lang.value === 'it' ? 'it' : 'en'].text,
+  description: example.value[lang.value].text,
 }))
 
 const devices = [

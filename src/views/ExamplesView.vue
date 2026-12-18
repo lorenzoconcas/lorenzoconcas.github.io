@@ -8,7 +8,7 @@ import CardArrow from '../components/CardArrow.vue'
 
 const { lang, to } = useI18n()
 const p = computed(() => portfolio(lang.value))
-const text = computed(() => (lang.value === 'it' ? 'it' : 'en'))
+const text = computed(() => lang.value)
 useLocalizedHead(() => ({
   title: `${p.value.examplesPage.title} – Lorenzo Concas`,
   description: p.value.examplesPage.lead,

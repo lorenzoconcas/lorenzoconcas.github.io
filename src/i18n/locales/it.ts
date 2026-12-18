@@ -35,7 +35,6 @@ export const ui = {
   'store.apk': 'Scarica APK per Android',
   'store.dmg': 'Scarica per macOS',
   'store.win': 'Scarica per Windows',
-  'store.apkPreview': 'APK 3.5 di prova · connettori',
   'store.testflight': 'Provalo su TestFlight',
   'store.web': "Apri l'app web",
   'extras.m3u': 'Vedi un esempio di playlist M3U',
@@ -73,9 +72,18 @@ export interface AppText {
   lead: string
   features: { title: string; text: string }[]
   notes: string[]
+  disclaimer?: { title: string; text: string }
 }
 export type AppSlug =
-  'travelbuddy' | 'minitv' | 'racemap' | 'curalink' | 'spese-immobili' | 'eldercare' | 'autogarage' | 'photonium'
+  | 'travelbuddy'
+  | 'minitv'
+  | 'racemap'
+  | 'curalink'
+  | 'spese-immobili'
+  | 'eldercare'
+  | 'autogarage'
+  | 'photonium'
+  | 'loom'
 export type ProjectKey =
   | 'HSB'
   | 'GeniaLogic'

@@ -1,5 +1,6 @@
 import { useHead } from '@unhead/vue'
 import { useRoute } from 'vue-router'
+import { portfolio } from '../data/portfolio'
 import { LANGS, OG_LOCALES, SITE_URL, localizedPath, stripLang, useI18n } from './index'
 
 /** Titolo, meta social, canonical e alternate hreflang di una pagina localizzata. */
@@ -26,6 +27,22 @@ export function useLocalizedHead(meta: () => { title: string; description: strin
         { property: 'og:url', content: url(lang.value) },
         { name: 'twitter:title', content: m.ogTitle ?? m.title },
         { name: 'twitter:description', content: m.description },
+      ],
+      script: [
+        {
+          type: 'application/ld+json',
+          key: 'person',
+          // JSON-LD: il titolo professionale segue la lingua della pagina.
+          innerHTML: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Person',
+            name: 'Lorenzo Concas',
+            url: `${SITE_URL}/`,
+            image: `${SITE_URL}/avatar.png`,
+            jobTitle: portfolio(lang.value).jobTitle,
+            sameAs: ['https://github.com/lorenzoconcas'],
+          }),
+        },
       ],
       link: [
         { rel: 'canonical', href: url(lang.value) },
