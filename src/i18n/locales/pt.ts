@@ -18,8 +18,8 @@ export const pt: Locale = {
     'platform.androidSoon': 'Android em breve',
     'project.code': 'Código',
     'project.site': 'Site',
-    'app.features': 'O que faz',
-    'app.notes': 'Notas e créditos',
+    'app.features': 'Funcionalidades',
+    'app.notes': 'Informações e créditos',
     'app.screens': 'Capturas de ecrã de {name}',
     'app.prev': 'Capturas anteriores',
     'app.next': 'Capturas seguintes',
@@ -28,18 +28,18 @@ export const pt: Locale = {
     'app.backHome': 'Início',
     'app.version': 'Versão {v}',
     'app.privacyHeading': 'Política de privacidade',
-    'app.privacyOnlyIt': 'Esta política está disponível apenas em italiano.',
+    'app.privacyUnavailable': 'Esta política ainda não está disponível no idioma do site.',
     'app.privacyLang': 'Idioma',
     'support.title': 'Suporte',
     'support.body':
-      'Para obteres ajuda ou esclareceres dúvidas sobre {name}, podes contactar-nos por e-mail através do endereço: {email}.',
-    'support.reply': 'Responderemos aos teus pedidos o mais depressa possível.',
+      'Para obteres ajuda com {name}, escreve para {email}.',
+    'support.reply': '',
     'store.ios': 'Transferir na App Store',
     'store.mac': 'Transferir na Mac App Store',
     'store.apk': 'Transferir o APK Android',
     'store.dmg': 'Transferir para macOS',
     'store.win': 'Transferir para Windows',
-    'store.testflight': 'Experimente no TestFlight',
+    'store.testflight': 'Experimenta no TestFlight',
     'store.web': 'Abrir a app web',
     'extras.m3u': 'Ver um exemplo de lista M3U',
     'extras.json': 'Exemplo de lista JSON',
@@ -72,19 +72,19 @@ export const pt: Locale = {
       title: 'Loom – Cliente Git para macOS e Windows',
       summary:
         'Um cliente Git para manter em ordem muitos repositórios: espaços de trabalho, pastas, alterações, histórico e merges com pré-visualização.',
-      lead: 'Organize os repositórios em espaços de trabalho e pastas, faça commit até de blocos individuais, percorra o histórico e experimente um merge antes de o executar. Ainda em beta: pode ter erros.',
+      lead: 'Organiza os teus repositórios em espaços de trabalho e pastas, faz commit até de blocos individuais, percorre o histórico e experimenta um merge antes de o executar. Esta versão beta pode ter comportamentos inesperados.',
       disclaimer: {
-        title: "Versão beta: use por sua conta e risco",
-        text: "O Loom ainda está em desenvolvimento, pode ter erros e é fornecido «tal como está», sem garantias. Atua nos seus repositórios e algumas operações, como descartar alterações ou eliminar ficheiros e ramos, não podem ser anuladas: guarde uma cópia do que precisar. Na medida permitida por lei, o autor não responde por perdas de dados ou outros danos decorrentes da utilização da aplicação.",
+        title: 'Versão beta',
+        text: "O Loom está atualmente em desenvolvimento: algumas funcionalidades podem mudar ou ter comportamentos inesperados. Algumas operações, como descartar alterações ou eliminar ficheiros e ramos, não podem ser anuladas: antes de as executares, guarda uma cópia de segurança dos teus dados. A aplicação é fornecida «tal como está», sem garantias. Na medida permitida por lei, o autor não responde por perdas de dados ou outros danos decorrentes da utilização da aplicação.",
       },
       features: [
         {
-          title: 'Repositórios em ordem',
+          title: 'Organização dos repositórios',
           text: 'Espaços de trabalho, pastas aninhadas, favoritos, etiquetas e pastas inteligentes. A organização existe apenas na app: os ficheiros no disco não são movidos nem apagados.',
         },
         {
           title: 'Alterações e commits',
-          text: 'Prepare ficheiros ou blocos, faça commit e amend, diferenças em linha ou lado a lado.',
+          text: 'Prepara ficheiros ou blocos, faz commit e amend, diferenças em linha ou lado a lado.',
         },
         {
           title: 'Histórico e branches',
@@ -92,42 +92,42 @@ export const pt: Locale = {
         },
         {
           title: 'Merge com pré-visualização',
-          text: 'A simulação decorre numa cópia isolada e assinala os conflitos antes de tocar no repositório. Sem push automático.',
+          text: 'A simulação decorre numa cópia isolada e assinala os conflitos antes de aplicar as alterações ao repositório. Sem push automático.',
         },
         {
           title: 'Identidade por projeto',
-          text: 'Nome e e-mail diferentes por espaço de trabalho, pasta ou repositório.',
+          text: 'Configura identidades Git específicas para cada espaço de trabalho, pasta ou repositório.',
         },
       ],
       notes: [
-        'Requer macOS 12 ou posterior (Apple silicon ou Intel) e o Git instalado, por exemplo com as ferramentas de linha de comandos do Xcode. A app está em italiano e inglês.',
-        'Windows: requer o Windows 10 ou 11 com o Git for Windows instalado. O instalador não está assinado: se o SmartScreen o bloquear, escolha «Mais informações» e depois «Executar mesmo assim».',
-        'A versão para macOS é assinada e notarizada pela Apple.',
-        'A app verifica em lorenzoconcas.it se há uma versão nova; pode desativar isto nas definições.',
+        'macOS: requer o macOS 12 ou posterior (Apple silicon ou Intel) e o Git instalado, por exemplo através das ferramentas de linha de comandos do Xcode. A versão para macOS está assinada com um certificado Developer ID e notarizada pela Apple.',
+        'Windows: requer o Windows 10 ou 11 e o Git for Windows instalado. O instalador não está assinado: se o SmartScreen o bloquear, escolhe «Mais informações» e depois «Executar mesmo assim».',
+        'Idiomas: italiano e inglês.',
+        'Atualizações: a app verifica em lorenzoconcas.it se existe uma versão nova; podes desativar isto nas definições.',
       ],
     },
     photonium: {
       title: 'Photonium – Astrofotografia e empilhamento para iPhone e iPad',
-      summary: 'Estrelas, Via Láctea, Lua e macro: fotografe em sequência, empilhe e revele no telemóvel.',
-      lead: 'Uma câmara escura para o céu noturno e para a macro: tira uma série de fotos, alinha-as, empilha-as e deixa-o revelar o resultado, tudo no telemóvel.',
+      summary: 'Estrelas, Via Láctea, Lua e macro: fotografa em sequência, empilha e revela no telemóvel.',
+      lead: 'Uma câmara escura para o céu noturno e para a macro: a app tira uma série de fotos, alinha-as, empilha-as e permite-te revelar o resultado, tudo no telemóvel.',
       features: [
         {
           title: 'Disparo em sequência',
-          text: 'Exposição, ISO, foco e balanço de brancos manuais ou automáticos, em RAW e, nos modelos que o permitem, ProRAW.',
+          text: 'Controlo manual ou automático de exposição, ISO, foco e balanço de brancos, em RAW e, nos modelos que o permitem, ProRAW.',
         },
         {
-          title: 'Empilhamento',
+          title: 'Empilhamento de imagens',
           text: 'Alinhamento automático, seleção pela qualidade, sigma clipping e calibração com darks, flats e bias.',
         },
         { title: 'Macro', text: 'Focus stacking: vários planos de foco numa única imagem nítida.' },
         {
-          title: 'Revelação',
+          title: 'Processamento de imagens',
           text: 'Gradientes e poluição luminosa, cor das estrelas, ruído e nitidez; exporta em TIFF, FITS, JPEG, PNG e HEIF.',
         },
-        { title: 'Céu', text: 'Fase da Lua, crepúsculos, planetas e mapa do céu, mesmo sem rede.' },
+        { title: 'Mapa do céu', text: 'Fase da Lua, crepúsculos, planetas e mapa do céu, mesmo sem rede.' },
         {
-          title: 'Visão noturna',
-          text: 'Toda a interface a vermelho, para não encandear os olhos habituados ao escuro.',
+          title: 'Modo noturno',
+          text: 'Toda a interface a vermelho, para preservar a adaptação dos olhos ao escuro.',
         },
       ],
       notes: [
@@ -140,20 +140,20 @@ export const pt: Locale = {
         ? 'AutoGarage – O teu carro no iPhone, iPad e Android'
         : 'AutoGarage – O teu carro no iPhone e iPad',
       summary:
-        'O teu carro no telemóvel: autonomia, trancas, pneus, posição e comandos à distância, através de conectores. Sem servidores intermédios.',
-      lead: 'Uma garagem pessoal para os teus carros, com uma interface que assume a cor da carroçaria. Liga-se aos serviços online através dos conectores que importas; os outros carros acrescentam-se escrevendo os dados.',
+        'O teu carro no telemóvel: autonomia, trancas, pneus, posição e comandos à distância, através de conectores. Sem servidores geridos pelo programador.',
+      lead: 'Uma garagem pessoal para os teus carros, com uma interface que assume a cor da carroçaria. Liga-se aos serviços online através dos conectores que importas; os outros veículos acrescentam-se introduzindo os dados manualmente.',
       features: [
         {
           title: 'Num relance',
-          text: 'Autonomia, combustível e trancas, com botões e cartões que escolhes e ordenas.',
+          text: 'Autonomia, combustível e trancas, com botões e cartões que podes personalizar e reordenar.',
         },
         {
           title: 'Conectores',
-          text: 'Ficheiros que descrevem como falar com o serviço de um carro. Antes de importar um, vês com que domínios vai comunicar; um carro de demonstração mostra como funciona.',
+          text: 'Ficheiros que descrevem a ligação aos serviços online de um veículo. Antes de importar um, vês com que domínios vai comunicar. Descobre as funcionalidades com um veículo de demonstração.',
         },
         {
           title: 'Comandos à distância',
-          text: 'Trancar e destrancar, ligar o motor, regular o clima, fazer o carro apitar para o encontrar: conforme o conector e o carro. Abrir e ligar pedem Face ID, impressão digital ou código.',
+          text: 'Tranca e destranca as portas, liga o motor, regula o clima e faz o veículo apitar para o encontrar, conforme o que o conector e o veículo permitirem. Destrancar e ligar pedem Face ID, impressão digital ou código.',
         },
         {
           title: 'Widgets',
@@ -161,25 +161,25 @@ export const pt: Locale = {
         },
         {
           title: 'Estado do veículo',
-          text: 'Pressão dos pneus, óleo, avisos e quilometragem, se o carro os comunicar.',
+          text: 'Pressão dos pneus, óleo, avisos e quilometragem, se o veículo os comunicar.',
         },
-        { title: 'Onde está estacionado', text: 'A posição no mapa e o caminho até lá.' },
+        { title: 'Posição do veículo', text: 'A posição no mapa e o caminho até lá.' },
         {
           title: 'Diagnóstico',
           text: 'Com um adaptador OBD Wi-Fi ou Bluetooth LE: dados em direto e gráficos, erros da centralina do motor e filtro de partículas.',
         },
         {
-          title: 'Em 3D',
-          text: 'Alguns modelos podem ser descarregados em 3D: rodar o carro, ver as pressões, abrir as portas, acender faróis e piscas.',
+          title: 'Vista 3D',
+          text: 'Alguns modelos podem ser descarregados em 3D: roda o veículo, vê as pressões, abre as portas, acende faróis e piscas.',
         },
-        { title: 'Também sem ligação', text: 'Foto, quilómetros e prazos de seguro, imposto, inspeção e revisão.' },
+        { title: 'Gestão manual', text: 'Foto, quilómetros e prazos de seguro, imposto, inspeção e revisão.' },
         {
           title: 'Combustível e abastecimentos',
           text: 'Os preços dos postos próximos em Itália e o registo dos teus abastecimentos, com despesa e consumo.',
         },
         {
-          title: 'Noutro telemóvel',
-          text: 'Contas e carros passam de um telemóvel para outro com um código QR, na rede de casa.',
+          title: 'Transferência entre dispositivos',
+          text: 'Transfere contas e veículos entre dispositivos com um código QR e uma ligação à rede local.',
         },
       ],
       notes: [
@@ -218,8 +218,8 @@ export const pt: Locale = {
           text: 'Nome, data de nascimento e código fiscal italiano lidos do documento, no dispositivo.',
         },
         {
-          title: 'Sem servidores de terceiros',
-          text: 'Os dados ficam no teu dispositivo e no teu iCloud. Sem conta, publicidade ou rastreio.',
+          title: 'Dados no dispositivo e no iCloud',
+          text: 'Os dados ficam guardados no dispositivo e no teu iCloud. A app não exige conta e não inclui publicidade nem rastreio.',
         },
       ],
       notes: [
@@ -230,29 +230,29 @@ export const pt: Locale = {
     },
     travelbuddy: {
       title: 'TravelBuddy: mapa e documentos',
-      summary: 'Viagens, bilhetes, documentos e memórias num só app, também offline, com o mapa dos países visitados.',
-      lead: 'Planeje suas viagens, tenha bilhetes e documentos à mão e raspe no mapa os países que visitou. Sem conta e sem anúncios.',
+      summary: 'Viagens, bilhetes, documentos e memórias numa só app, também offline, com o mapa dos países visitados.',
+      lead: 'Planeia as tuas viagens, tem bilhetes e documentos à mão e raspa no mapa os países que visitaste. Sem conta e sem anúncios.',
       features: [
         {
-          title: 'Viagens com dias e paradas',
+          title: 'Viagens com dias e paragens',
           text: 'Roteiro, lugares, despesas, listas, calendário e lembretes para cada viagem.',
         },
         {
           title: 'Bilhetes e documentos',
-          text: 'PDFs, fotos, digitalizações e passes do Wallet: o texto é lido no aparelho e dá para pesquisar nos documentos.',
+          text: 'PDFs, fotos, digitalizações e passes do Wallet: o texto é lido no dispositivo e podes pesquisar nos documentos.',
         },
         {
           title: 'Durante a viagem',
-          text: 'O que acontece agora e o que vem depois, clima, widgets e contagem regressiva da partida.',
+          text: 'O que acontece agora e o que vem depois, meteorologia, widgets e contagem decrescente da partida.',
         },
         {
           title: 'Mapa dos países visitados',
-          text: 'Um mapa-múndi para raspar, com memórias, retrospectiva e estatísticas.',
+          text: 'Um mapa-múndi para raspar, com memórias, resumo e estatísticas.',
         },
       ],
       notes: [
         'Disponível na App Store para iPhone e iPad com iOS 18 ou posterior. Interface em italiano e inglês.',
-        'Grátis até 3 viagens. TravelBuddy Pro é uma compra única, sem assinatura: em promoção por € 9,99 até 31 de janeiro de 2027.',
+        'Grátis até 3 viagens. TravelBuddy Pro é uma compra única, sem subscrição: em promoção por 9,99 € até 31 de janeiro de 2027.',
       ],
     },
     minitv: {
@@ -326,7 +326,7 @@ export const pt: Locale = {
           title: 'Mensagens prontas em poucos segundos',
           text: 'Organiza os teus medicamentos e prepara facilmente pedidos para enviar ao teu médico.',
         },
-        { title: 'Privacidade total', text: 'Todos os dados ficam guardados exclusivamente no dispositivo.' },
+        { title: 'Dados no dispositivo', text: 'Todos os dados ficam guardados exclusivamente no dispositivo.' },
         {
           title: 'Envio com as tuas apps favoritas',
           text: 'O CuraLink prepara a mensagem e envia-a através das apps de e-mail ou de mensagens já existentes no dispositivo.',
@@ -340,7 +340,7 @@ export const pt: Locale = {
       title: 'Spese Immobili – Despesas e quotas de imóveis em compropriedade',
       summary:
         'Despesas, quotas e venda de imóveis em compropriedade: quem pagou, quem deve o quê a quem e como dividir o produto da venda.',
-      lead: 'Despesas, quotas e venda de imóveis em compropriedade: quem pagou, quem deve dinheiro a quem e como dividir o preço de venda entre os proprietários.',
+      lead: 'Despesas, quotas e venda de imóveis em compropriedade: quem pagou, quanto cabe a cada proprietário e como dividir o preço de venda entre os proprietários.',
       features: [
         {
           title: 'Funciona também sem conta',
@@ -351,8 +351,8 @@ export const pt: Locale = {
           text: 'Com o início de sessão Google ou Apple podes usar vários dispositivos e partilhar uma casa com outras pessoas, com permissão de edição ou só de leitura.',
         },
         {
-          title: 'Os teus dados, sob o teu controlo',
-          text: 'Podes exportá-los e, a partir da app, eliminar a tua conta com todos os dados na nuvem.',
+          title: 'Exportação e eliminação de dados',
+          text: 'Podes exportar os teus dados e, a partir da app, eliminar a tua conta com todos os dados na nuvem.',
         },
       ],
       notes: [

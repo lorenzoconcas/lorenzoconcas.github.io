@@ -158,10 +158,15 @@ const h2 = 'mb-8 mt-0 font-display text-3xl font-semibold leading-tight'
         </summary>
         <div class="max-w-[72ch] pb-8 text-[15px]">
           <template v-if="!multi">
-            <p v-if="siteLang !== 'it'" class="mb-3 mt-0 text-muted">{{ t('app.privacyOnlyIt') }}</p>
+            <p v-if="app.privacy[0].lang !== siteLang" class="mb-3 mt-0 text-muted">
+              {{ t('app.privacyUnavailable') }}
+            </p>
             <div class="policy" lang="it" v-html="app.privacy[0].html" />
           </template>
           <template v-else>
+            <p v-if="!app.privacy.some((p) => p.lang === siteLang)" class="mb-3 mt-0 text-muted">
+              {{ t('app.privacyUnavailable') }}
+            </p>
             <div class="mb-2 flex flex-wrap gap-2" role="tablist" :aria-label="t('app.privacyLang')">
               <button
                 v-for="p in app.privacy"

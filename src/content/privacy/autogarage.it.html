@@ -8,62 +8,76 @@
   AutoGarage è un’app indipendente, non affiliata né approvata da costruttori di automobili. Questa informativa vale per
   la versione per iPhone e iPad e per quella Android.
 </p>
-<h3>Cosa raccolgo</h3>
-<p>Nulla. Non ho server per l’app, non ci sono pubblicità né strumenti di analisi.</p>
-<h3>Cosa resta sul dispositivo</h3>
+<h3>Raccolta dei dati</h3>
 <p>
-  I token di accesso all’account del costruttore (nel Portachiavi o nell’archivio cifrato di Android), i dati dei
-  veicoli necessari all’app, la foto e il modello 3D dell’auto, i rifornimenti che segni, i dati delle auto che scrivi a
-  mano (anche targa e scadenze) e le tue preferenze.
+  Lo sviluppatore non raccoglie dati applicativi (come account, veicoli, posizione o rifornimenti). L’app non utilizza
+  server gestiti dallo sviluppatore e non include pubblicità né strumenti di analisi. Le richieste di rete verso servizi
+  esterni, compreso lorenzoconcas.it, sono descritte nella sezione «Servizi con cui comunica l’app».
+</p>
+<h3>Archiviazione dei dati</h3>
+<p>
+  Sul dispositivo vengono conservati i token di accesso all’account del costruttore (nel Portachiavi o nell’archivio
+  cifrato di Android), i dati dei veicoli necessari all’app, la foto e il modello 3D dell’auto, i rifornimenti
+  registrati, i dati delle auto inseriti manualmente (anche targa e scadenze) e le preferenze.
 </p>
 <h3>Connettori importati</h3>
 <p>
-  Un connettore è un file che scegli di importare e che descrive come parlare con il servizio di un’auto. Prima di
-  importarlo l’app mostra i domini con cui comunicherà. Quello che inserisci per accedere (per esempio chiavi, email,
-  password o PIN) resta nel Portachiavi o nell’archivio cifrato del telefono e arriva solo ai domini dichiarati dal
-  connettore, secondo l’informativa di quei servizi. I connettori scritti da altri non sono controllati dallo
-  sviluppatore: importali solo se ti fidi di chi li ha scritti. Se lo confermi, l’apertura e l’avvio chiedono Face ID,
-  impronta o codice del telefono; il riconoscimento avviene nel sistema e l’app riceve solo l’esito.
+  Un connettore è un file, importato dall’utente, che descrive la connessione ai servizi di un veicolo. Prima
+  dell’importazione l’app mostra i domini con cui comunicherà. Le credenziali inserite per l’accesso (per esempio
+  chiavi, email, password o PIN) restano nel Portachiavi o nell’archivio cifrato del telefono e vengono inviate solo ai
+  domini dichiarati dal connettore, secondo l’informativa di quei servizi. I connettori scritti da terzi non sono
+  controllati dallo sviluppatore: importa solo connettori provenienti da fonti attendibili. Se l’utente lo conferma,
+  l’apertura e l’avvio richiedono Face ID, impronta o codice del telefono; il riconoscimento avviene nel sistema e l’app
+  riceve solo l’esito.
 </p>
 <h3>Fotocamera, foto e rete locale</h3>
 <p>
-  La fotocamera serve a inquadrare il QR di un altro telefono; dalle tue foto l’app legge solo l’immagine che scegli per
-  l’auto. Se passi i dati a un altro telefono, account compresi, viaggiano cifrati e direttamente tra i due sulla rete
-  locale.
+  La fotocamera serve a inquadrare il QR di un altro telefono; dalla libreria foto l’app legge solo l’immagine
+  selezionata per l’auto. Nel trasferimento dei dati a un altro telefono, account compresi, i dati viaggiano cifrati e
+  direttamente tra i due dispositivi sulla rete locale.
 </p>
 <h3>Adattatore OBD</h3>
 <p>
-  Se usi la diagnostica, l’app parla con l’adattatore via Wi-Fi o Bluetooth, per questo chiede l’accesso alla rete
-  locale o al Bluetooth (fino ad Android 11 serve la posizione per cercarlo). I dati letti dall’auto restano sul
-  telefono; il registro del collegamento esce solo se lo copi tu. Se lo chiedi, la lettura continua con l’app in
-  background, con una notifica fissa. I widget mostrano sulla schermata Home i dati già presenti sul telefono.
+  Con la diagnostica l’app comunica con l’adattatore via Wi-Fi o Bluetooth e per questo richiede l’accesso alla rete
+  locale o al Bluetooth (fino ad Android 11 è necessaria la posizione per cercarlo). I dati letti dall’auto restano sul
+  telefono; il registro del collegamento viene condiviso solo se l’utente lo copia. Su richiesta dell’utente, la lettura
+  continua con l’app in background, con una notifica fissa. I widget mostrano nella schermata Home i dati già presenti
+  sul telefono.
 </p>
-<h3>Con chi comunica l’app</h3>
+<h3>Servizi con cui comunica l’app</h3>
 <ul>
-  <li><b>I servizi dichiarati dai connettori</b> che importi.</li>
+  <li><b>I servizi dichiarati dai connettori</b> importati.</li>
   <li>
-    <b>prezzi-carburante.onrender.com</b>, solo se usi il carburante: per cercare i distributori riceve la posizione
-    dell’auto o, se scegli «Vicino a me», quella del telefono, con il tuo indirizzo IP.
+    <b>Prezzi Carburante</b> (prezzi-carburante.onrender.com), solo con le funzioni dedicate al carburante: servizio
+    esterno indipendente che fornisce informazioni sui prezzi dei carburanti in Italia sulla base degli open data del
+    Ministero delle Imprese e del Made in Italy (MIMIT). Per cercare i distributori vicini l’app invia le coordinate
+    geografiche della posizione dell’auto o, con «Vicino a me», del telefono (arrotondate a circa 10 metri), insieme al
+    tipo di carburante e al raggio di ricerca; per aggiornare il prezzo di un distributore già salvato invia
+    l’identificativo del distributore e il tipo di carburante. Come in ogni richiesta di rete, il servizio riceve anche
+    l’indirizzo IP. Il servizio non è gestito dallo sviluppatore.
+    <a href="https://github.com/dstmrk/prezzi-carburante#riferimento-api">Repository del progetto</a>.
   </li>
   <li>
-    <b>OpenStreetMap</b>, per disegnare la mappa: il server riceve la richiesta delle porzioni di mappa attorno all’auto
-    e il tuo indirizzo IP.
+    <b>OpenStreetMap</b>, per la mappa: il server riceve la richiesta delle porzioni di mappa attorno all’auto e
+    l’indirizzo IP.
   </li>
   <li>
-    <b>lorenzoconcas.it</b> (ospitato su GitHub Pages), per sapere quali modelli 3D sono disponibili e scaricarli quando
-    lo chiedi; su Android anche per controllare se c’è una nuova versione (si può disattivare nelle impostazioni).
+    <b>lorenzoconcas.it</b> (ospitato su GitHub Pages), per verificare quali modelli 3D sono disponibili e scaricarli su
+    richiesta dell’utente; su Android anche per controllare se è disponibile una nuova versione (controllo disattivabile
+    nelle impostazioni). Come per ogni richiesta di rete, il servizio di hosting riceve l’indirizzo IP e i metadati
+    tecnici della richiesta.
   </li>
 </ul>
 <h3>Posizione del telefono</h3>
 <p>
-  L’app la chiede per cercare i distributori vicino a te, per cercare l’adattatore Bluetooth dove Android lo richiede e,
-  se lo scegli, per continuare a leggere l’adattatore con l’app in background. Lascia il telefono solo nella ricerca dei
-  distributori.
+  L’app la richiede per cercare i distributori vicini, per cercare l’adattatore Bluetooth dove Android lo richiede e, se
+  l’utente lo sceglie, per continuare a leggere l’adattatore con l’app in background. La posizione viene inviata a un
+  servizio esterno solo nella ricerca dei distributori.
 </p>
-<h3>Cancellare i dati</h3>
+<h3>Eliminazione dei dati</h3>
 <p>
-  Rimuovi l’auto o l’account dalle impostazioni dell’app, oppure disinstalla l’app. I dati che conserva il servizio di
-  un’auto si cancellano presso chi lo gestisce.
+  È possibile rimuovere l’auto o l’account dalle impostazioni dell’app, oppure disinstallare l’app. I dati conservati
+  dal servizio di un’auto si eliminano presso chi lo gestisce.
 </p>
-<h3>Modifiche</h3>
-<p>Se questa informativa cambia, cambia anche la data in alto.</p>
+<h3>Modifiche all’informativa</h3>
+<p>In caso di modifiche, la data in alto viene aggiornata.</p>

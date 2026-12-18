@@ -18,7 +18,7 @@ const body = computed(() =>
     <h2 class="m-0 basis-40 font-display text-xl font-semibold">{{ t('support.title') }}</h2>
     <div class="min-w-0 flex-[1_1_320px] text-[15px]">
       <p class="m-0 [overflow-wrap:anywhere]" v-html="body" />
-      <p class="mb-0 mt-1 text-muted">{{ t('support.reply') }}</p>
+      <p v-if="t('support.reply')" class="mb-0 mt-1 text-muted">{{ t('support.reply') }}</p>
     </div>
   </section>
 </template>

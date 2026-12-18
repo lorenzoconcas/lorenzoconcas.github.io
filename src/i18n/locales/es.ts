@@ -18,8 +18,8 @@ export const es: Locale = {
     'platform.androidSoon': 'Android próximamente',
     'project.code': 'Código',
     'project.site': 'Sitio',
-    'app.features': 'Qué hace',
-    'app.notes': 'Notas y créditos',
+    'app.features': 'Funciones',
+    'app.notes': 'Información y créditos',
     'app.screens': 'Capturas de {name}',
     'app.prev': 'Capturas anteriores',
     'app.next': 'Capturas siguientes',
@@ -28,12 +28,12 @@ export const es: Locale = {
     'app.backHome': 'Inicio',
     'app.version': 'Versión {v}',
     'app.privacyHeading': 'Política de privacidad',
-    'app.privacyOnlyIt': 'Esta política solo está disponible en italiano.',
+    'app.privacyUnavailable': 'Esta política aún no está disponible en el idioma del sitio.',
     'app.privacyLang': 'Idioma',
     'support.title': 'Soporte',
     'support.body':
-      'Para recibir ayuda o resolver dudas sobre {name}, puedes contactarnos por correo electrónico en: {email}.',
-    'support.reply': 'Responderemos a tus solicitudes lo antes posible.',
+      'Para recibir ayuda con {name}, escribe a {email}.',
+    'support.reply': '',
     'store.ios': 'Descargar en App Store',
     'store.mac': 'Descargar en Mac App Store',
     'store.apk': 'Descargar el APK de Android',
@@ -72,14 +72,14 @@ export const es: Locale = {
       title: 'Loom – Cliente Git para macOS y Windows',
       summary:
         'Un cliente Git para mantener en orden muchos repositorios: espacios de trabajo, carpetas, cambios, historial y merges con vista previa.',
-      lead: 'Organiza tus repositorios en espacios de trabajo y carpetas, haz commit incluso por bloques, recorre el historial y prueba un merge antes de ejecutarlo. Todavía en beta: puede tener errores.',
+      lead: 'Organiza tus repositorios en espacios de trabajo y carpetas, haz commit incluso por bloques, recorre el historial y prueba un merge antes de ejecutarlo. Esta versión beta puede comportarse de forma inesperada.',
       disclaimer: {
-        title: "Versión beta: úsala bajo tu responsabilidad",
-        text: "Loom sigue en desarrollo, puede tener errores y se ofrece «tal cual», sin garantías. Trabaja sobre tus repositorios y algunas operaciones, como descartar cambios o eliminar archivos y ramas, no se pueden deshacer: guarda una copia de lo que necesites. En la medida en que la ley lo permita, el autor no responde de pérdidas de datos ni de otros daños derivados del uso de la app.",
+        title: 'Versión beta',
+        text: "Loom está actualmente en desarrollo: algunas funciones pueden cambiar o comportarse de forma inesperada. Algunas operaciones, como descartar cambios o eliminar archivos y ramas, no se pueden deshacer: antes de ejecutarlas, guarda una copia de seguridad de tus datos. La app se ofrece «tal cual», sin garantías. En la medida en que la ley lo permita, el autor no responde de pérdidas de datos ni de otros daños derivados del uso de la app.",
       },
       features: [
         {
-          title: 'Repositorios en orden',
+          title: 'Organización de los repositorios',
           text: 'Espacios de trabajo, carpetas anidadas, favoritos, etiquetas y carpetas inteligentes. La organización vive solo en la app: los archivos del disco no se mueven ni se borran.',
         },
         {
@@ -92,18 +92,18 @@ export const es: Locale = {
         },
         {
           title: 'Merge con vista previa',
-          text: 'La simulación se hace en una copia aislada y avisa de los conflictos antes de tocar el repositorio. Sin push automático.',
+          text: 'La simulación se hace en una copia aislada y avisa de los conflictos antes de aplicar los cambios al repositorio. Sin push automático.',
         },
         {
           title: 'Identidad por proyecto',
-          text: 'Nombre y correo distintos por espacio de trabajo, carpeta o repositorio.',
+          text: 'Configura identidades de Git específicas para cada espacio de trabajo, carpeta o repositorio.',
         },
       ],
       notes: [
-        'Requiere macOS 12 o posterior (Apple silicon o Intel) y Git instalado, por ejemplo con las herramientas de línea de comandos de Xcode. La app está en italiano e inglés.',
-        'Windows: requiere Windows 10 u 11 con Git for Windows instalado. El instalador no está firmado: si SmartScreen lo bloquea, elige «Más información» y después «Ejecutar de todas formas».',
-        'La versión para macOS está firmada y notarizada por Apple.',
-        'La app comprueba en lorenzoconcas.it si hay una versión nueva; se puede desactivar en los ajustes.',
+        'macOS: requiere macOS 12 o posterior (Apple silicon o Intel) y Git instalado, por ejemplo mediante las herramientas de línea de comandos de Xcode. La versión para macOS está firmada con un certificado Developer ID y notarizada por Apple.',
+        'Windows: requiere Windows 10 u 11 y Git for Windows instalado. El instalador no está firmado: si SmartScreen lo bloquea, elige «Más información» y después «Ejecutar de todas formas».',
+        'Idiomas: italiano e inglés.',
+        'Actualizaciones: la app comprueba en lorenzoconcas.it si hay una versión nueva; se puede desactivar en los ajustes.',
       ],
     },
     photonium: {
@@ -113,21 +113,21 @@ export const es: Locale = {
       features: [
         {
           title: 'Disparo en secuencia',
-          text: 'Exposición, ISO, enfoque y balance de blancos manuales o automáticos, en RAW y, en los modelos que lo ofrecen, ProRAW.',
+          text: 'Control manual o automático de exposición, ISO, enfoque y balance de blancos, en RAW y, en los modelos que lo ofrecen, ProRAW.',
         },
         {
-          title: 'Apilado',
+          title: 'Apilado de imágenes',
           text: 'Alineación automática, selección por calidad, sigma clipping y calibración con darks, flats y bias.',
         },
         { title: 'Macro', text: 'Apilado de enfoque: varios planos de enfoque en una sola imagen nítida.' },
         {
-          title: 'Revelado',
+          title: 'Procesado de imágenes',
           text: 'Degradados y contaminación lumínica, color de las estrellas, ruido y nitidez; exporta en TIFF, FITS, JPEG, PNG y HEIF.',
         },
-        { title: 'Cielo', text: 'Fase lunar, crepúsculos, planetas y mapa del cielo, incluso sin conexión.' },
+        { title: 'Mapa del cielo', text: 'Fase lunar, crepúsculos, planetas y mapa del cielo, incluso sin conexión.' },
         {
-          title: 'Visión nocturna',
-          text: 'Toda la interfaz en rojo, para no deslumbrar los ojos acostumbrados a la oscuridad.',
+          title: 'Modo nocturno',
+          text: 'Toda la interfaz en rojo, para preservar la adaptación de los ojos a la oscuridad.',
         },
       ],
       notes: [
@@ -140,20 +140,20 @@ export const es: Locale = {
         ? 'AutoGarage – Tu coche en iPhone, iPad y Android'
         : 'AutoGarage – Tu coche en iPhone y iPad',
       summary:
-        'Tu coche en el teléfono: autonomía, cierre, neumáticos, posición y órdenes a distancia, mediante conectores. Sin servidores intermedios.',
-      lead: 'Un garaje personal para tus coches, con una interfaz que toma el color de la carrocería. Se conecta a los servicios en línea mediante los conectores que importas; los demás coches se añaden escribiendo sus datos.',
+        'Tu coche en el teléfono: autonomía, cierre, neumáticos, posición y órdenes a distancia, mediante conectores. Sin servidores gestionados por el desarrollador.',
+      lead: 'Un garaje personal para tus coches, con una interfaz que toma el color de la carrocería. Se conecta a los servicios en línea mediante los conectores que importas; los demás vehículos se añaden introduciendo sus datos manualmente.',
       features: [
         {
           title: 'De un vistazo',
-          text: 'Autonomía, combustible y cierre, con botones y tarjetas que eliges y ordenas.',
+          text: 'Autonomía, combustible y cierre, con botones y tarjetas que puedes personalizar y reordenar.',
         },
         {
           title: 'Conectores',
-          text: 'Archivos que describen cómo hablar con el servicio de un coche. Antes de importar uno ves con qué dominios se comunicará; un coche de prueba muestra cómo funciona.',
+          text: 'Archivos que describen la conexión con los servicios en línea de un vehículo. Antes de importar uno ves con qué dominios se comunicará. Descubre las funciones con un vehículo de demostración.',
         },
         {
           title: 'Órdenes a distancia',
-          text: 'Cerrar y abrir, arrancar el motor, ajustar el climatizador, hacer sonar el coche para encontrarlo: según el conector y el coche. Abrir y arrancar piden Face ID, huella o código.',
+          text: 'Cierra y abre las puertas, arranca el motor, ajusta el climatizador y haz sonar el vehículo para encontrarlo, según lo que admitan el conector y el vehículo. Abrir y arrancar piden Face ID, huella o código.',
         },
         {
           title: 'Widgets',
@@ -161,19 +161,19 @@ export const es: Locale = {
         },
         {
           title: 'Estado del vehículo',
-          text: 'Presión de los neumáticos, aceite, testigos y kilometraje, si el coche los comunica.',
+          text: 'Presión de los neumáticos, aceite, testigos y kilometraje, si el vehículo los comunica.',
         },
-        { title: 'Dónde está aparcado', text: 'La posición en el mapa y las indicaciones para llegar.' },
+        { title: 'Posición del vehículo', text: 'La posición en el mapa y las indicaciones para llegar.' },
         {
           title: 'Diagnóstico',
           text: 'Con un adaptador OBD Wi-Fi o Bluetooth LE: datos en directo y gráficas, errores de la centralita del motor y filtro de partículas.',
         },
         {
-          title: 'En 3D',
-          text: 'Algunos modelos se descargan en 3D: girar el coche, ver las presiones, abrir las puertas, encender faros e intermitentes.',
+          title: 'Vista 3D',
+          text: 'Algunos modelos se descargan en 3D: gira el vehículo, consulta las presiones, abre las puertas y enciende faros e intermitentes.',
         },
         {
-          title: 'También sin conexión',
+          title: 'Gestión manual',
           text: 'Foto, kilómetros y vencimientos de seguro, impuesto, inspección y revisión.',
         },
         {
@@ -181,8 +181,8 @@ export const es: Locale = {
           text: 'Los precios de las gasolineras cercanas en Italia y el registro de tus repostajes, con gasto y consumo.',
         },
         {
-          title: 'En otro teléfono',
-          text: 'Cuentas y coches pasan de un teléfono a otro con un código QR, por la red de casa.',
+          title: 'Traspaso entre dispositivos',
+          text: 'Traspasa cuentas y vehículos entre dispositivos con un código QR y una conexión de red local.',
         },
       ],
       notes: [
@@ -221,8 +221,8 @@ export const es: Locale = {
           text: 'Nombre, fecha de nacimiento y código fiscal italiano leídos del documento, en el dispositivo.',
         },
         {
-          title: 'Sin servidores de terceros',
-          text: 'Los datos están en tu dispositivo y en tu iCloud. Sin cuenta, publicidad ni rastreo.',
+          title: 'Datos en el dispositivo y en iCloud',
+          text: 'Los datos se conservan en el dispositivo y en tu iCloud. La app no requiere cuenta y no incluye publicidad ni rastreo.',
         },
       ],
       notes: [
@@ -330,7 +330,7 @@ export const es: Locale = {
           title: 'Mensajes listos en pocos segundos',
           text: 'Organiza tus medicamentos y prepara fácilmente solicitudes para enviar a tu médico.',
         },
-        { title: 'Privacidad total', text: 'Todos los datos se guardan exclusivamente en el dispositivo.' },
+        { title: 'Datos en el dispositivo', text: 'Todos los datos se guardan exclusivamente en el dispositivo.' },
         {
           title: 'Envío con tus apps favoritas',
           text: 'CuraLink prepara el mensaje y lo envía mediante las apps de correo o mensajería ya instaladas en el dispositivo.',
@@ -344,7 +344,7 @@ export const es: Locale = {
       title: 'Spese Immobili – Gastos y cuotas de inmuebles en copropiedad',
       summary:
         'Gastos, cuotas y venta de inmuebles en copropiedad: quién ha pagado, quién debe qué a quién y cómo repartir lo obtenido.',
-      lead: 'Gastos, cuotas y venta de inmuebles en copropiedad: quién ha pagado, quién debe dinero a quién y cómo dividir el precio de venta entre los propietarios.',
+      lead: 'Gastos, cuotas y venta de inmuebles en copropiedad: quién ha pagado, cuánto corresponde a cada propietario y cómo dividir el precio de venta entre los propietarios.',
       features: [
         {
           title: 'Funciona también sin cuenta',
@@ -355,8 +355,8 @@ export const es: Locale = {
           text: 'Con el acceso de Google o Apple puedes usar varios dispositivos y compartir una casa con otras personas, con permiso de edición o solo lectura.',
         },
         {
-          title: 'Tus datos, bajo tu control',
-          text: 'Puedes exportarlos y, desde la app, eliminar tu cuenta con todos los datos en la nube.',
+          title: 'Exportación y eliminación de datos',
+          text: 'Puedes exportar tus datos y, desde la app, eliminar tu cuenta con todos los datos en la nube.',
         },
       ],
       notes: [

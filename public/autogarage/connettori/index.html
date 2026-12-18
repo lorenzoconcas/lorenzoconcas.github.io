@@ -21,8 +21,8 @@
       <header>
         <h1>Connettori per AutoGarage</h1>
         <p class="lead">
-          Un connettore è un file che dice all’app come parlare con il servizio di un’auto. Si tocca «Apri in
-          AutoGarage», si controllano i domini con cui parlerà e si accede.
+          Un connettore è un file che descrive all’app come connettersi ai servizi del veicolo. Si tocca «Apri in
+          AutoGarage», si controllano i domini con cui comunicherà e si accede.
         </p>
       </header>
       <div class="cards">
@@ -44,7 +44,7 @@
           <h3>Home Assistant</h3>
           <p>
             Per collegare la propria istanza, con qualunque integrazione per l’auto. Contachilometri, chiusura e
-            posizione sono obbligatori; le altre entità si indicano se ci sono.
+            posizione sono obbligatori; le altre entità sono facoltative.
           </p>
           <ul class="tags">
             <li>Provato</li>
@@ -55,12 +55,12 @@
           </ul>
           <dl>
             <div>
-              <dt>Serve</dt>
+              <dt>Requisiti</dt>
               <dd>Indirizzo https e token</dd>
             </div>
             <div>
-              <dt>Scritto da</dt>
-              <dd>AutoGarage</dd>
+              <dt>Autore</dt>
+              <dd>Lorenzo Concas</dd>
             </div>
             <div>
               <dt>Provato</dt>
@@ -96,7 +96,7 @@
               <circle cx="17" cy="17" r="2" /></svg
           ></span>
           <h3>Auto di prova</h3>
-          <p>Un’auto inventata su un servizio finto, per vedere come funziona senza avere un’auto collegata.</p>
+          <p>Un veicolo dimostrativo con dati simulati, per vedere come funziona senza collegare un’auto reale.</p>
           <ul class="tags">
             <li>Stato</li>
             <li>Posizione</li>
@@ -105,12 +105,12 @@
           </ul>
           <dl>
             <div>
-              <dt>Serve</dt>
-              <dd>Niente</dd>
+              <dt>Requisiti</dt>
+              <dd>Nessuno</dd>
             </div>
             <div>
-              <dt>Scritto da</dt>
-              <dd>AutoGarage</dd>
+              <dt>Autore</dt>
+              <dd>Lorenzo Concas</dd>
             </div>
             <div>
               <dt>Provato</dt>
@@ -151,12 +151,12 @@
           </ul>
           <dl>
             <div>
-              <dt>Serve</dt>
+              <dt>Requisiti</dt>
               <dd>Account Ford developer</dd>
             </div>
             <div>
-              <dt>Scritto da</dt>
-              <dd>AutoGarage</dd>
+              <dt>Autore</dt>
+              <dd>Lorenzo Concas</dd>
             </div>
             <div>
               <dt>Provato</dt>
@@ -174,7 +174,7 @@
       </div>
       <div class="band">
         <div>
-          <h3>Manca il tuo servizio?</h3>
+          <h3>Non trovi il servizio che cerchi?</h3>
           <p>Un connettore è un file di testo: si scrive senza programmare l’app.</p>
         </div>
         <a class="button" href="guida.html">Come crearlo</a>
@@ -191,7 +191,7 @@
             Per Ford: un’applicazione su <a href="https://developer.ford.com/">developer.ford.com</a> con il Redirect
             URL <code>http://localhost/fordconnect</code>.
           </li>
-          <li>Un connettore riceve il controllo dell’account: importalo solo se ti fidi di chi lo ha scritto.</li>
+          <li>Un connettore opera sull’account del servizio con le credenziali inserite: importa solo connettori provenienti da fonti attendibili.</li>
         </ul>
         <p class="muted">Progetto indipendente, non affiliato a Ford, a Home Assistant o alla Open Home Foundation.</p>
         <div lang="en">
@@ -199,12 +199,12 @@
           <p>
             AutoGarage can import <em>connectors</em>: declarative files, with no executable code, that describe how to
             read and control a car through an online service. Anyone can write one for their own vehicle. The app shows
-            the domains a connector will talk to before importing it.
+            the domains a connector will communicate with before importing it.
           </p>
           <p>
-            To try it without a car: on the iPhone, tap <strong>Apri in AutoGarage</strong> under “Auto di prova” above,
-            approve the connector, tap <strong>Accedi</strong> twice (no account is needed). The car and its data are
-            invented and hosted on this site.
+            To try it without a vehicle: on the iPhone, tap <strong>Apri in AutoGarage</strong> under “Auto di prova” above,
+            approve the connector, tap <strong>Accedi</strong> twice (no account is needed). The vehicle and its data are
+            simulated and hosted on this site.
           </p>
         </div>
       </div>

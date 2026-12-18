@@ -18,8 +18,8 @@ export const en: Locale = {
     'platform.androidSoon': 'Android coming soon',
     'project.code': 'Code',
     'project.site': 'Website',
-    'app.features': 'What it does',
-    'app.notes': 'Notes and credits',
+    'app.features': 'Features',
+    'app.notes': 'Information and credits',
     'app.screens': '{name} screenshots',
     'app.prev': 'Previous screenshots',
     'app.next': 'Next screenshots',
@@ -28,11 +28,11 @@ export const en: Locale = {
     'app.backHome': 'Home',
     'app.version': 'Version {v}',
     'app.privacyHeading': 'Privacy Policy',
-    'app.privacyOnlyIt': 'This policy is only available in Italian.',
+    'app.privacyUnavailable': 'This policy is not yet available in the site language.',
     'app.privacyLang': 'Language',
     'support.title': 'Support',
-    'support.body': 'For help or questions regarding {name}, please contact us by email at: {email}.',
-    'support.reply': 'We will reply to your request as soon as possible.',
+    'support.body': 'For support with {name}, write to {email}.',
+    'support.reply': '',
     'store.ios': 'Download on the App Store',
     'store.mac': 'Download on the Mac App Store',
     'store.apk': 'Download the Android APK',
@@ -71,14 +71,14 @@ export const en: Locale = {
       title: 'Loom – Git client for macOS and Windows',
       summary:
         'A Git client to keep many repositories in order: workspaces, folders, changes, history and merges with a preview.',
-      lead: 'Organise your repositories into workspaces and folders, commit even single hunks, browse history and try a merge before running it. It is still in beta and may have bugs.',
+      lead: 'Organise your repositories into workspaces and folders, commit even single hunks, browse history and try a merge before running it. It is in beta: some features may behave unexpectedly.',
       disclaimer: {
-        title: "Beta version: use at your own risk",
-        text: "Loom is still in development, may contain bugs and is provided “as is”, without warranty. It works on your repositories, and some operations, such as discarding changes or deleting files and branches, cannot be undone: keep a copy of anything you need. To the extent permitted by law, the author is not liable for data loss or other damage arising from the use of the app.",
+        title: 'Beta version',
+        text: "Loom is currently in development: some features may change or behave unexpectedly. Some operations, such as discarding changes or deleting files and branches, cannot be undone: before running them, keep a backup copy of your data. The app is provided “as is”, without warranty. To the extent permitted by law, the author is not liable for data loss or other damage arising from the use of the app.",
       },
       features: [
         {
-          title: 'Repositories in order',
+          title: 'Repository organisation',
           text: 'Workspaces, nested folders, favourites, tags and smart folders. The organisation lives only in the app: files on disk are never moved or deleted.',
         },
         {
@@ -91,37 +91,37 @@ export const en: Locale = {
         },
         {
           title: 'Merge with preview',
-          text: 'The simulation runs in an isolated copy and reports conflicts before touching your repository. No automatic push.',
+          text: 'The simulation runs in an isolated copy and reports conflicts before applying changes to the repository. No automatic push.',
         },
-        { title: 'Identity per project', text: 'A different name and email per workspace, folder or repository.' },
+        { title: 'Identity per project', text: 'Configure Git identities specific to a workspace, folder or repository.' },
       ],
       notes: [
-        'Requires macOS 12 or later (Apple silicon or Intel) and Git installed, for example with the Xcode command line tools. The app is in Italian and English.',
-        'Windows: requires Windows 10 or 11 with Git for Windows installed. The installer is not signed: if SmartScreen blocks it, choose “More info” and then “Run anyway”.',
-        'The macOS version is signed and notarised by Apple.',
-        'The app checks lorenzoconcas.it for new versions; you can turn this off in the settings.',
+        'macOS: requires macOS 12 or later (Apple silicon or Intel) and Git installed, for example through the Xcode command line tools. The macOS version is signed with a Developer ID certificate and notarised by Apple.',
+        'Windows: requires Windows 10 or 11 and Git for Windows installed. The installer is not signed: if SmartScreen blocks it, choose “More info” and then “Run anyway”.',
+        'Languages: Italian and English.',
+        'Updates: the app checks lorenzoconcas.it for a new version; you can turn this off in the settings.',
       ],
     },
     photonium: {
       title: 'Photonium – Astrophotography and stacking for iPhone and iPad',
       summary: 'Stars, Milky Way, Moon and macro: shoot a sequence, stack it and process it on your phone.',
-      lead: 'A darkroom for the night sky and for macro: it takes a series of photos, aligns and stacks them and lets you process the result, all on your phone.',
+      lead: 'A darkroom for the night sky and for macro photography: it takes a series of photos, aligns and stacks them and lets you process the result, all on your phone.',
       features: [
         {
           title: 'Sequence shooting',
-          text: 'Manual or automatic exposure, ISO, focus and white balance, in RAW and, on models that offer it, ProRAW.',
+          text: 'Manual or automatic control of exposure, ISO, focus and white balance, in RAW and, on models that offer it, ProRAW.',
         },
         {
-          title: 'Stacking',
+          title: 'Image stacking',
           text: 'Automatic alignment, selection by quality, sigma clipping and calibration with dark, flat and bias frames.',
         },
         { title: 'Macro', text: 'Focus stacking: several focus planes in one sharp image.' },
         {
-          title: 'Processing',
+          title: 'Image processing',
           text: 'Gradients and light pollution, star colour, noise and sharpness; export to TIFF, FITS, JPEG, PNG and HEIF.',
         },
-        { title: 'Sky', text: 'Moon phase, twilight, planets and a sky map, even offline.' },
-        { title: 'Night vision', text: 'The whole interface in red, so your dark-adapted eyes are not dazzled.' },
+        { title: 'Sky map', text: 'Moon phase, twilight, planets and a sky map, even offline.' },
+        { title: 'Night mode', text: 'The whole interface in red, to preserve your eyes’ adaptation to the dark.' },
       ],
       notes: [
         'Coming to the App Store for iPhone and iPad with iOS 18 or later. The app is in Italian.',
@@ -133,43 +133,43 @@ export const en: Locale = {
         ? 'AutoGarage – Your car on iPhone, iPad and Android'
         : 'AutoGarage – Your car on iPhone and iPad',
       summary:
-        'Your car on your phone: range, locks, tyres, position and remote commands, through connectors. No middle servers.',
-      lead: 'A personal garage for your cars, with an interface that takes on the colour of the paintwork. It connects to online services through the connectors you import; other cars can be added by typing in their details.',
+        'Your car on your phone: range, locks, tyres, position and remote commands, through connectors. No servers managed by the developer.',
+      lead: 'A personal garage for your cars, with an interface that takes on the colour of the paintwork. It connects to online services through the connectors you import; other vehicles are added by entering their details manually.',
       features: [
-        { title: 'At a glance', text: 'Range, fuel and lock status, with buttons and cards you choose and reorder.' },
+        { title: 'At a glance', text: 'Range, fuel and lock status, with buttons and cards you can customise and reorder.' },
         {
           title: 'Connectors',
-          text: 'Files that describe how to talk to a car’s service. Before importing one you see which domains it will talk to; a demo car shows how it works.',
+          text: 'Files that describe the connection to a vehicle’s online services. Before importing one you see which domains it will communicate with. Explore the features with a demo vehicle.',
         },
         {
           title: 'Remote commands',
-          text: 'Lock and unlock, start the engine, set the climate, make the car honk to find it: whatever the connector and the car offer. Unlocking and starting ask for Face ID, fingerprint or passcode.',
+          text: 'Lock and unlock the doors, start the engine, set the climate and make the vehicle honk to find it, depending on what the connector and the vehicle support. Unlocking and starting require Face ID, fingerprint or passcode.',
         },
         {
           title: 'Widgets',
           text: 'On the Home Screen: car status, remote commands and OBD adapter readings, for the car you choose.',
         },
-        { title: 'Vehicle status', text: 'Tyre pressure, oil, warning lights and mileage, when the car reports them.' },
-        { title: 'Where you parked', text: 'The position on a map and directions to get there.' },
+        { title: 'Vehicle status', text: 'Tyre pressure, oil, warning lights and mileage, when the vehicle reports them.' },
+        { title: 'Vehicle position', text: 'The position on a map and directions to get there.' },
         {
           title: 'Diagnostics',
           text: 'With a Wi-Fi or Bluetooth LE OBD adapter: live data and charts, engine control unit faults and particulate filter.',
         },
         {
-          title: 'In 3D',
-          text: 'Some models can be downloaded in 3D: rotate the car, see tyre pressures, open doors, switch on lights and indicators.',
+          title: '3D view',
+          text: 'Some models can be downloaded in 3D: rotate the vehicle, see tyre pressures, open doors, and switch on lights and indicators.',
         },
         {
-          title: 'Without a connection too',
+          title: 'Manual management',
           text: 'Photo, mileage, and insurance, tax, inspection and service deadlines.',
         },
         {
           title: 'Fuel and refuels',
-          text: 'Prices at nearby stations in Italy and a log of your fill-ups, with cost and consumption.',
+          text: 'Prices at nearby stations in Italy and a log of your refuels, with cost and consumption.',
         },
         {
-          title: 'On another phone',
-          text: 'Accounts and cars move between phones with a QR code, over your home network.',
+          title: 'Transfer between devices',
+          text: 'Transfer accounts and vehicles between devices using a QR code and a local network connection.',
         },
       ],
       notes: [
@@ -211,8 +211,8 @@ export const en: Locale = {
           text: 'Name, date of birth and Italian tax code read from the ID or health card, on the device.',
         },
         {
-          title: 'No third-party servers',
-          text: 'Data stays on your device and in your iCloud. No account, ads or tracking.',
+          title: 'Data on the device and in iCloud',
+          text: 'Data is kept on the device and in your iCloud. The app does not require an account and includes no ads or tracking.',
         },
       ],
       notes: [
@@ -297,13 +297,13 @@ export const en: Locale = {
         },
         {
           title: 'Standings and statistics',
-          text: 'Drivers and constructors with team colors, points charts for each driver and team, and your favorites.',
+          text: 'Drivers and constructors with team colours, points charts for each driver and team, and your favourites.',
         },
         { title: 'Apple Watch', text: 'Calendar, standings and race details right from your wrist.' },
       ],
       notes: [
         'Note: the app is independent and is not affiliated with, endorsed or sponsored by Formula 1, the FIA or the teams; trademarks belong to their respective owners. It does not show live telemetry or timing: results and standings update after the sessions.',
-        'Race data from Ergast via Jolpica (CC BY-NC-SA 4.0 license, non-commercial use); tracks from the f1-circuits project (MIT license); driver photos from Wikimedia Commons under their respective licenses, credited in Info > Credits and licenses.',
+        'Race data from Ergast via Jolpica (CC BY-NC-SA 4.0 licence, non-commercial use); tracks from the f1-circuits project (MIT licence); driver photos from Wikimedia Commons under their respective licences, credited in Info > Credits and licences.',
       ],
     },
     curalink: {
@@ -314,11 +314,11 @@ export const en: Locale = {
       features: [
         {
           title: 'Messages ready in seconds',
-          text: 'Organize your medications and easily prepare requests to send to your doctor.',
+          text: 'Organise your medications and easily prepare requests to send to your doctor.',
         },
-        { title: 'Total privacy', text: 'All data is stored exclusively on the device.' },
+        { title: 'Data on the device', text: 'All data is stored exclusively on the device.' },
         {
-          title: 'Send with your favorite apps',
+          title: 'Send with your favourite apps',
           text: 'CuraLink prepares the message and sends it through the email or messaging apps already on your device.',
         },
       ],
@@ -330,7 +330,7 @@ export const en: Locale = {
       title: 'Spese Immobili – Expenses and shares of co-owned properties',
       summary:
         'Expenses, shares and sale of co-owned properties: who paid, who owes what to whom and how to split the proceeds.',
-      lead: 'Expenses, shares and sale of co-owned properties: who paid, who owes money to whom and how to divide the sale price among the owners.',
+      lead: 'Expenses, shares and sale of co-owned properties: who paid, how much each owner is due and how to divide the sale price among the owners.',
       features: [
         { title: 'Works without an account', text: 'Without signing in, your data stays exclusively on your device.' },
         {
@@ -338,8 +338,8 @@ export const en: Locale = {
           text: 'With Google or Apple sign-in you can use several devices and share a home with other people, with edit or read-only access.',
         },
         {
-          title: 'Your data, under your control',
-          text: 'You can export it and, from the app, delete your account with all cloud data.',
+          title: 'Data export and deletion',
+          text: 'You can export your data and, from the app, delete your account with all cloud data.',
         },
       ],
       notes: [

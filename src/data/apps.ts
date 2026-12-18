@@ -11,19 +11,45 @@ import { AUTOGARAGE_APK } from './flags'
 
 import eldercarePrivacyIt from '../content/privacy/eldercare.it.html?raw'
 import eldercarePrivacyEn from '../content/privacy/eldercare.en.html?raw'
+import eldercarePrivacyFr from '../content/privacy/eldercare.fr.html?raw'
+import eldercarePrivacyDe from '../content/privacy/eldercare.de.html?raw'
+import eldercarePrivacyEs from '../content/privacy/eldercare.es.html?raw'
+import eldercarePrivacyPt from '../content/privacy/eldercare.pt.html?raw'
 import autogaragePrivacyIt from '../content/privacy/autogarage.it.html?raw'
 import autogaragePrivacyEn from '../content/privacy/autogarage.en.html?raw'
+import autogaragePrivacyFr from '../content/privacy/autogarage.fr.html?raw'
+import autogaragePrivacyDe from '../content/privacy/autogarage.de.html?raw'
+import autogaragePrivacyEs from '../content/privacy/autogarage.es.html?raw'
+import autogaragePrivacyPt from '../content/privacy/autogarage.pt.html?raw'
 import travelbuddyPrivacyIt from '../content/privacy/travelbuddy.it.html?raw'
 import travelbuddyPrivacyEn from '../content/privacy/travelbuddy.en.html?raw'
+import travelbuddyPrivacyFr from '../content/privacy/travelbuddy.fr.html?raw'
+import travelbuddyPrivacyDe from '../content/privacy/travelbuddy.de.html?raw'
+import travelbuddyPrivacyEs from '../content/privacy/travelbuddy.es.html?raw'
+import travelbuddyPrivacyPt from '../content/privacy/travelbuddy.pt.html?raw'
 import minitvPrivacyIt from '../content/privacy/minitv.it.html?raw'
 import minitvPrivacyEn from '../content/privacy/minitv.en.html?raw'
 import minitvPrivacyFr from '../content/privacy/minitv.fr.html?raw'
 import minitvPrivacyEs from '../content/privacy/minitv.es.html?raw'
 import minitvPrivacyPt from '../content/privacy/minitv.pt.html?raw'
 import racemapPrivacy from '../content/privacy/racemap.html?raw'
+import racemapPrivacyEn from '../content/privacy/racemap.en.html?raw'
+import racemapPrivacyFr from '../content/privacy/racemap.fr.html?raw'
+import racemapPrivacyDe from '../content/privacy/racemap.de.html?raw'
+import racemapPrivacyEs from '../content/privacy/racemap.es.html?raw'
+import racemapPrivacyPt from '../content/privacy/racemap.pt.html?raw'
 import curalinkPrivacy from '../content/privacy/curalink.html?raw'
+import curalinkPrivacyEn from '../content/privacy/curalink.en.html?raw'
+import curalinkPrivacyFr from '../content/privacy/curalink.fr.html?raw'
+import curalinkPrivacyDe from '../content/privacy/curalink.de.html?raw'
+import curalinkPrivacyEs from '../content/privacy/curalink.es.html?raw'
+import curalinkPrivacyPt from '../content/privacy/curalink.pt.html?raw'
 import photoniumPrivacyIt from '../content/privacy/photonium.it.html?raw'
 import photoniumPrivacyEn from '../content/privacy/photonium.en.html?raw'
+import photoniumPrivacyFr from '../content/privacy/photonium.fr.html?raw'
+import photoniumPrivacyDe from '../content/privacy/photonium.de.html?raw'
+import photoniumPrivacyEs from '../content/privacy/photonium.es.html?raw'
+import photoniumPrivacyPt from '../content/privacy/photonium.pt.html?raw'
 import spesePrivacyIt from '../content/privacy/spese-immobili.it.html?raw'
 import spesePrivacyEn from '../content/privacy/spese-immobili.en.html?raw'
 import spesePrivacyFr from '../content/privacy/spese-immobili.fr.html?raw'
@@ -111,6 +137,10 @@ export const apps: AppInfo[] = [
     privacy: [
       { lang: 'it', label: 'Italiano', heading: 'Informativa sulla privacy', html: travelbuddyPrivacyIt },
       { lang: 'en', label: 'English', heading: 'Privacy Policy', html: travelbuddyPrivacyEn },
+      { lang: 'fr', label: 'Français', heading: 'Politique de confidentialité', html: travelbuddyPrivacyFr },
+      { lang: 'de', label: 'Deutsch', heading: 'Datenschutzerklärung', html: travelbuddyPrivacyDe },
+      { lang: 'es', label: 'Español', heading: 'Política de privacidad', html: travelbuddyPrivacyEs },
+      { lang: 'pt', label: 'Português', heading: 'Política de privacidade', html: travelbuddyPrivacyPt },
     ],
     homeLinks: [
       {
@@ -206,7 +236,14 @@ export const apps: AppInfo[] = [
       'Nota: l’app è indipendente e non è affiliata, approvata né sponsorizzata da Formula 1, dalla FIA o dai team; i marchi appartengono ai rispettivi proprietari. Non mostra telemetria né tempi in diretta: i risultati e le classifiche si aggiornano dopo le sessioni.',
       'Dati di gara da Ergast tramite Jolpica (licenza CC BY-NC-SA 4.0, uso non commerciale); tracciati dal progetto f1-circuits (licenza MIT); foto dei piloti da Wikimedia Commons con le rispettive licenze, citate in Info > Crediti e licenze.',
     ],
-    privacy: [{ lang: 'it', label: 'Italiano', heading: 'Privacy Policy', html: racemapPrivacy }],
+    privacy: [
+      { lang: 'it', label: 'Italiano', heading: 'Informativa sulla privacy', html: racemapPrivacy },
+      { lang: 'en', label: 'English', heading: 'Privacy Policy', html: racemapPrivacyEn },
+      { lang: 'fr', label: 'Français', heading: 'Politique de confidentialité', html: racemapPrivacyFr },
+      { lang: 'de', label: 'Deutsch', heading: 'Datenschutzerklärung', html: racemapPrivacyDe },
+      { lang: 'es', label: 'Español', heading: 'Política de privacidad', html: racemapPrivacyEs },
+      { lang: 'pt', label: 'Português', heading: 'Política de privacidade', html: racemapPrivacyPt },
+    ],
     homeLinks: [{ label: 'App Store', href: 'https://apps.apple.com/it/app/racemap/id6753078610', external: true }],
   },
   {
@@ -225,7 +262,7 @@ export const apps: AppInfo[] = [
         title: 'Messaggi pronti in pochi secondi',
         text: 'Organizza i farmaci e prepara facilmente richieste da inviare al medico.',
       },
-      { title: 'Privacy totale', text: 'Tutti i dati rimangono salvati esclusivamente sul dispositivo.' },
+      { title: 'Dati sul dispositivo', text: 'Tutti i dati vengono conservati esclusivamente sul dispositivo.' },
       {
         title: 'Invio tramite le tue app preferite',
         text: 'CuraLink prepara il messaggio e lo invia tramite email o app di messaggistica già presenti sul dispositivo.',
@@ -235,7 +272,14 @@ export const apps: AppInfo[] = [
     notes: [
       "Nota: CuraLink non fornisce consigli medici, diagnosi o prescrizioni. L'app aiuta esclusivamente a preparare messaggi destinati al proprio medico.",
     ],
-    privacy: [{ lang: 'it', label: 'Italiano', heading: 'Privacy Policy', html: curalinkPrivacy }],
+    privacy: [
+      { lang: 'it', label: 'Italiano', heading: 'Informativa sulla privacy', html: curalinkPrivacy },
+      { lang: 'en', label: 'English', heading: 'Privacy Policy', html: curalinkPrivacyEn },
+      { lang: 'fr', label: 'Français', heading: 'Politique de confidentialité', html: curalinkPrivacyFr },
+      { lang: 'de', label: 'Deutsch', heading: 'Datenschutzerklärung', html: curalinkPrivacyDe },
+      { lang: 'es', label: 'Español', heading: 'Política de privacidad', html: curalinkPrivacyEs },
+      { lang: 'pt', label: 'Português', heading: 'Política de privacidade', html: curalinkPrivacyPt },
+    ],
     homeLinks: [{ label: 'App Store', href: 'https://apps.apple.com/it/app/curalink/id6766103993', external: true }],
   },
   {
@@ -244,7 +288,7 @@ export const apps: AppInfo[] = [
     title: 'Spese Immobili – Spese e quote di immobili in comproprietà',
     summary:
       'Spese, quote e vendita di immobili in comproprietà: chi ha pagato, chi deve cosa a chi e come dividere il ricavato.',
-    lead: 'Spese, quote e vendita di immobili in comproprietà: chi ha pagato, chi deve soldi a chi e come dividere il prezzo di vendita tra i proprietari.',
+    lead: 'Spese, quote e vendita di immobili in comproprietà: chi ha pagato, quanto spetta a ciascuno e come dividere il prezzo di vendita tra i proprietari.',
     icon: speseIcon,
     color: '#3aa384',
     platforms: ['iOS', 'iPadOS', 'Web', 'Android in arrivo'],
@@ -258,8 +302,8 @@ export const apps: AppInfo[] = [
         text: 'Con l’accesso Google o Apple puoi usare più dispositivi e condividere una casa con altre persone, in modifica o sola lettura.',
       },
       {
-        title: 'I tuoi dati, sotto il tuo controllo',
-        text: "Puoi esportarli e, dall'app, eliminare l'account con tutti i dati nel cloud.",
+        title: 'Esportazione ed eliminazione dei dati',
+        text: "Puoi esportare i dati e, dall'app, eliminare l'account con tutti i dati nel cloud.",
       },
     ],
     stores: [
@@ -271,7 +315,7 @@ export const apps: AppInfo[] = [
       'Nota: i calcoli sono indicativi e non sono consulenza legale, fiscale o professionale.',
     ],
     privacy: [
-      { lang: 'it', label: 'Italiano', heading: 'Privacy Policy', html: spesePrivacyIt },
+      { lang: 'it', label: 'Italiano', heading: 'Informativa sulla privacy', html: spesePrivacyIt },
       { lang: 'en', label: 'English', heading: 'Privacy Policy', html: spesePrivacyEn },
       { lang: 'fr', label: 'Français', heading: 'Politique de confidentialité', html: spesePrivacyFr },
       { lang: 'de', label: 'Deutsch', heading: 'Datenschutzerklärung', html: spesePrivacyDe },
@@ -290,46 +334,49 @@ export const apps: AppInfo[] = [
       ? 'AutoGarage – La tua auto su iPhone, iPad e Android'
       : 'AutoGarage – La tua auto su iPhone e iPad',
     summary:
-      'La tua auto sul telefono: autonomia, chiusure, gomme, posizione e comandi a distanza, con i connettori. Senza server intermedi.',
-    lead: 'Un garage personale per le tue auto, con un’interfaccia che prende il colore della carrozzeria. Si collega ai servizi online attraverso i connettori che importi tu; le altre auto si aggiungono scrivendo i dati a mano.',
+      'La tua auto sul telefono: autonomia, chiusure, pneumatici, posizione e comandi a distanza, con i connettori. Nessun server gestito dallo sviluppatore.',
+    lead: 'Un garage personale per le tue auto, con un’interfaccia che prende il colore della carrozzeria. Si collega ai servizi online tramite i connettori che importi; gli altri veicoli si aggiungono inserendo i dati manualmente.',
     features: [
       {
         title: 'A colpo d’occhio',
-        text: 'Autonomia, carburante e stato di chiusura, con tasti e schede che scegli e riordini tu.',
+        text: 'Autonomia, carburante e stato di chiusura, con pulsanti e schede che puoi personalizzare e riordinare.',
       },
       {
         title: 'Connettori',
-        text: 'File che descrivono come parlare con il servizio di un’auto. Prima di importarne uno vedi con quali domini comunicherà; c’è un’auto di prova per vedere come funziona.',
+        text: 'File che descrivono la connessione ai servizi del veicolo. Prima di importarne uno vedi con quali domini comunicherà. Esplora le funzionalità con un veicolo dimostrativo.',
       },
       {
         title: 'Comandi a distanza',
-        text: 'Chiudi e apri le portiere, avvia il motore, regola il clima, fai suonare l’auto per ritrovarla: ciò che offrono il connettore e l’auto. Aprire e avviare chiedono Face ID, impronta o codice.',
+        text: 'Chiudi e apri le portiere, avvia il motore, regola il clima e fai suonare il veicolo per ritrovarlo, in base alle funzioni offerte dal connettore e dal veicolo. Apertura e avvio richiedono Face ID, impronta o codice.',
       },
       {
         title: 'Widget',
         text: 'Sulla schermata Home: stato dell’auto, comandi a distanza e dati dell’adattatore OBD, per l’auto che scegli.',
       },
-      { title: 'Stato del veicolo', text: 'Pressione delle gomme, olio, spie e chilometri, se l’auto li comunica.' },
-      { title: 'Dov’è parcheggiata', text: 'La posizione sulla mappa e le indicazioni per raggiungerla.' },
+      {
+        title: 'Stato del veicolo',
+        text: 'Pressione degli pneumatici, olio, spie e chilometri, se il veicolo li comunica.',
+      },
+      { title: 'Posizione del veicolo', text: 'La posizione sulla mappa e le indicazioni per raggiungerla.' },
       {
         title: 'Diagnostica',
         text: 'Con un adattatore OBD Wi-Fi o Bluetooth LE: dati dal vivo e grafici, errori della centralina motore e filtro antiparticolato.',
       },
       {
-        title: 'In 3D',
-        text: 'Per alcuni modelli si può scaricare l’auto in 3D: ruota, mostra le pressioni, apre le portiere, accende fari e frecce.',
+        title: 'Visualizzazione 3D',
+        text: 'Per alcuni modelli puoi scaricare il veicolo in 3D: ruota, mostra le pressioni, apre le portiere e accende fari e frecce.',
       },
       {
-        title: 'Anche senza collegamento',
+        title: 'Gestione manuale',
         text: 'Foto, chilometri, scadenze di assicurazione, bollo, revisione e tagliando.',
       },
       {
         title: 'Carburante e rifornimenti',
-        text: 'I prezzi dei distributori vicini in Italia e il registro dei tuoi pieni, con spesa e consumo.',
+        text: 'I prezzi dei distributori vicini in Italia e il registro dei rifornimenti, con spesa e consumo.',
       },
       {
-        title: 'Su un altro telefono',
-        text: 'Account e auto passano da un telefono all’altro con un QR, sulla rete di casa.',
+        title: 'Trasferimento tra dispositivi',
+        text: 'Trasferisci account e veicoli tra dispositivi tramite un codice QR e una connessione di rete locale.',
       },
     ],
     notes: [
@@ -352,6 +399,10 @@ export const apps: AppInfo[] = [
     privacy: [
       { lang: 'it', label: 'Italiano', heading: 'Informativa sulla privacy', html: autogaragePrivacyIt },
       { lang: 'en', label: 'English', heading: 'Privacy Policy', html: autogaragePrivacyEn },
+      { lang: 'fr', label: 'Français', heading: 'Politique de confidentialité', html: autogaragePrivacyFr },
+      { lang: 'de', label: 'Deutsch', heading: 'Datenschutzerklärung', html: autogaragePrivacyDe },
+      { lang: 'es', label: 'Español', heading: 'Política de privacidad', html: autogaragePrivacyEs },
+      { lang: 'pt', label: 'Português', heading: 'Política de privacidade', html: autogaragePrivacyPt },
     ],
     homeLinks: [
       ...(AUTOGARAGE_APK ? [{ label: 'APK Android', href: `${base}autogarage/AutoGarage-4.apk`, external: true }] : []),
@@ -389,8 +440,8 @@ export const apps: AppInfo[] = [
         text: 'Nome, data di nascita e codice fiscale letti da carta d’identità o tessera sanitaria, sul dispositivo.',
       },
       {
-        title: 'Senza server di terzi',
-        text: 'I dati stanno sul dispositivo e nel tuo iCloud. Niente account, pubblicità o tracciamento.',
+        title: 'Dati sul dispositivo e su iCloud',
+        text: 'I dati vengono conservati sul dispositivo e nel tuo iCloud. L’app non richiede un account e non include pubblicità né tracciamento.',
       },
     ],
     stores: [
@@ -405,6 +456,10 @@ export const apps: AppInfo[] = [
     privacy: [
       { lang: 'it', label: 'Italiano', heading: 'Informativa sulla privacy', html: eldercarePrivacyIt },
       { lang: 'en', label: 'English', heading: 'Privacy Policy', html: eldercarePrivacyEn },
+      { lang: 'fr', label: 'Français', heading: 'Politique de confidentialité', html: eldercarePrivacyFr },
+      { lang: 'de', label: 'Deutsch', heading: 'Datenschutzerklärung', html: eldercarePrivacyDe },
+      { lang: 'es', label: 'Español', heading: 'Política de privacidad', html: eldercarePrivacyEs },
+      { lang: 'pt', label: 'Português', heading: 'Política de privacidade', html: eldercarePrivacyPt },
     ],
     homeLinks: [
       {
@@ -428,21 +483,21 @@ export const apps: AppInfo[] = [
     features: [
       {
         title: 'Scatto in sequenza',
-        text: 'Posa, ISO, fuoco e bianco manuali o automatici, in RAW e, sui modelli che lo offrono, ProRAW.',
+        text: 'Controllo manuale o automatico di esposizione, ISO, messa a fuoco e bilanciamento del bianco, in RAW e, sui modelli che lo offrono, ProRAW.',
       },
       {
-        title: 'Somma degli scatti',
+        title: 'Stacking delle immagini',
         text: 'Allineamento automatico, scelta in base alla qualità, sigma clipping e calibrazione con dark, flat e bias.',
       },
       { title: 'Macro', text: 'Focus stacking: più piani di fuoco in un’unica immagine nitida.' },
       {
-        title: 'Sviluppo',
+        title: 'Elaborazione delle immagini',
         text: 'Gradienti e inquinamento luminoso, colore delle stelle, rumore e nitidezza; esporta in TIFF, FITS, JPEG, PNG e HEIF.',
       },
-      { title: 'Cielo', text: 'Fase della Luna, crepuscoli, pianeti e mappa del cielo, anche senza rete.' },
+      { title: 'Mappa del cielo', text: 'Fase della Luna, crepuscoli, pianeti e mappa del cielo, anche senza rete.' },
       {
-        title: 'Visione notturna',
-        text: 'Tutta l’interfaccia in rosso, per non abbagliare gli occhi abituati al buio.',
+        title: 'Modalità notturna',
+        text: 'Tutta l’interfaccia in rosso, per preservare l’adattamento degli occhi al buio.',
       },
     ],
     stores: [],
@@ -453,6 +508,10 @@ export const apps: AppInfo[] = [
     privacy: [
       { lang: 'it', label: 'Italiano', heading: 'Informativa sulla privacy', html: photoniumPrivacyIt },
       { lang: 'en', label: 'English', heading: 'Privacy Policy', html: photoniumPrivacyEn },
+      { lang: 'fr', label: 'Français', heading: 'Politique de confidentialité', html: photoniumPrivacyFr },
+      { lang: 'de', label: 'Deutsch', heading: 'Datenschutzerklärung', html: photoniumPrivacyDe },
+      { lang: 'es', label: 'Español', heading: 'Política de privacidad', html: photoniumPrivacyEs },
+      { lang: 'pt', label: 'Português', heading: 'Política de privacidade', html: photoniumPrivacyPt },
     ],
     homeLinks: [],
   },
@@ -462,18 +521,18 @@ export const apps: AppInfo[] = [
     title: 'Loom – Client Git per macOS e Windows',
     summary:
       'Un client Git per tenere in ordine molti repository: workspace, cartelle, modifiche, cronologia e merge con anteprima.',
-    lead: 'Organizza i repository in workspace e cartelle, fai commit anche per singolo blocco, sfoglia la cronologia e prova un merge prima di eseguirlo. È ancora in beta: può avere errori.',
+    lead: 'Organizza i repository in workspace e cartelle, fai commit anche per singolo blocco, sfoglia la cronologia e prova un merge prima di eseguirlo. È in versione beta: alcune funzioni potrebbero comportarsi in modo imprevisto.',
     icon: loomIcon,
     color: '#0a5a80',
     platforms: ['macOS', 'Windows'],
     version: '1.0.1 beta',
     disclaimer: {
-      title: "Versione beta: la usi a tuo rischio",
-      text: "Loom è ancora in sviluppo, può contenere errori ed è fornita «così com’è», senza garanzie. Lavora sui tuoi repository e alcune operazioni, come scartare modifiche o eliminare file e branch, non si possono annullare: tieni una copia di ciò che ti serve. Nei limiti consentiti dalla legge, l’autore non risponde di perdite di dati o di altri danni derivanti dall’uso dell’app.",
+      title: 'Versione beta',
+      text: 'Loom è attualmente in fase di sviluppo: alcune funzionalità potrebbero subire modifiche o presentare comportamenti imprevisti. Alcune operazioni, come scartare modifiche o eliminare file e branch, non sono reversibili: prima di eseguirle si consiglia di conservare una copia di backup dei dati. L’app è fornita «così com’è», senza garanzie. Nei limiti consentiti dalla legge, l’autore non risponde di perdite di dati o di altri danni derivanti dall’uso dell’app.',
     },
     features: [
       {
-        title: 'Repository in ordine',
+        title: 'Organizzazione dei repository',
         text: 'Workspace, cartelle annidate, preferiti, tag e cartelle intelligenti. L’organizzazione è solo nell’app: i file sul disco non vengono spostati né cancellati.',
       },
       {
@@ -486,9 +545,12 @@ export const apps: AppInfo[] = [
       },
       {
         title: 'Merge con anteprima',
-        text: 'La simulazione avviene in una copia isolata e segnala i conflitti prima di toccare il repository. Nessun push automatico.',
+        text: 'La simulazione avviene in una copia isolata e segnala i conflitti prima di applicare le modifiche al repository. Nessun push automatico.',
       },
-      { title: 'Identità per progetto', text: 'Nome ed email diversi per workspace, cartella o repository.' },
+      {
+        title: 'Identità per progetto',
+        text: 'Configura identità Git specifiche per workspace, cartella o repository.',
+      },
     ],
     stores: [
       { kind: 'dmg', href: LOOM_DMG },
@@ -496,10 +558,10 @@ export const apps: AppInfo[] = [
       { kind: 'winArm', href: LOOM_WIN_ARM },
     ],
     notes: [
-      'Richiede macOS 12 o successivo (Apple silicon o Intel) e Git installato, per esempio con gli strumenti da riga di comando di Xcode. L’app è in italiano e inglese.',
-      'Windows: serve Windows 10 o 11 con Git for Windows installato. L’installer non è firmato: se SmartScreen lo blocca, scegli «Ulteriori informazioni» e poi «Esegui comunque».',
-      'La versione macOS è firmata e notarizzata da Apple.',
-      'L’app controlla su lorenzoconcas.it se c’è una nuova versione; si può disattivare nelle impostazioni.',
+      'macOS: richiede macOS 12 o successivo (Apple silicon o Intel) e Git installato, ad esempio tramite gli strumenti da riga di comando di Xcode. La versione per macOS è firmata con un certificato Developer ID e notarizzata da Apple.',
+      'Windows: richiede Windows 10 o 11 e Git for Windows installato. Il programma di installazione non è firmato: se SmartScreen lo blocca, scegli «Ulteriori informazioni» e poi «Esegui comunque».',
+      'Lingue: italiano e inglese.',
+      'Aggiornamenti: l’app controlla su lorenzoconcas.it se è disponibile una nuova versione; il controllo si può disattivare nelle impostazioni.',
     ],
     privacy: [],
     homeLinks: [

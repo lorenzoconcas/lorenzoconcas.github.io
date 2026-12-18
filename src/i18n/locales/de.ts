@@ -19,7 +19,7 @@ export const de: Locale = {
     'project.code': 'Code',
     'project.site': 'Website',
     'app.features': 'Funktionen',
-    'app.notes': 'Hinweise und Quellen',
+    'app.notes': 'Informationen und Quellen',
     'app.screens': 'Screenshots von {name}',
     'app.prev': 'Vorherige Screenshots',
     'app.next': 'Nächste Screenshots',
@@ -28,11 +28,11 @@ export const de: Locale = {
     'app.backHome': 'Startseite',
     'app.version': 'Version {v}',
     'app.privacyHeading': 'Datenschutzerklärung',
-    'app.privacyOnlyIt': 'Diese Erklärung ist nur auf Italienisch verfügbar.',
+    'app.privacyUnavailable': 'Diese Erklärung ist in der Sprache der Website noch nicht verfügbar.',
     'app.privacyLang': 'Sprache',
     'support.title': 'Support',
-    'support.body': 'Bei Fragen oder Hilfe zu {name} können Sie uns per E-Mail erreichen: {email}.',
-    'support.reply': 'Wir beantworten Ihre Anfrage so schnell wie möglich.',
+    'support.body': 'Für Hilfe zu {name} schreibe an {email}.',
+    'support.reply': '',
     'store.ios': 'Laden im App Store',
     'store.mac': 'Laden im Mac App Store',
     'store.apk': 'Android-APK herunterladen',
@@ -56,7 +56,7 @@ export const de: Locale = {
     'playlists.ariaCopy': 'Link zu {file} kopieren',
     'playlists.ariaOpenIn': '{file} in MiniTV öffnen',
     'playlists.errDownload':
-      'Die Datei kann derzeit nicht heruntergeladen werden. Bitte versuchen Sie es später erneut.',
+      'Die Datei kann derzeit nicht heruntergeladen werden. Bitte versuche es später erneut.',
     'playlists.copied': 'Link in die Zwischenablage kopiert.',
     'playlists.other': 'Sonstige',
     'playlists.regional': 'Regional',
@@ -72,14 +72,14 @@ export const de: Locale = {
       title: 'Loom – Git-Client für macOS und Windows',
       summary:
         'Ein Git-Client, der viele Repositorys ordnet: Arbeitsbereiche, Ordner, Änderungen, Verlauf und Merges mit Vorschau.',
-      lead: 'Ordne deine Repositorys in Arbeitsbereiche und Ordner, committe auch einzelne Blöcke, durchsuche den Verlauf und probiere einen Merge, bevor du ihn ausführst. Noch in der Beta: Fehler sind möglich.',
+      lead: 'Ordne deine Repositorys in Arbeitsbereiche und Ordner, committe auch einzelne Blöcke, durchsuche den Verlauf und probiere einen Merge, bevor du ihn ausführst. Diese Beta-Version kann sich unerwartet verhalten.',
       disclaimer: {
-        title: "Beta-Version: Nutzung auf eigene Gefahr",
-        text: "Loom befindet sich noch in der Entwicklung, kann Fehler enthalten und wird ohne Gewähr, „wie besehen“, bereitgestellt. Die App arbeitet mit deinen Repositorys, und manche Vorgänge, etwa das Verwerfen von Änderungen oder das Löschen von Dateien und Branches, lassen sich nicht rückgängig machen: Bewahre eine Kopie von allem Wichtigen auf. Soweit gesetzlich zulässig, haftet der Autor nicht für Datenverlust oder andere Schäden durch die Nutzung der App.",
+        title: 'Beta-Version',
+        text: "Loom befindet sich derzeit in der Entwicklung: Einzelne Funktionen können sich ändern oder unerwartet verhalten. Manche Vorgänge, etwa das Verwerfen von Änderungen oder das Löschen von Dateien und Branches, lassen sich nicht rückgängig machen: Lege vor der Ausführung eine Sicherungskopie deiner Daten an. Die App wird ohne Gewähr, „wie besehen“, bereitgestellt. Soweit gesetzlich zulässig, haftet der Autor nicht für Datenverlust oder andere Schäden durch die Nutzung der App.",
       },
       features: [
         {
-          title: 'Repositorys in Ordnung',
+          title: 'Organisation der Repositorys',
           text: 'Arbeitsbereiche, verschachtelte Ordner, Favoriten, Tags und intelligente Ordner. Die Ordnung besteht nur in der App: Dateien auf der Festplatte werden weder verschoben noch gelöscht.',
         },
         {
@@ -92,42 +92,42 @@ export const de: Locale = {
         },
         {
           title: 'Merge mit Vorschau',
-          text: 'Die Simulation läuft in einer isolierten Kopie und meldet Konflikte, bevor dein Repository verändert wird. Kein automatischer Push.',
+          text: 'Die Simulation läuft in einer isolierten Kopie und meldet Konflikte, bevor Änderungen auf das Repository angewendet werden. Kein automatischer Push.',
         },
         {
           title: 'Identität je Projekt',
-          text: 'Eigener Name und eigene E-Mail je Arbeitsbereich, Ordner oder Repository.',
+          text: 'Richte eigene Git-Identitäten für Arbeitsbereiche, Ordner oder Repositorys ein.',
         },
       ],
       notes: [
-        'Erfordert macOS 12 oder neuer (Apple Silicon oder Intel) und ein installiertes Git, zum Beispiel mit den Xcode Command Line Tools. Die App ist auf Italienisch und Englisch.',
-        'Windows: erfordert Windows 10 oder 11 mit installiertem Git for Windows. Das Installationsprogramm ist nicht signiert: Falls SmartScreen es blockiert, wähle „Weitere Informationen“ und dann „Trotzdem ausführen“.',
-        'Die macOS-Version ist von Apple signiert und notarisiert.',
-        'Die App prüft auf lorenzoconcas.it, ob es eine neue Version gibt; das lässt sich in den Einstellungen abschalten.',
+        'macOS: erfordert macOS 12 oder neuer (Apple Silicon oder Intel) und ein installiertes Git, zum Beispiel über die Xcode Command Line Tools. Die macOS-Version ist mit einem Developer-ID-Zertifikat signiert und von Apple notarisiert.',
+        'Windows: erfordert Windows 10 oder 11 und ein installiertes Git for Windows. Das Installationsprogramm ist nicht signiert: Falls SmartScreen es blockiert, wähle „Weitere Informationen“ und dann „Trotzdem ausführen“.',
+        'Sprachen: Italienisch und Englisch.',
+        'Updates: Die App prüft auf lorenzoconcas.it, ob eine neue Version verfügbar ist; das lässt sich in den Einstellungen abschalten.',
       ],
     },
     photonium: {
       title: 'Photonium – Astrofotografie und Stacking für iPhone und iPad',
       summary: 'Sterne, Milchstraße, Mond und Makro: in Serie aufnehmen, stacken und auf dem Telefon entwickeln.',
-      lead: 'Eine Dunkelkammer für den Nachthimmel und für Makro: Sie nimmt eine Fotoserie auf, richtet sie aus, stackt sie und lässt dich das Ergebnis entwickeln, alles auf dem Telefon.',
+      lead: 'Eine Dunkelkammer für den Nachthimmel und die Makrofotografie: Die App nimmt eine Fotoserie auf, richtet sie aus, stackt sie und lässt dich das Ergebnis entwickeln, alles auf dem Telefon.',
       features: [
         {
           title: 'Serienaufnahme',
-          text: 'Belichtung, ISO, Fokus und Weißabgleich manuell oder automatisch, in RAW und, auf unterstützten Modellen, ProRAW.',
+          text: 'Manuelle oder automatische Steuerung von Belichtung, ISO, Fokus und Weißabgleich, in RAW und, auf unterstützten Modellen, ProRAW.',
         },
         {
-          title: 'Stacking',
+          title: 'Bild-Stacking',
           text: 'Automatische Ausrichtung, Auswahl nach Qualität, Sigma-Clipping und Kalibrierung mit Darks, Flats und Bias.',
         },
         { title: 'Makro', text: 'Focus Stacking: mehrere Schärfeebenen in einem scharfen Bild.' },
         {
-          title: 'Entwicklung',
+          title: 'Bildbearbeitung',
           text: 'Verläufe und Lichtverschmutzung, Sternfarben, Rauschen und Schärfe; Export als TIFF, FITS, JPEG, PNG und HEIF.',
         },
-        { title: 'Himmel', text: 'Mondphase, Dämmerung, Planeten und Himmelskarte, auch offline.' },
+        { title: 'Himmelskarte', text: 'Mondphase, Dämmerung, Planeten und Himmelskarte, auch offline.' },
         {
-          title: 'Nachtsicht',
-          text: 'Die ganze Oberfläche in Rot, um an die Dunkelheit gewöhnte Augen nicht zu blenden.',
+          title: 'Nachtmodus',
+          text: 'Die ganze Oberfläche in Rot, damit sich die Augen an die Dunkelheit gewöhnen und angepasst bleiben.',
         },
       ],
       notes: [
@@ -140,20 +140,20 @@ export const de: Locale = {
         ? 'AutoGarage – Dein Auto auf iPhone, iPad und Android'
         : 'AutoGarage – Dein Auto auf iPhone und iPad',
       summary:
-        'Dein Auto auf dem Telefon: Reichweite, Verriegelung, Reifen, Standort und Fernbefehle, über Konnektoren. Ohne Zwischenserver.',
-      lead: 'Eine persönliche Garage für deine Autos, mit einer Oberfläche in der Farbe des Lacks. Sie verbindet sich über die Konnektoren, die du importierst, mit Online-Diensten; andere Autos legst du durch Eintippen der Daten an.',
+        'Dein Auto auf dem Telefon: Reichweite, Verriegelung, Reifen, Standort und Fernbefehle, über Konnektoren. Keine vom Entwickler betriebenen Server.',
+      lead: 'Eine persönliche Garage für deine Autos, mit einer Oberfläche in der Farbe des Lacks. Die App verbindet sich über die Konnektoren, die du importierst, mit Online-Diensten; andere Fahrzeuge legst du an, indem du die Daten manuell eingibst.',
       features: [
         {
           title: 'Auf einen Blick',
-          text: 'Reichweite, Kraftstoff und Verriegelung, mit Tasten und Karten, die du wählst und anordnest.',
+          text: 'Reichweite, Kraftstoff und Verriegelung, mit Schaltflächen und Karten, die du anpassen und neu anordnen kannst.',
         },
         {
           title: 'Konnektoren',
-          text: 'Dateien, die beschreiben, wie man mit dem Dienst eines Autos spricht. Vor dem Import siehst du, mit welchen Domains er kommuniziert; ein Demo-Auto zeigt, wie es funktioniert.',
+          text: 'Dateien, die die Verbindung zu den Online-Diensten eines Fahrzeugs beschreiben. Vor dem Import siehst du, mit welchen Domains er kommuniziert. Entdecke die Funktionen mit einem Demo-Fahrzeug.',
         },
         {
           title: 'Fernbefehle',
-          text: 'Ver- und entriegeln, Motor starten, Klima einstellen, hupen lassen, um das Auto zu finden: je nach Konnektor und Auto. Öffnen und Starten verlangen Face ID, Fingerabdruck oder Code.',
+          text: 'Türen ver- und entriegeln, Motor starten, Klima einstellen und das Fahrzeug hupen lassen, um es zu finden: je nachdem, was Konnektor und Fahrzeug unterstützen. Entriegeln und Starten verlangen Face ID, Fingerabdruck oder Code.',
         },
         {
           title: 'Widgets',
@@ -161,19 +161,19 @@ export const de: Locale = {
         },
         {
           title: 'Fahrzeugstatus',
-          text: 'Reifendruck, Öl, Warnleuchten und Kilometerstand, wenn das Auto sie meldet.',
+          text: 'Reifendruck, Öl, Warnleuchten und Kilometerstand, wenn das Fahrzeug sie meldet.',
         },
-        { title: 'Wo es parkt', text: 'Der Standort auf der Karte und die Route dorthin.' },
+        { title: 'Fahrzeugposition', text: 'Der Standort auf der Karte und die Route dorthin.' },
         {
           title: 'Diagnose',
           text: 'Mit einem OBD-Adapter über WLAN oder Bluetooth LE: Live-Daten und Diagramme, Fehler des Motorsteuergeräts und Partikelfilter.',
         },
         {
-          title: 'In 3D',
-          text: 'Einige Modelle lassen sich in 3D laden: drehen, Reifendrücke sehen, Türen öffnen, Licht und Blinker einschalten.',
+          title: '3D-Ansicht',
+          text: 'Einige Modelle lassen sich in 3D laden: Fahrzeug drehen, Reifendrücke sehen, Türen öffnen, Licht und Blinker einschalten.',
         },
         {
-          title: 'Auch ohne Verbindung',
+          title: 'Manuelle Verwaltung',
           text: 'Foto, Kilometerstand, Fristen für Versicherung, Steuer, Hauptuntersuchung und Wartung.',
         },
         {
@@ -181,8 +181,8 @@ export const de: Locale = {
           text: 'Preise nahegelegener Tankstellen in Italien und ein Tankbuch mit Kosten und Verbrauch.',
         },
         {
-          title: 'Auf einem anderen Telefon',
-          text: 'Konten und Autos wandern per QR-Code über das Heimnetz von einem Telefon zum anderen.',
+          title: 'Übertragung zwischen Geräten',
+          text: 'Übertrage Konten und Fahrzeuge per QR-Code und lokaler Netzwerkverbindung zwischen Geräten.',
         },
       ],
       notes: [
@@ -221,8 +221,8 @@ export const de: Locale = {
           text: 'Name, Geburtsdatum und italienische Steuernummer werden auf dem Gerät aus der Karte gelesen.',
         },
         {
-          title: 'Ohne Server von Dritten',
-          text: 'Die Daten bleiben auf deinem Gerät und in deiner iCloud. Kein Konto, keine Werbung, kein Tracking.',
+          title: 'Daten auf dem Gerät und in iCloud',
+          text: 'Die Daten werden auf dem Gerät und in deiner iCloud gespeichert. Die App benötigt kein Konto und enthält weder Werbung noch Tracking.',
         },
       ],
       notes: [
@@ -330,7 +330,7 @@ export const de: Locale = {
           title: 'Nachrichten in Sekunden fertig',
           text: 'Organisiere deine Medikamente und bereite einfach Anfragen für deinen Arzt vor.',
         },
-        { title: 'Vollständige Privatsphäre', text: 'Alle Daten werden ausschließlich auf dem Gerät gespeichert.' },
+        { title: 'Daten auf dem Gerät', text: 'Alle Daten werden ausschließlich auf dem Gerät gespeichert.' },
         {
           title: 'Versand über deine Lieblings-Apps',
           text: 'CuraLink bereitet die Nachricht vor und sendet sie über die auf dem Gerät vorhandenen E-Mail- oder Messaging-Apps.',
@@ -344,7 +344,7 @@ export const de: Locale = {
       title: 'Spese Immobili – Ausgaben und Anteile bei gemeinsamem Immobilieneigentum',
       summary:
         'Ausgaben, Anteile und Verkauf gemeinsam gehaltener Immobilien: wer gezahlt hat, wer wem was schuldet und wie der Erlös aufgeteilt wird.',
-      lead: 'Ausgaben, Anteile und Verkauf gemeinsam gehaltener Immobilien: wer gezahlt hat, wer wem Geld schuldet und wie der Verkaufspreis unter den Eigentümern aufgeteilt wird.',
+      lead: 'Ausgaben, Anteile und Verkauf gemeinsam gehaltener Immobilien: wer gezahlt hat, wie viel jedem Eigentümer zusteht und wie der Verkaufspreis unter den Eigentümern aufgeteilt wird.',
       features: [
         {
           title: 'Funktioniert auch ohne Konto',
@@ -355,8 +355,8 @@ export const de: Locale = {
           text: 'Mit der Anmeldung über Google oder Apple kannst du mehrere Geräte nutzen und ein Haus mit anderen teilen, mit Bearbeitungs- oder Nur-Lese-Zugriff.',
         },
         {
-          title: 'Deine Daten unter deiner Kontrolle',
-          text: 'Du kannst sie exportieren und in der App dein Konto samt allen Cloud-Daten löschen.',
+          title: 'Datenexport und Löschung',
+          text: 'Du kannst deine Daten exportieren und in der App dein Konto samt allen Cloud-Daten löschen.',
         },
       ],
       notes: [
