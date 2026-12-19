@@ -71,7 +71,7 @@ export const fr: Locale = {
       title: 'Stratos — Archive Manager',
       summary:
         'Un gestionnaire d’archives pour Mac : il ouvre les formats RAR, ZIP, 7Z et bien d’autres, montre ce qui prend de la place et extrait de façon maîtrisée.',
-      lead: 'Stratos ouvre les archives, montre leur contenu et leur composition, les vérifie et extrait ce dont vous avez besoin. L’app est en cours de développement et n’est pas encore disponible au téléchargement.',
+      lead: 'Stratos ouvre les archives, montre leur contenu et leur composition, les vérifie et extrait ce dont vous avez besoin.',
       features: [
         {
           title: 'De nombreux formats',
@@ -95,9 +95,9 @@ export const fr: Locale = {
         },
       ],
       notes: [
-        'Bientôt disponible : l’app sera distribuée depuis ce site sous forme d’image DMG, et non via le Mac App Store.',
-        'Configuration prévue : macOS 14 ou ultérieur, sur puce Apple ou Intel. L’interface est en italien.',
-        'Pour l’instant, Stratos ouvre, vérifie et extrait les archives : il ne permet ni d’en créer ni de les modifier.',
+        'L’app se télécharge depuis ce site sous forme d’image DMG, et non depuis le Mac App Store : elle est signée et notariée, et recherche les mises à jour si vous l’autorisez.',
+        'Nécessite macOS 14 ou ultérieur, sur puce Apple ou Intel. L’app n’a pas encore été testée sur un Mac Intel ni sur macOS 14. L’interface est en italien.',
+        'La création, la modification et la réparation concernent uniquement les archives RAR et nécessitent le programme « rar » de RARLAB, non inclus : téléchargez-le sur rarlab.com et importez-le dans les réglages. Il a sa propre licence. Pour macOS, RARLAB propose actuellement la version pour puce Apple.',
       ],
     },
     loom: {

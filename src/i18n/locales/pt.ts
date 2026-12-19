@@ -71,7 +71,7 @@ export const pt: Locale = {
       title: 'Stratos — Archive Manager',
       summary:
         'Um gestor de arquivos comprimidos para Mac: abre RAR, ZIP, 7Z e muitos outros formatos, mostra o que ocupa espaço e extrai de forma controlada.',
-      lead: 'O Stratos abre arquivos comprimidos, mostra o conteúdo e a composição, verifica-os e extrai o que precisas. Está em desenvolvimento e ainda não pode ser transferido.',
+      lead: 'O Stratos abre arquivos comprimidos, mostra o conteúdo e a composição, verifica-os e extrai o que precisas.',
       features: [
         {
           title: 'Muitos formatos',
@@ -95,9 +95,9 @@ export const pt: Locale = {
         },
       ],
       notes: [
-        'Em breve: será distribuído a partir deste site como imagem DMG, e não através da Mac App Store.',
-        'Requisitos previstos: macOS 14 ou posterior, com chip Apple ou Intel. A interface está em italiano.',
-        'Por agora o Stratos abre, verifica e extrai arquivos comprimidos: não permite criá-los nem modificá-los.',
+        'Transfere-se a partir deste site como imagem DMG, e não da Mac App Store: está assinado e notarizado, e procura atualizações se o permitires.',
+        'Requer macOS 14 ou posterior, com chip Apple ou Intel. Ainda não foi testado num Mac Intel nem em macOS 14. A interface está em italiano.',
+        'A criação, a alteração e a reparação são apenas para arquivos RAR e exigem o programa «rar» da RARLAB, não incluído: transfere-o de rarlab.com e importa-o nas Definições. Tem uma licença própria. Para macOS, a RARLAB oferece atualmente a versão para chip Apple.',
       ],
     },
     loom: {

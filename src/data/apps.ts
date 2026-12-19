@@ -57,12 +57,19 @@ import spesePrivacyFr from '../content/privacy/spese-immobili.fr.html?raw'
 import spesePrivacyDe from '../content/privacy/spese-immobili.de.html?raw'
 import spesePrivacyEs from '../content/privacy/spese-immobili.es.html?raw'
 import spesePrivacyPt from '../content/privacy/spese-immobili.pt.html?raw'
+import stratosPrivacyIt from '../content/privacy/stratos.it.html?raw'
+import stratosPrivacyEn from '../content/privacy/stratos.en.html?raw'
+import stratosPrivacyFr from '../content/privacy/stratos.fr.html?raw'
+import stratosPrivacyDe from '../content/privacy/stratos.de.html?raw'
+import stratosPrivacyEs from '../content/privacy/stratos.es.html?raw'
+import stratosPrivacyPt from '../content/privacy/stratos.pt.html?raw'
 
 export const CONTACT_EMAIL = 'contact@lorenzoconcas.it'
 // Assistenza delle app: la stessa degli store e delle informative.
 export const SUPPORT_EMAIL = 'appstore@lorenzoconcas.it'
 const base = import.meta.env.BASE_URL
 // I pacchetti sono allegati alle GitHub Releases del repository «releases».
+const STRATOS_DMG = 'https://github.com/lorenzoconcas/releases/releases/download/stratos-v1.0.0/Stratos-1.0.0.dmg'
 const LOOM_DMG = 'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.1/Loom-1.0.1.dmg'
 const LOOM_WIN =
   'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.1/Loom-1.0.1-windows-x64-setup.exe'
@@ -576,11 +583,11 @@ export const apps: AppInfo[] = [
     title: 'Stratos — Archive Manager',
     summary:
       'Un gestore di archivi per Mac: apre RAR, ZIP, 7Z e molti altri formati, mostra che cosa occupa spazio ed estrae in modo controllato.',
-    lead: 'Stratos apre gli archivi, ne mostra il contenuto e la composizione, li verifica ed estrae ciò che serve. È in sviluppo e non è ancora disponibile per il download.',
+    lead: 'Stratos apre gli archivi, ne mostra il contenuto e la composizione, li verifica ed estrae ciò che serve.',
     icon: stratosIcon,
     color: '#5b2289',
     platforms: ['macOS'],
-    soon: true,
+    version: '1.0.0',
     features: [
       {
         title: 'Molti formati',
@@ -603,14 +610,21 @@ export const apps: AppInfo[] = [
         text: 'Nel Finder si può scorrere il contenuto di RAR, ZIP, 7Z, TAR, ISO, CAB e LZH senza aprire l’app.',
       },
     ],
-    stores: [],
+    stores: [{ kind: 'dmg', href: STRATOS_DMG }],
     notes: [
-      'In arrivo: sarà distribuita da questo sito come immagine DMG, non tramite il Mac App Store.',
-      'Requisiti previsti: macOS 14 o successivo, su Apple silicon o Intel. L’interfaccia è in italiano.',
-      'Al momento Stratos apre, verifica ed estrae gli archivi: non permette di crearli né di modificarli.',
+      'Si scarica da questo sito come immagine DMG, non dal Mac App Store: è firmata e notarizzata, e controlla gli aggiornamenti se lo consenti.',
+      'Richiede macOS 14 o successivo, su Apple silicon o Intel. Non è ancora stata provata su un Mac Intel né su macOS 14. L’interfaccia è in italiano.',
+      'Creazione, modifica e riparazione riguardano solo gli archivi RAR e richiedono il programma «rar» di RARLAB, non incluso: si scarica da rarlab.com, si importa dalle Impostazioni e ha una propria licenza. RARLAB oggi offre per macOS la versione Apple silicon.',
     ],
-    privacy: [],
-    homeLinks: [],
+    privacy: [
+      { lang: 'it', label: 'Italiano', heading: 'Informativa sulla privacy', html: stratosPrivacyIt },
+      { lang: 'en', label: 'English', heading: 'Privacy Policy', html: stratosPrivacyEn },
+      { lang: 'fr', label: 'Français', heading: 'Politique de confidentialité', html: stratosPrivacyFr },
+      { lang: 'de', label: 'Deutsch', heading: 'Datenschutzerklärung', html: stratosPrivacyDe },
+      { lang: 'es', label: 'Español', heading: 'Política de privacidad', html: stratosPrivacyEs },
+      { lang: 'pt', label: 'Português', heading: 'Política de privacidade', html: stratosPrivacyPt },
+    ],
+    homeLinks: [{ label: 'DMG macOS', href: STRATOS_DMG, external: true }],
   },
 ]
 
