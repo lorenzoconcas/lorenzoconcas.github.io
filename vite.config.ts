@@ -51,6 +51,7 @@ export default defineConfig({
         '/autogarage',
         '/photonium',
         '/loom',
+        '/stratos',
       ]
       const langs = ['en', 'fr', 'de', 'es', 'pt']
       return [

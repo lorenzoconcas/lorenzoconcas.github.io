@@ -7,6 +7,7 @@ import eldercareIcon from '../assets/apps/eldercare.png'
 import autogarageIcon from '../assets/apps/autogarage.png'
 import photoniumIcon from '../assets/apps/photonium.png'
 import loomIcon from '../assets/apps/loom.png'
+import stratosIcon from '../assets/apps/stratos.png'
 import { AUTOGARAGE_APK } from './flags'
 
 import eldercarePrivacyIt from '../content/privacy/eldercare.it.html?raw'
@@ -568,6 +569,48 @@ export const apps: AppInfo[] = [
       { label: 'DMG macOS', href: LOOM_DMG, external: true },
       { label: 'Setup Windows', href: LOOM_WIN, external: true },
     ],
+  },
+  {
+    slug: 'stratos',
+    name: 'Stratos',
+    title: 'Stratos — Archive Manager',
+    summary:
+      'Un gestore di archivi per Mac: apre RAR, ZIP, 7Z e molti altri formati, mostra che cosa occupa spazio ed estrae in modo controllato.',
+    lead: 'Stratos apre gli archivi, ne mostra il contenuto e la composizione, li verifica ed estrae ciò che serve. È in sviluppo e non è ancora disponibile per il download.',
+    icon: stratosIcon,
+    color: '#5b2289',
+    platforms: ['macOS'],
+    soon: true,
+    features: [
+      {
+        title: 'Molti formati',
+        text: 'RAR 4 e 5, ZIP, 7Z, TAR anche compresso, GZ, BZ2, XZ, ZST, ISO, CAB, LZH e immagini disco DMG. Il formato si riconosce dal contenuto.',
+      },
+      {
+        title: 'La composizione a colpo d’occhio',
+        text: 'Albero, colonne ordinabili e una striscia proporzionale al peso di cartelle e file. Se il formato lo indica, mostra anche quanto resta dopo la compressione.',
+      },
+      {
+        title: 'Estrazione a scelta',
+        text: 'Tutto l’archivio o solo la selezione, anche se protetto da password. Per i file già presenti si può sovrascrivere, saltare o rinominare.',
+      },
+      {
+        title: 'Cautela con i file ricevuti',
+        text: 'L’estrazione avviene in una cartella isolata, scarta i percorsi che porterebbero fuori dalla destinazione e conserva la quarantena di macOS.',
+      },
+      {
+        title: 'Anteprima con la barra spaziatrice',
+        text: 'Nel Finder si può scorrere il contenuto di RAR, ZIP, 7Z, TAR, ISO, CAB e LZH senza aprire l’app.',
+      },
+    ],
+    stores: [],
+    notes: [
+      'In arrivo: sarà distribuita da questo sito come immagine DMG, non tramite il Mac App Store.',
+      'Requisiti previsti: macOS 14 o successivo, su Apple silicon o Intel. L’interfaccia è in italiano.',
+      'Al momento Stratos apre, verifica ed estrae gli archivi: non permette di crearli né di modificarli.',
+    ],
+    privacy: [],
+    homeLinks: [],
   },
 ]
 

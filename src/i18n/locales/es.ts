@@ -67,6 +67,39 @@ export const es: Locale = {
     'footer.contacts': 'Contacto',
   },
   apps: {
+    stratos: {
+      title: 'Stratos — Archive Manager',
+      summary:
+        'Un gestor de archivos comprimidos para Mac: abre RAR, ZIP, 7Z y muchos otros formatos, muestra qué ocupa espacio y extrae de forma controlada.',
+      lead: 'Stratos abre archivos comprimidos, muestra su contenido y su composición, los verifica y extrae lo que necesitas. Está en desarrollo y todavía no se puede descargar.',
+      features: [
+        {
+          title: 'Muchos formatos',
+          text: 'RAR 4 y 5, ZIP, 7Z, TAR (también comprimido), GZ, BZ2, XZ, ZST, ISO, CAB, LZH e imágenes de disco DMG. El formato se reconoce por el contenido.',
+        },
+        {
+          title: 'La composición de un vistazo',
+          text: 'Árbol, columnas ordenables y una franja proporcional al peso de carpetas y archivos. Si el formato lo indica, muestra también cuánto queda tras la compresión.',
+        },
+        {
+          title: 'Extrae lo que quieras',
+          text: 'Todo el archivo o solo la selección, también si está protegido con contraseña. Con los archivos que ya existen puedes sobrescribir, omitir o cambiar el nombre.',
+        },
+        {
+          title: 'Cautela con los archivos recibidos',
+          text: 'La extracción se hace en una carpeta aislada, descarta las rutas que llevarían fuera del destino y conserva la cuarentena de macOS.',
+        },
+        {
+          title: 'Vista previa con la barra espaciadora',
+          text: 'En el Finder puedes recorrer el contenido de RAR, ZIP, 7Z, TAR, ISO, CAB y LZH sin abrir la app.',
+        },
+      ],
+      notes: [
+        'Próximamente: se distribuirá desde esta web como imagen DMG, no a través del Mac App Store.',
+        'Requisitos previstos: macOS 14 o posterior, con chip de Apple o Intel. La interfaz está en italiano.',
+        'Por ahora Stratos abre, verifica y extrae archivos comprimidos: no permite crearlos ni modificarlos.',
+      ],
+    },
     loom: {
       title: 'Loom – Cliente Git para macOS y Windows',
       summary:

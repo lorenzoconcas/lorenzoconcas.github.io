@@ -67,6 +67,39 @@ export const en: Locale = {
     'footer.contacts': 'Contact',
   },
   apps: {
+    stratos: {
+      title: 'Stratos — Archive Manager',
+      summary:
+        'An archive manager for Mac: it opens RAR, ZIP, 7Z and many other formats, shows what takes up space and extracts in a controlled way.',
+      lead: 'Stratos opens archives, shows their contents and make-up, verifies them and extracts what you need. It is in development and is not yet available to download.',
+      features: [
+        {
+          title: 'Many formats',
+          text: 'RAR 4 and 5, ZIP, 7Z, TAR (also compressed), GZ, BZ2, XZ, ZST, ISO, CAB, LZH and DMG disk images. The format is recognised from the content.',
+        },
+        {
+          title: 'The make-up at a glance',
+          text: 'A tree, sortable columns and a strip proportional to the size of folders and files. Where the format reports it, it also shows how much is left after compression.',
+        },
+        {
+          title: 'Choose what to extract',
+          text: 'The whole archive or just the selection, password-protected ones too. For files that already exist you can overwrite, skip or rename.',
+        },
+        {
+          title: 'Care with received files',
+          text: 'Extraction happens in an isolated folder, rejects paths that would lead outside the destination and keeps the macOS quarantine.',
+        },
+        {
+          title: 'Preview with the space bar',
+          text: 'In Finder you can browse the contents of RAR, ZIP, 7Z, TAR, ISO, CAB and LZH without opening the app.',
+        },
+      ],
+      notes: [
+        'Coming soon: it will be distributed from this website as a DMG image, not through the Mac App Store.',
+        'Planned requirements: macOS 14 or later, on Apple silicon or Intel. The interface is in Italian.',
+        'For now Stratos opens, verifies and extracts archives: it cannot create or edit them.',
+      ],
+    },
     loom: {
       title: 'Loom – Git client for macOS and Windows',
       summary:

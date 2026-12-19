@@ -15,6 +15,10 @@ const shots = computed(() =>
     .map((path) => files[path]),
 )
 
+// Le app per computer hanno schermate orizzontali, con le proprie misure in pixel.
+const landscape: Record<string, [number, number]> = { loom: [1800, 1125], stratos: [1200, 750] }
+const wide = computed(() => landscape[props.slug])
+
 const track = ref<HTMLElement | null>(null)
 const atStart = ref(true)
 const atEnd = ref(false)
@@ -52,11 +56,11 @@ const arrow =
         :key="src"
         :src="src"
         :alt="`${name} – ${i + 1}/${shots.length}`"
-        :width="slug === 'loom' ? 1800 : 600"
-        :height="slug === 'loom' ? 1125 : 1300"
+        :width="wide?.[0] ?? 600"
+        :height="wide?.[1] ?? 1300"
         :loading="i < 5 ? 'eager' : 'lazy'"
         class="shrink-0 snap-start rounded-2xl border border-line"
-        :class="slug === 'loom' ? 'h-auto w-full max-w-[900px] self-start' : 'h-[460px] w-auto sm:h-[540px]'"
+        :class="wide ? 'h-auto w-full max-w-[900px] self-start' : 'h-[460px] w-auto sm:h-[540px]'"
       />
     </div>
     <div class="mt-2 hidden justify-end gap-2 sm:flex">

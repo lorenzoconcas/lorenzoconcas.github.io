@@ -67,6 +67,39 @@ export const de: Locale = {
     'footer.contacts': 'Kontakt',
   },
   apps: {
+    stratos: {
+      title: 'Stratos — Archive Manager',
+      summary:
+        'Ein Archivmanager für den Mac: Er öffnet RAR, ZIP, 7Z und viele weitere Formate, zeigt, was Platz belegt, und entpackt kontrolliert.',
+      lead: 'Stratos öffnet Archive, zeigt Inhalt und Zusammensetzung, prüft sie und entpackt, was du brauchst. Die App ist in Entwicklung und noch nicht zum Download verfügbar.',
+      features: [
+        {
+          title: 'Viele Formate',
+          text: 'RAR 4 und 5, ZIP, 7Z, TAR (auch komprimiert), GZ, BZ2, XZ, ZST, ISO, CAB, LZH und DMG-Images. Das Format wird am Inhalt erkannt.',
+        },
+        {
+          title: 'Die Zusammensetzung auf einen Blick',
+          text: 'Baumansicht, sortierbare Spalten und ein Balken im Verhältnis zur Größe von Ordnern und Dateien. Wenn das Format es angibt, zeigt er auch, was nach der Komprimierung bleibt.',
+        },
+        {
+          title: 'Gezielt entpacken',
+          text: 'Das ganze Archiv oder nur die Auswahl, auch passwortgeschützt. Vorhandene Dateien kannst du überschreiben, überspringen oder umbenennen.',
+        },
+        {
+          title: 'Vorsicht bei erhaltenen Dateien',
+          text: 'Entpackt wird in einen isolierten Ordner; Pfade, die aus dem Ziel hinausführen würden, werden verworfen, und die Quarantäne von macOS bleibt erhalten.',
+        },
+        {
+          title: 'Vorschau mit der Leertaste',
+          text: 'Im Finder kannst du den Inhalt von RAR, ZIP, 7Z, TAR, ISO, CAB und LZH durchsehen, ohne die App zu öffnen.',
+        },
+      ],
+      notes: [
+        'Demnächst: Die App wird über diese Website als DMG-Image angeboten, nicht über den Mac App Store.',
+        'Geplante Voraussetzungen: macOS 14 oder neuer, mit Apple-Chip oder Intel. Die Oberfläche ist auf Italienisch.',
+        'Derzeit kann Stratos Archive öffnen, prüfen und entpacken, aber nicht erstellen oder bearbeiten.',
+      ],
+    },
     loom: {
       title: 'Loom – Git-Client für macOS und Windows',
       summary:

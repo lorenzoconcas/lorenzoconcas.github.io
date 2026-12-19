@@ -67,6 +67,39 @@ export const fr: Locale = {
     'footer.contacts': 'Contact',
   },
   apps: {
+    stratos: {
+      title: 'Stratos — Archive Manager',
+      summary:
+        'Un gestionnaire d’archives pour Mac : il ouvre les formats RAR, ZIP, 7Z et bien d’autres, montre ce qui prend de la place et extrait de façon maîtrisée.',
+      lead: 'Stratos ouvre les archives, montre leur contenu et leur composition, les vérifie et extrait ce dont vous avez besoin. L’app est en cours de développement et n’est pas encore disponible au téléchargement.',
+      features: [
+        {
+          title: 'De nombreux formats',
+          text: 'RAR 4 et 5, ZIP, 7Z, TAR (également compressé), GZ, BZ2, XZ, ZST, ISO, CAB, LZH et images disque DMG. Le format est reconnu d’après le contenu.',
+        },
+        {
+          title: 'La composition en un coup d’œil',
+          text: 'Une arborescence, des colonnes triables et une bande proportionnelle au poids des dossiers et des fichiers. Lorsque le format l’indique, elle montre aussi ce qui reste après compression.',
+        },
+        {
+          title: 'Extraction au choix',
+          text: 'Toute l’archive ou seulement la sélection, même protégée par mot de passe. Pour les fichiers déjà présents, vous pouvez écraser, ignorer ou renommer.',
+        },
+        {
+          title: 'Prudence avec les fichiers reçus',
+          text: 'L’extraction se fait dans un dossier isolé, écarte les chemins qui mèneraient hors de la destination et conserve la quarantaine de macOS.',
+        },
+        {
+          title: 'Aperçu avec la barre d’espace',
+          text: 'Dans le Finder, vous pouvez parcourir le contenu des fichiers RAR, ZIP, 7Z, TAR, ISO, CAB et LZH sans ouvrir l’app.',
+        },
+      ],
+      notes: [
+        'Bientôt disponible : l’app sera distribuée depuis ce site sous forme d’image DMG, et non via le Mac App Store.',
+        'Configuration prévue : macOS 14 ou ultérieur, sur puce Apple ou Intel. L’interface est en italien.',
+        'Pour l’instant, Stratos ouvre, vérifie et extrait les archives : il ne permet ni d’en créer ni de les modifier.',
+      ],
+    },
     loom: {
       title: 'Loom – Client Git pour macOS et Windows',
       summary:

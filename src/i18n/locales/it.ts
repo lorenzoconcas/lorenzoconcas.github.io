@@ -84,6 +84,7 @@ export type AppSlug =
   | 'autogarage'
   | 'photonium'
   | 'loom'
+  | 'stratos'
 export type ProjectKey =
   | 'HSB'
   | 'GeniaLogic'

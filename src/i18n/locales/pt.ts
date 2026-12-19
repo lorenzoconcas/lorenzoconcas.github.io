@@ -67,6 +67,39 @@ export const pt: Locale = {
     'footer.contacts': 'Contacto',
   },
   apps: {
+    stratos: {
+      title: 'Stratos — Archive Manager',
+      summary:
+        'Um gestor de arquivos comprimidos para Mac: abre RAR, ZIP, 7Z e muitos outros formatos, mostra o que ocupa espaço e extrai de forma controlada.',
+      lead: 'O Stratos abre arquivos comprimidos, mostra o conteúdo e a composição, verifica-os e extrai o que precisas. Está em desenvolvimento e ainda não pode ser transferido.',
+      features: [
+        {
+          title: 'Muitos formatos',
+          text: 'RAR 4 e 5, ZIP, 7Z, TAR (também comprimido), GZ, BZ2, XZ, ZST, ISO, CAB, LZH e imagens de disco DMG. O formato é reconhecido pelo conteúdo.',
+        },
+        {
+          title: 'A composição num relance',
+          text: 'Árvore, colunas ordenáveis e uma faixa proporcional ao peso de pastas e ficheiros. Quando o formato o indica, mostra também o que resta depois da compressão.',
+        },
+        {
+          title: 'Extrai o que quiseres',
+          text: 'O arquivo inteiro ou só a seleção, mesmo protegido por palavra-passe. Nos ficheiros já existentes podes substituir, ignorar ou mudar o nome.',
+        },
+        {
+          title: 'Cautela com ficheiros recebidos',
+          text: 'A extração é feita numa pasta isolada, rejeita caminhos que sairiam do destino e conserva a quarentena do macOS.',
+        },
+        {
+          title: 'Pré-visualização com a barra de espaços',
+          text: 'No Finder podes percorrer o conteúdo de RAR, ZIP, 7Z, TAR, ISO, CAB e LZH sem abrir a app.',
+        },
+      ],
+      notes: [
+        'Em breve: será distribuído a partir deste site como imagem DMG, e não através da Mac App Store.',
+        'Requisitos previstos: macOS 14 ou posterior, com chip Apple ou Intel. A interface está em italiano.',
+        'Por agora o Stratos abre, verifica e extrai arquivos comprimidos: não permite criá-los nem modificá-los.',
+      ],
+    },
     loom: {
       title: 'Loom – Cliente Git para macOS e Windows',
       summary:
