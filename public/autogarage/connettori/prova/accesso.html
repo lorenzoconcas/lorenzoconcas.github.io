@@ -40,7 +40,26 @@
       }
     }
   </style>
-  <h2>Auto di prova</h2>
-  <p>Un accesso finto: non servono email né password.</p>
-  <button class="b" onclick="location.href = 'autogaragedemo://accesso?code=prova'">Accedi</button>
+  <h2 id="t">Auto di prova</h2>
+  <p id="p">Un accesso finto: non servono email né password.</p>
+  <button class="b" id="b" onclick="location.href = 'autogaragedemo://accesso?code=prova'">Accedi</button>
+  <script>
+    // Nella lingua del telefono, come l'app; per le altre lingue l'inglese.
+    var testi = {
+      en: ['Test car', 'A pretend sign-in: no email or password needed.', 'Sign in', 'Test sign-in'],
+      fr: ['Voiture d’essai', 'Une connexion fictive : ni e-mail ni mot de passe.', 'Se connecter', 'Connexion d’essai'],
+      de: ['Testauto', 'Eine Schein-Anmeldung: weder E-Mail noch Passwort nötig.', 'Anmelden', 'Testanmeldung'],
+      es: ['Coche de prueba', 'Un acceso ficticio: no hacen falta correo ni contraseña.', 'Iniciar sesión', 'Acceso de prueba'],
+      pt: ['Carro de teste', 'Um acesso fictício: não é preciso e-mail nem palavra-passe.', 'Iniciar sessão', 'Acesso de teste'],
+    }
+    var lingua = String(navigator.language || '').slice(0, 2).toLowerCase()
+    if (lingua !== 'it') {
+      var t = testi[lingua] || testi.en
+      document.documentElement.lang = testi[lingua] ? lingua : 'en'
+      document.getElementById('t').textContent = t[0]
+      document.getElementById('p').textContent = t[1]
+      document.getElementById('b').textContent = t[2]
+      document.title = t[3]
+    }
+  </script>
 </html>

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Crear un conector para AutoGarage</title>
+    <link rel="canonical" href="https://lorenzoconcas.it/autogarage/connettori/es/guida.html" />
+    <link rel="alternate" hreflang="it" href="https://lorenzoconcas.it/autogarage/connettori/guida.html" />
+    <link rel="alternate" hreflang="en" href="https://lorenzoconcas.it/autogarage/connettori/en/guida.html" />
+    <link rel="alternate" hreflang="fr" href="https://lorenzoconcas.it/autogarage/connettori/fr/guida.html" />
+    <link rel="alternate" hreflang="de" href="https://lorenzoconcas.it/autogarage/connettori/de/guida.html" />
+    <link rel="alternate" hreflang="es" href="https://lorenzoconcas.it/autogarage/connettori/es/guida.html" />
+    <link rel="alternate" hreflang="pt" href="https://lorenzoconcas.it/autogarage/connettori/pt/guida.html" />
+    <script>
+      var t = localStorage.theme
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
+        document.documentElement.classList.add('dark')
+    </script>
+    <link rel="stylesheet" href="../stile.css" />
+  </head>
+  <body>
+    <div class="page">
+      <nav>
+        <a href="/es/autogarage">AutoGarage</a>
+        <a href="index.html">Conectores</a>
+        <a href="guida.html" aria-current="page">Crear un conector</a>
+      </nav>
+      <div class="langs" aria-label="Idioma">
+        <a href="../guida.html" hreflang="it" lang="it" onclick="try { localStorage.setItem('lang', 'it') } catch (e) {}">Italiano</a>
+        <a href="../en/guida.html" hreflang="en" lang="en" onclick="try { localStorage.setItem('lang', 'en') } catch (e) {}">English</a>
+        <a href="../fr/guida.html" hreflang="fr" lang="fr" onclick="try { localStorage.setItem('lang', 'fr') } catch (e) {}">Français</a>
+        <a href="../de/guida.html" hreflang="de" lang="de" onclick="try { localStorage.setItem('lang', 'de') } catch (e) {}">Deutsch</a>
+        <a href="guida.html" hreflang="es" lang="es" aria-current="true" onclick="try { localStorage.setItem('lang', 'es') } catch (e) {}">Español</a>
+        <a href="../pt/guida.html" hreflang="pt" lang="pt" onclick="try { localStorage.setItem('lang', 'pt') } catch (e) {}">Português</a>
+      </div>
+      <div class="text">
+        <header>
+          <h1>Crear un conector</h1>
+          <p class="lead">Un archivo JSON con la extensión <code>.agconnector</code>. No contiene código: describe las solicitudes que hay que hacer y cómo leer las respuestas.</p>
+        </header>
+        <h2>Qué necesitas</h2>
+        <ul>
+          <li>Un servicio accesible por <code>https</code> que pueda indicar el estado del coche y que tengas derecho a usar: tu propio servidor, tu sistema domótico o una API ofrecida por el fabricante. Las condiciones del servicio se aplican también a través de un conector.</li>
+          <li>Un editor de texto y AutoGarage 4.0.</li>
+        </ul>
+        <h2>Un ejemplo completo</h2>
+        <p>Un servidor inventado con un token fijo: <code>GET /auto</code> responde <code>[{"targa": "AB123CD", "modello": "Utilitaria"}]</code>, <code>GET /auto/AB123CD</code> responde <code>{"km": 42000, "serbatoio": "63", "porte": "CHIUSE"}</code> y <code>POST /auto/AB123CD/chiudi</code> responde <code>{"richiesta": "r-17"}</code>.</p>
+        <pre><code>{
+  "schemaVersion": 1,
+  "id": "mio-servizio",
+  "name": "Mi servicio",
+  "version": "1.0.0",
+  "author": "Tu nombre",
+  "description": "Mi coche, desde mi servidor.",
+  "hosts": {
+    "auth": [
+      "{{ settings.server }}"
+    ],
+    "data": [
+      "{{ settings.server }}"
+    ]
+  },
+  "settings": [
+    {
+      "id": "server",
+      "label": "Dirección del servidor",
+      "type": "server"
+    },
+    {
+      "id": "token",
+      "label": "Token",
+      "type": "secret"
+    }
+  ],
+  "auth": {
+    "login": {
+      "exchange": [
+        {
+          "id": "check",
+          "token": "api",
+          "request": {
+            "method": "GET",
+            "url": "{{ settings.server }}/auto",
+            "headers": {
+              "Authorization": "Bearer {{ settings.token }}"
+            }
+          }
+        }
+      ]
+    },
+    "tokens": [
+      {
+        "id": "api",
+        "map": {
+          "access": "fisso",
+          "expiresIn": 86400
+        },
+        "refresh": "login"
+      }
+    ]
+  },
+  "vehicles": {
+    "request": {
+      "method": "GET",
+      "url": "{{ settings.server }}/auto",
+      "headers": {
+        "Authorization": "Bearer {{ settings.token }}"
+      }
+    },
+    "items": {
+      "map": {
+        "from": "$",
+        "to": {
+          "object": {
+            "id": "@.targa",
+            "model": "@.modello"
+          }
+        }
+      }
+    }
+  },
+  "status": {
+    "request": {
+      "method": "GET",
+      "url": "{{ settings.server }}/auto/{{ vehicle.id }}",
+      "headers": {
+        "Authorization": "Bearer {{ settings.token }}"
+      }
+    },
+    "fields": {
+      "odometerKm": "$.km",
+      "fuelPercent": {
+        "parseNumber": "$.serbatoio"
+      },
+      "lock": {
+        "if": [
+          {
+            "eq": [
+              "$.porte",
+              "CHIUSE"
+            ]
+          },
+          "locked",
+          "unlocked"
+        ]
+      }
+    }
+  },
+  "commands": {
+    "lock": {
+      "request": {
+        "method": "POST",
+        "url": "{{ settings.server }}/auto/{{ vehicle.id }}/chiudi",
+        "headers": {
+          "Authorization": "Bearer {{ settings.token }}"
+        }
+      },
+      "commandId": "$.richiesta"
+    }
+  }
+}</code></pre>
+        <p>Aquí el token lo escribe quien inicia sesión y no caduca: <code>access</code> es solo un marcador.</p>
+        <h2>Probarlo</h2>
+        <ol>
+          <li>Guarda el archivo como <code>mio-servizio.agconnector</code> y pásalo al teléfono (Archivos, AirDrop, correo).</li>
+          <li>En AutoGarage toca «Importar un conector», revisa los dominios y confirma.</li>
+          <li>Rellena los campos e inicia sesión. Si algo falla, la app muestra el mensaje de error.</li>
+          <li>Tras un cambio, vuelve a importar el archivo: sustituye al anterior. Si cambian los dominios o la firma, hay que iniciar sesión de nuevo.</li>
+        </ol>
+        <p>Para compartirlo, publícalo por <code>https</code> y usa el enlace <code>autogarage://connector?url=</code> seguido de la dirección codificada del archivo. El archivo debe servirse directamente, sin redirecciones.</p>
+        <h2>Reglas</h2>
+        <ul>
+          <li>Solo <code>https</code> y <code>wss</code>, solo hacia los dominios indicados en <code>hosts</code>, sin redirecciones.</li>
+          <li>Los vehículos, el estado y los mensajes se leen solo con <code>GET</code>.</li>
+          <li>Los comandos se envían solo a petición, tras una confirmación; abrir y arrancar piden Face ID o el código.</li>
+          <li>Como máximo 24 actualizaciones desde el coche al día.</li>
+          <li>El archivo pesa como máximo 256 KB; una respuesta, como máximo 4 MB.</li>
+        </ul>
+        <h2>Las partes</h2>
+        <div class="rows">
+          <div><div><code>schemaVersion</code></div><div>Siempre 1.</div></div>
+          <div><div><code>id</code></div><div>Letras minúsculas, cifras y guiones, hasta 40. Si coincide con uno ya importado, lo sustituye.</div></div>
+          <div><div><code>name</code> <code>version</code> <code>author</code> <code>description</code></div><div>Lo que se lee en la app, tal como está escrito.</div></div>
+          <div><div><code>brand</code></div><div>La marca del coche, si debe ser distinta del <code>id</code>.</div></div>
+          <div><div><code>hosts</code></div><div><code>auth</code> para el acceso, <code>data</code> para lecturas y comandos, <code>images</code> (opcional, también <code>*.dominio</code>) para la foto.</div></div>
+          <div><div><code>settings</code></div><div>Los campos que hay que rellenar y las opciones.</div></div>
+          <div><div><code>variables</code></div><div>Valores fijos, que se usan como <code>{{ config.nombre }}</code>.</div></div>
+          <div><div><code>auth</code></div><div><code>login</code> (cómo se entra) y <code>tokens</code> (cómo se leen y se renuevan).</div></div>
+          <div><div><code>vehicles</code></div><div>La lista de coches.</div></div>
+          <div><div><code>status</code></div><div>La lectura del estado y el significado de los campos.</div></div>
+          <div><div><code>commands</code></div><div>Opcional: los comandos.</div></div>
+          <div><div><code>climate</code> <code>messages</code></div><div>Opcionales: preferencias de climatización y mensajes del fabricante.</div></div>
+        </div>
+        <h2>Campos para rellenar</h2>
+        <p>Cada entrada de <code>settings</code> tiene <code>id</code>, <code>label</code> y <code>type</code>; con <code>"optional": true</code> puede quedar vacía.</p>
+        <div class="rows">
+          <div><div><code>text</code></div><div>Un texto que escribe quien inicia sesión.</div></div>
+          <div><div><code>secret</code></div><div>Como <code>text</code>, pero oculto: contraseñas, claves, tokens.</div></div>
+          <div><div><code>server</code></div><div>La dirección <code>https</code> de un servidor propio. En <code>hosts</code> se usa con <code>{{ settings.id }}</code> y las credenciales quedan ligadas a esa dirección.</div></div>
+          <div><div><code>choice</code></div><div>Una elección entre <code>options</code>, con un <code>default</code>. Cada opción tiene <code>label</code> y los valores que aporta, que se usan como <code>{{ settings.nombre }}</code>.</div></div>
+        </div>
+        <h2>Inicio de sesión</h2>
+        <p>Los pasos de <code>login.exchange</code> se ejecutan en orden. Un paso con <code>token</code> guarda el token indicado; <code>check</code> y <code>rejectWhen</code> reconocen una respuesta errónea (con <code>rejected</code> como mensaje); <code>remember</code> conserva valores que se usan como <code>{{ credentials.values.nombre }}</code>.</p>
+        <p>Si el servicio tiene su propia página de acceso, se añaden <code>login.url</code> y <code>login.redirectPrefix</code>: AutoGarage abre la página y, cuando llega a esa dirección, lee el código (<code>{{ auth.code }}</code>). Para PKCE están <code>{{ auth.codeChallenge }}</code> y <code>{{ auth.codeVerifier }}</code>.</p>
+        <pre><code>"login": {
+  "url": "https://login.esempio.it/autorizza?challenge={{ auth.codeChallenge }}",
+  "redirectPrefix": "http://localhost/ritorno",
+  "exchange": [ {
+    "id": "scambio", "token": "api",
+    "request": {
+      "method": "POST", "url": "https://login.esempio.it/token",
+      "form": { "code": "{{ auth.code }}", "code_verifier": "{{ auth.codeVerifier }}" }
+    }
+  } ]
+}</code></pre>
+        <p>En <code>tokens</code>, <code>map</code> indica dónde están <code>access</code>, <code>refresh</code> y <code>expiresIn</code> (o <code>expiresAt</code>) en la respuesta. <code>refresh</code> es la solicitud de renovación, o <code>"login"</code> para volver a iniciar sesión (solo sin página de acceso).</p>
+        <h2>Solicitudes y marcadores</h2>
+        <p>Cada solicitud tiene <code>method</code>, <code>url</code>, <code>headers</code> y, a elegir, <code>form</code>, <code>json</code> o <code>body</code> (calculado con una expresión). Normalmente solo vale la respuesta 200; otros códigos se indican en <code>success</code>.</p>
+        <div class="rows">
+          <div><div><code>{{ settings.x }}</code></div><div>Un campo rellenado.</div></div>
+          <div><div><code>{{ config.x }}</code></div><div>Un valor de <code>variables</code>.</div></div>
+          <div><div><code>{{ credentials.api.access }}</code></div><div>El token con <code>id</code> <code>api</code>.</div></div>
+          <div><div><code>{{ vehicle.id }}</code></div><div>El coche elegido.</div></div>
+        </div>
+        <h2>Vehículos</h2>
+        <p><code>vehicles.items</code> debe dar una lista de objetos con <code>id</code> y, si se quiere, <code>model</code>, <code>year</code>, <code>engineType</code>, <code>image</code> (dirección de la foto) y <code>climate</code>.</p>
+        <h2>Expresiones</h2>
+        <p><code>"$.a.b"</code> lee de la respuesta, <code>"@.a"</code> del elemento actual de una lista. Un objeto con una sola clave es un operador. Un dato ausente queda vacío: en la app aparece «—».</p>
+        <pre><code>"fuelRangeKm": { "coalesce": [ "$.autonomia", "$.range.value" ] },
+"odometerKm":  { "div": [ "$.metri", 1000 ] },
+"doorOpen":    { "any": { "from": "$.porte", "where": { "eq": [ "@.stato", "APERTA" ] } } }</code></pre>
+        <div class="rows">
+          <div><div>Comparación y lógica</div><div><code>eq</code> <code>ne</code> <code>gt</code> <code>gte</code> <code>lt</code> <code>lte</code> <code>in</code> <code>and</code> <code>or</code> <code>not</code> <code>if</code> <code>coalesce</code> <code>lookup</code></div></div>
+          <div><div>Tipos</div><div><code>number</code> <code>parseNumber</code> <code>integer</code> <code>string</code> <code>boolean</code> <code>isNull</code> <code>isNumber</code> <code>isString</code> <code>isObject</code> <code>literal</code></div></div>
+          <div><div>Números y textos</div><div><code>add</code> <code>sub</code> <code>mul</code> <code>div</code> <code>min</code> <code>max</code> <code>fixed</code> <code>concat</code> <code>split</code> <code>contains</code> <code>startsWith</code> <code>replace</code> <code>upper</code> <code>base64</code></div></div>
+          <div><div>Listas y objetos</div><div><code>list</code> <code>entries</code> <code>count</code> <code>filter</code> <code>map</code> <code>any</code> <code>object</code> <code>merge</code> <code>toMap</code></div></div>
+          <div><div>Tiempo y variables</div><div><code>now</code> <code>epoch</code> <code>iso</code> <code>let</code></div></div>
+        </div>
+        <h2>Campos de estado</h2>
+        <p>En <code>status.fields</code> se indican solo los que comunica el servicio. Distancias en km, velocidad en km/h, niveles en %, presiones en kPa, temperaturas en °C.</p>
+        <div class="rows">
+          <div><div>Viaje</div><div><code>updated</code> <code>odometerKm</code> <code>speedKmh</code> <code>latitude</code> <code>longitude</code> <code>ignition</code></div></div>
+          <div><div>Energía</div><div><code>fuelPercent</code> <code>fuelRangeKm</code> <code>electrified</code> <code>tractionBatteryPercent</code> <code>charging</code> <code>battery12vPercent</code> <code>battery12vVolts</code></div></div>
+          <div><div>Cierres</div><div><code>lock</code> (<code>locked</code>, <code>partlyLocked</code>, <code>unlocked</code>) <code>doorOpen</code> <code>windowOpen</code> <code>parkingBrake</code> <code>openings</code> (<code>FRONT_LEFT</code>, <code>FRONT_RIGHT</code>, <code>REAR_LEFT</code>, <code>REAR_RIGHT</code>, <code>HOOD</code>, <code>TAILGATE</code>: verdadero si está abierto)</div></div>
+          <div><div>Neumáticos</div><div><code>tirePressureKpa</code> <code>lowTires</code> (mismas claves que las ruedas)</div></div>
+          <div><div>Mantenimiento</div><div><code>oilLifePercent</code> <code>adBluePercent</code> <code>adBlueRangeKm</code> <code>adBlueLow</code> <code>adBlueFault</code> <code>dpfStatus</code> <code>dpfSootPercent</code> <code>exhaustOverTemp</code> <code>warnings</code></div></div>
+          <div><div>Temperaturas</div><div><code>outsideTempC</code> <code>coolantTempC</code> <code>oilTempC</code></div></div>
+          <div><div>Conducción</div><div><code>engineRpm</code> <code>gear</code> <code>acceleratorPercent</code> <code>brakePedal</code> <code>brakeTorque</code> <code>transmissionTorque</code> <code>wheelTorque</code> <code>yawRate</code> <code>acceleration</code></div></div>
+          <div><div>Otros</div><div><code>remoteStartOn</code> <code>remoteStartSeconds</code> <code>commandsPrecluded</code> <code>firmwareUpdateInProgress</code> <code>firmwareUpdateState</code></div></div>
+        </div>
+        <h2>Comandos</h2>
+        <p>Nombres posibles: <code>lock</code> <code>unlock</code> <code>remoteStart</code> <code>cancelRemoteStart</code> <code>refresh</code> <code>honkShort</code> <code>honkAndFlash</code> <code>honkLong</code>. Cada uno es una solicitud con <code>commandId</code>, la expresión que obtiene un identificador de la respuesta: si falta, el comando se da por fallido.</p>
+        <p>Si el servicio responde «recibido» y el resultado llega después, se añade <code>poll</code>, con las solicitudes que se repiten y una expresión <code>result</code> que vale <code>success</code> o <code>failed</code>. Con <code>available</code> un comando aparece solo en los coches que lo admiten.</p>
+        <h2>Lo demás</h2>
+        <ul>
+          <li><strong>Estado a partir de varias solicitudes</strong>: <code>status.requests</code>, cada una con un nombre, que luego se lee como <code>$.nombre</code>. Con <code>"optional": true</code> puede faltar.</li>
+          <li><strong>Estado en tiempo real</strong>: <code>status.websocket</code>.</li>
+          <li><strong>Cookies</strong>: <code>"cookies": true</code>. <strong>Firma AWS</strong>: <code>sign</code> en la solicitud. <strong>Sesión caducada</strong>: <code>reloginWhen</code>.</li>
+          <li><strong>Paquete firmado</strong>: un ZIP de archivos JSON que se unen, más <code>signature.json</code> con <code>publicKey</code> y <code>signature</code> (Ed25519, en base64) sobre la lista, ordenada por nombre, de líneas «SHA-256 nombre». Una actualización debe tener la misma firma.</li>
+        </ul>
+        <p>Como ejemplos reales puedes leer <a href="../prova.agconnector">coche de prueba</a>, <a href="../home-assistant.agconnector">Home Assistant</a> y <a href="../ford-ufficiale.agconnector">Ford oficial</a>.</p>
+        <div class="band">
+          <div>
+            <h3>Conectores listos</h3>
+            <p>Ya escritos, para abrir en la app con un toque.</p>
+          </div>
+          <a class="button second" href="index.html">Ver la lista</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

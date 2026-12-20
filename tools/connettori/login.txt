@@ -1,0 +1,11 @@
+"login": {
+  "url": "https://login.esempio.it/autorizza?challenge={{ auth.codeChallenge }}",
+  "redirectPrefix": "http://localhost/ritorno",
+  "exchange": [ {
+    "id": "scambio", "token": "api",
+    "request": {
+      "method": "POST", "url": "https://login.esempio.it/token",
+      "form": { "code": "{{ auth.code }}", "code_verifier": "{{ auth.codeVerifier }}" }
+    }
+  } ]
+}

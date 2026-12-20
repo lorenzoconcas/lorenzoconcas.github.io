@@ -14,7 +14,9 @@ const labels: Record<string, [string, string]> = {
 }
 const text = computed(() => labels[lang.value] ?? labels.it)
 // Pagine statiche: non passano dal router.
-const base = `${import.meta.env.BASE_URL}autogarage/connettori/`
+const base = computed(
+  () => `${import.meta.env.BASE_URL}autogarage/connettori/${lang.value === 'it' ? '' : `${lang.value}/`}`,
+)
 </script>
 
 <template>

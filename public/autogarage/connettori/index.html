@@ -4,6 +4,36 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Connettori per AutoGarage</title>
+    <link rel="canonical" href="https://lorenzoconcas.it/autogarage/connettori/" />
+    <link rel="alternate" hreflang="it" href="https://lorenzoconcas.it/autogarage/connettori/" />
+    <link rel="alternate" hreflang="en" href="https://lorenzoconcas.it/autogarage/connettori/en/" />
+    <link rel="alternate" hreflang="fr" href="https://lorenzoconcas.it/autogarage/connettori/fr/" />
+    <link rel="alternate" hreflang="de" href="https://lorenzoconcas.it/autogarage/connettori/de/" />
+    <link rel="alternate" hreflang="es" href="https://lorenzoconcas.it/autogarage/connettori/es/" />
+    <link rel="alternate" hreflang="pt" href="https://lorenzoconcas.it/autogarage/connettori/pt/" />
+    <script>
+      ;(function () {
+        try {
+          if (/bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent)) return
+          var L = ["it","en","fr","de","es","pt"],
+            t = null
+          try {
+            t = localStorage.getItem('lang')
+          } catch (e) {}
+          if (L.indexOf(t) < 0) {
+            t = null
+            var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]
+            for (var i = 0; i < prefs.length && !t; i++) {
+              var c = String(prefs[i] || '')
+                .slice(0, 2)
+                .toLowerCase()
+              if (L.indexOf(c) > -1) t = c
+            }
+          }
+          if (t && t !== 'it') location.replace(t + '/index.html' + location.search + location.hash)
+        } catch (e) {}
+      })()
+    </script>
     <script>
       var t = localStorage.theme
       if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
@@ -18,157 +48,62 @@
         <a href="index.html" aria-current="page">Connettori</a>
         <a href="guida.html">Creare un connettore</a>
       </nav>
+      <div class="langs" aria-label="Lingua">
+        <a href="index.html" hreflang="it" lang="it" aria-current="true" onclick="try { localStorage.setItem('lang', 'it') } catch (e) {}">Italiano</a>
+        <a href="en/index.html" hreflang="en" lang="en" onclick="try { localStorage.setItem('lang', 'en') } catch (e) {}">English</a>
+        <a href="fr/index.html" hreflang="fr" lang="fr" onclick="try { localStorage.setItem('lang', 'fr') } catch (e) {}">Français</a>
+        <a href="de/index.html" hreflang="de" lang="de" onclick="try { localStorage.setItem('lang', 'de') } catch (e) {}">Deutsch</a>
+        <a href="es/index.html" hreflang="es" lang="es" onclick="try { localStorage.setItem('lang', 'es') } catch (e) {}">Español</a>
+        <a href="pt/index.html" hreflang="pt" lang="pt" onclick="try { localStorage.setItem('lang', 'pt') } catch (e) {}">Português</a>
+      </div>
       <header>
         <h1>Connettori per AutoGarage</h1>
-        <p class="lead">
-          Un connettore è un file che descrive all’app come connettersi ai servizi del veicolo. Si tocca «Apri in
-          AutoGarage», si controllano i domini con cui comunicherà e si accede.
-        </p>
+        <p class="lead">Un connettore è un file che descrive all’app come connettersi ai servizi del veicolo. Si tocca «Apri in AutoGarage», si controllano i domini con cui comunicherà e si accede.</p>
       </header>
       <div class="cards">
         <article class="card">
-          <span class="icon" aria-hidden="true">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
-            </svg>
-          </span>
+          <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg></span>
           <h3>Home Assistant</h3>
-          <p>
-            Per collegare la propria istanza, con qualunque integrazione per l’auto. Contachilometri, chiusura e
-            posizione sono obbligatori; le altre entità sono facoltative.
-          </p>
-          <ul class="tags">
-            <li>Provato</li>
-            <li>Stato</li>
-            <li>Posizione</li>
-            <li>Gomme</li>
-            <li>Comandi</li>
-          </ul>
+          <p>Per collegare la propria istanza, con qualunque integrazione per l’auto. Contachilometri, chiusura e posizione sono obbligatori; le altre entità sono facoltative.</p>
+          <ul class="tags"><li>Provato</li><li>Stato</li><li>Posizione</li><li>Gomme</li><li>Comandi</li></ul>
           <dl>
-            <div>
-              <dt>Requisiti</dt>
-              <dd>Indirizzo https e token</dd>
-            </div>
-            <div>
-              <dt>Autore</dt>
-              <dd>Lorenzo Concas</dd>
-            </div>
-            <div>
-              <dt>Provato</dt>
-              <dd>Sì, con un’istanza vera</dd>
-            </div>
+            <div><dt>Requisiti</dt><dd>Indirizzo https e token</dd></div>
+            <div><dt>Autore</dt><dd>Lorenzo Concas</dd></div>
+            <div><dt>Provato</dt><dd>Sì, con un’istanza vera</dd></div>
           </dl>
           <div class="actions">
-            <a
-              class="button"
-              href="autogarage://connector?url=https%3A%2F%2Florenzoconcas.it%2Fautogarage%2Fconnettori%2Fhome-assistant.agconnector"
-              >Apri in AutoGarage</a
-            >
+            <a class="button" href="autogarage://connector?url=https%3A%2F%2Florenzoconcas.it%2Fautogarage%2Fconnettori%2Fhome-assistant.agconnector">Apri in AutoGarage</a>
             <a class="plain" href="home-assistant.agconnector" download>Scarica il file</a>
           </div>
         </article>
         <article class="card">
-          <span class="icon" aria-hidden="true"
-            ><svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"
-              />
-              <circle cx="7" cy="17" r="2" />
-              <path d="M9 17h6" />
-              <circle cx="17" cy="17" r="2" /></svg
-          ></span>
+          <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" /></svg></span>
           <h3>Auto di prova</h3>
           <p>Un veicolo dimostrativo con dati simulati, per vedere come funziona senza collegare un’auto reale.</p>
-          <ul class="tags">
-            <li>Stato</li>
-            <li>Posizione</li>
-            <li>Gomme</li>
-            <li>Comandi</li>
-          </ul>
+          <ul class="tags"><li>Stato</li><li>Posizione</li><li>Gomme</li><li>Comandi</li></ul>
           <dl>
-            <div>
-              <dt>Requisiti</dt>
-              <dd>Nessuno</dd>
-            </div>
-            <div>
-              <dt>Autore</dt>
-              <dd>Lorenzo Concas</dd>
-            </div>
-            <div>
-              <dt>Provato</dt>
-              <dd>Sì</dd>
-            </div>
+            <div><dt>Requisiti</dt><dd>Nessuno</dd></div>
+            <div><dt>Autore</dt><dd>Lorenzo Concas</dd></div>
+            <div><dt>Provato</dt><dd>Sì</dd></div>
           </dl>
           <div class="actions">
-            <a
-              class="button"
-              href="autogarage://connector?url=https%3A%2F%2Florenzoconcas.it%2Fautogarage%2Fconnettori%2Fprova.agconnector"
-              >Apri in AutoGarage</a
-            ><a class="plain" href="prova.agconnector" download>Scarica il file</a>
+            <a class="button" href="autogarage://connector?url=https%3A%2F%2Florenzoconcas.it%2Fautogarage%2Fconnettori%2Fprova.agconnector">Apri in AutoGarage</a>
+            <a class="plain" href="prova.agconnector" download>Scarica il file</a>
           </div>
         </article>
         <article class="card">
-          <span class="icon" aria-hidden="true"
-            ><svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="m12 14 4-4" />
-              <path d="M3.34 19a10 10 0 1 1 17.32 0" /></svg
-          ></span>
+          <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></svg></span>
           <h3>Ford, API ufficiale</h3>
-          <p>
-            Legge i dati dalle API FordConnect Query, con una propria applicazione da sviluppatore. Non invia comandi.
-          </p>
-          <ul class="tags">
-            <li>Stato</li>
-            <li>Posizione</li>
-            <li>Sola lettura</li>
-          </ul>
+          <p>Legge i dati dalle API FordConnect Query, con una propria applicazione da sviluppatore. Non invia comandi.</p>
+          <ul class="tags"><li>Stato</li><li>Posizione</li><li>Sola lettura</li></ul>
           <dl>
-            <div>
-              <dt>Requisiti</dt>
-              <dd>Account Ford developer</dd>
-            </div>
-            <div>
-              <dt>Autore</dt>
-              <dd>Lorenzo Concas</dd>
-            </div>
-            <div>
-              <dt>Provato</dt>
-              <dd>Non ancora con un account vero</dd>
-            </div>
+            <div><dt>Requisiti</dt><dd>Account Ford developer</dd></div>
+            <div><dt>Autore</dt><dd>Lorenzo Concas</dd></div>
+            <div><dt>Provato</dt><dd>Non ancora con un account vero</dd></div>
           </dl>
           <div class="actions">
-            <a
-              class="button"
-              href="autogarage://connector?url=https%3A%2F%2Florenzoconcas.it%2Fautogarage%2Fconnettori%2Fford-ufficiale.agconnector"
-              >Apri in AutoGarage</a
-            ><a class="plain" href="ford-ufficiale.agconnector" download>Scarica il file</a>
+            <a class="button" href="autogarage://connector?url=https%3A%2F%2Florenzoconcas.it%2Fautogarage%2Fconnettori%2Fford-ufficiale.agconnector">Apri in AutoGarage</a>
+            <a class="plain" href="ford-ufficiale.agconnector" download>Scarica il file</a>
           </div>
         </article>
       </div>
@@ -183,33 +118,11 @@
         <h2>Come si usano</h2>
         <ul>
           <li>Serve AutoGarage 4.0 o successivo (su iPhone in arrivo su App Store).</li>
-          <li>
-            Per Home Assistant: l’indirizzo <code>https</code> (per esempio quello di Home Assistant Cloud), un token di
-            accesso di lunga durata (profilo, scheda Sicurezza) e gli ID delle entità.
-          </li>
-          <li>
-            Per Ford: un’applicazione su <a href="https://developer.ford.com/">developer.ford.com</a> con il Redirect
-            URL <code>http://localhost/fordconnect</code>.
-          </li>
-          <li>
-            Un connettore opera sull’account del servizio con le credenziali inserite: importa solo connettori
-            provenienti da fonti attendibili.
-          </li>
+          <li>Per Home Assistant: l’indirizzo <code>https</code> (per esempio quello di Home Assistant Cloud), un token di accesso di lunga durata (profilo, scheda Sicurezza) e gli ID delle entità.</li>
+          <li>Per Ford: un’applicazione su <a href="https://developer.ford.com/">developer.ford.com</a> con il Redirect URL <code>http://localhost/fordconnect</code>.</li>
+          <li>Un connettore opera sull’account del servizio con le credenziali inserite: importa solo connettori provenienti da fonti attendibili.</li>
         </ul>
         <p class="muted">Progetto indipendente, non affiliato a Ford, a Home Assistant o alla Open Home Foundation.</p>
-        <div lang="en">
-          <h2>English</h2>
-          <p>
-            AutoGarage can import <em>connectors</em>: declarative files, with no executable code, that describe how to
-            read and control a car through an online service. Anyone can write one for their own vehicle. The app shows
-            the domains a connector will communicate with before importing it.
-          </p>
-          <p>
-            To try it without a vehicle: on the iPhone, tap <strong>Apri in AutoGarage</strong> under “Auto di prova”
-            above, approve the connector, tap <strong>Accedi</strong> twice (no account is needed). The vehicle and its
-            data are simulated and hosted on this site.
-          </p>
-        </div>
       </div>
     </div>
   </body>

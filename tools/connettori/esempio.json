@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "mio-servizio",
+  "name": "__exName__",
+  "version": "1.0.0",
+  "author": "__exAuthor__",
+  "description": "__exDesc__",
+  "hosts": {
+    "auth": [
+      "{{ settings.server }}"
+    ],
+    "data": [
+      "{{ settings.server }}"
+    ]
+  },
+  "settings": [
+    {
+      "id": "server",
+      "label": "__exServer__",
+      "type": "server"
+    },
+    {
+      "id": "token",
+      "label": "Token",
+      "type": "secret"
+    }
+  ],
+  "auth": {
+    "login": {
+      "exchange": [
+        {
+          "id": "check",
+          "token": "api",
+          "request": {
+            "method": "GET",
+            "url": "{{ settings.server }}/auto",
+            "headers": {
+              "Authorization": "Bearer {{ settings.token }}"
+            }
+          }
+        }
+      ]
+    },
+    "tokens": [
+      {
+        "id": "api",
+        "map": {
+          "access": "fisso",
+          "expiresIn": 86400
+        },
+        "refresh": "login"
+      }
+    ]
+  },
+  "vehicles": {
+    "request": {
+      "method": "GET",
+      "url": "{{ settings.server }}/auto",
+      "headers": {
+        "Authorization": "Bearer {{ settings.token }}"
+      }
+    },
+    "items": {
+      "map": {
+        "from": "$",
+        "to": {
+          "object": {
+            "id": "@.targa",
+            "model": "@.modello"
+          }
+        }
+      }
+    }
+  },
+  "status": {
+    "request": {
+      "method": "GET",
+      "url": "{{ settings.server }}/auto/{{ vehicle.id }}",
+      "headers": {
+        "Authorization": "Bearer {{ settings.token }}"
+      }
+    },
+    "fields": {
+      "odometerKm": "$.km",
+      "fuelPercent": {
+        "parseNumber": "$.serbatoio"
+      },
+      "lock": {
+        "if": [
+          {
+            "eq": [
+              "$.porte",
+              "CHIUSE"
+            ]
+          },
+          "locked",
+          "unlocked"
+        ]
+      }
+    }
+  },
+  "commands": {
+    "lock": {
+      "request": {
+        "method": "POST",
+        "url": "{{ settings.server }}/auto/{{ vehicle.id }}/chiudi",
+        "headers": {
+          "Authorization": "Bearer {{ settings.token }}"
+        }
+      },
+      "commandId": "$.richiesta"
+    }
+  }
+}
