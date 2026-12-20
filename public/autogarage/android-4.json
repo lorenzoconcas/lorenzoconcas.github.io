@@ -1,10 +1,10 @@
 {
-  "versionCode": 24,
+  "versionCode": 27,
   "versionName": "4.0.0",
   "apkUrl": "https://lorenzoconcas.it/autogarage/AutoGarage-4.apk",
   "notes": [
-    "I collegamenti passano dai connettori: si importano dalla pagina del sito.",
-    "Connettore per Home Assistant, da usare con la propria istanza.",
-    "Nuove icone."
+    "L'app è disponibile anche in inglese, francese, tedesco e spagnolo.",
+    "Nuovo primo avvio e richiesta di importazione dei connettori più chiara.",
+    "Dalla modalità di esempio si esce più facilmente."
   ]
 }
