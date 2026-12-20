@@ -12,12 +12,17 @@ const shots = computed(() =>
   Object.keys(files)
     .filter((path) => path.split('/').at(-2) === props.slug)
     .sort()
-    .map((path) => files[path]),
+    .map((path) => {
+      const [width, height] = size(path) ?? [600, 1300]
+      return { src: files[path], width, height, wide: width > height }
+    }),
 )
 
 // Le app per computer hanno schermate orizzontali, con le proprie misure in pixel.
 const landscape: Record<string, [number, number]> = { loom: [1800, 1125], stratos: [1200, 750] }
-const wide = computed(() => landscape[props.slug])
+// Fra quelle orizzontali possono esserci schermate di telefono e tablet, riconoscibili dal nome.
+const size = (path: string): [number, number] | undefined =>
+  path.endsWith('-iphone.webp') ? [600, 1304] : path.endsWith('-ipad.webp') ? [1000, 1451] : landscape[props.slug]
 
 const track = ref<HTMLElement | null>(null)
 const atStart = ref(true)
@@ -52,12 +57,12 @@ const arrow =
       @scroll.passive="update"
     >
       <img
-        v-for="(src, i) in shots"
+        v-for="({ src, width, height, wide }, i) in shots"
         :key="src"
         :src="src"
         :alt="`${name} – ${i + 1}/${shots.length}`"
-        :width="wide?.[0] ?? 600"
-        :height="wide?.[1] ?? 1300"
+        :width="width"
+        :height="height"
         :loading="i < 5 ? 'eager' : 'lazy'"
         class="shrink-0 snap-start rounded-2xl border border-line"
         :class="wide ? 'h-auto w-full max-w-[900px] self-start' : 'h-[460px] w-auto sm:h-[540px]'"
