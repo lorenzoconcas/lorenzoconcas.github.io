@@ -57,6 +57,8 @@ import spesePrivacyFr from '../content/privacy/spese-immobili.fr.html?raw'
 import spesePrivacyDe from '../content/privacy/spese-immobili.de.html?raw'
 import spesePrivacyEs from '../content/privacy/spese-immobili.es.html?raw'
 import spesePrivacyPt from '../content/privacy/spese-immobili.pt.html?raw'
+import loomPrivacyIt from '../content/privacy/loom.it.html?raw'
+import loomPrivacyEn from '../content/privacy/loom.en.html?raw'
 import stratosPrivacyIt from '../content/privacy/stratos.it.html?raw'
 import stratosPrivacyEn from '../content/privacy/stratos.en.html?raw'
 import stratosPrivacyFr from '../content/privacy/stratos.fr.html?raw'
@@ -571,7 +573,10 @@ export const apps: AppInfo[] = [
       'Lingue: italiano e inglese.',
       'Aggiornamenti: l’app controlla su lorenzoconcas.it se è disponibile una nuova versione; il controllo si può disattivare nelle impostazioni.',
     ],
-    privacy: [],
+    privacy: [
+      { lang: 'it', label: 'Italiano', heading: 'Informativa sulla privacy', html: loomPrivacyIt },
+      { lang: 'en', label: 'English', heading: 'Privacy Policy', html: loomPrivacyEn },
+    ],
     homeLinks: [
       { label: 'DMG macOS', href: LOOM_DMG, external: true },
       { label: 'Setup Windows', href: LOOM_WIN, external: true },
