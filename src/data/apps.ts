@@ -70,11 +70,11 @@ export const SUPPORT_EMAIL = 'appstore@lorenzoconcas.it'
 const base = import.meta.env.BASE_URL
 // I pacchetti sono allegati alle GitHub Releases del repository «releases».
 const STRATOS_DMG = 'https://github.com/lorenzoconcas/releases/releases/download/stratos-v1.0.0/Stratos-1.0.0.dmg'
-const LOOM_DMG = 'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.1/Loom-1.0.1.dmg'
+const LOOM_DMG = 'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.2/Loom-1.0.2.dmg'
 const LOOM_WIN =
-  'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.1/Loom-1.0.1-windows-x64-setup.exe'
+  'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.2/Loom-1.0.2-windows-x64-setup.exe'
 const LOOM_WIN_ARM =
-  'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.1/Loom-1.0.1-windows-arm64-setup.exe'
+  'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.2/Loom-1.0.2-windows-arm64-setup.exe'
 
 export type StoreKind = 'ios' | 'mac' | 'apk' | 'web' | 'testflight' | 'dmg' | 'win' | 'winArm'
 
@@ -533,7 +533,7 @@ export const apps: AppInfo[] = [
     icon: loomIcon,
     color: '#0a5a80',
     platforms: ['macOS', 'Windows'],
-    version: '1.0.1 beta',
+    version: '1.0.2 beta',
     disclaimer: {
       title: 'Versione beta',
       text: 'Loom è attualmente in fase di sviluppo: alcune funzionalità potrebbero subire modifiche o presentare comportamenti imprevisti. Alcune operazioni, come scartare modifiche o eliminare file e branch, non sono reversibili: prima di eseguirle si consiglia di conservare una copia di backup dei dati. L’app è fornita «così com’è», senza garanzie. Nei limiti consentiti dalla legge, l’autore non risponde di perdite di dati o di altri danni derivanti dall’uso dell’app.',
