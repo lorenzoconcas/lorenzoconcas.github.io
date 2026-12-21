@@ -71,12 +71,12 @@ export const T = {
   howToMake: ['Come crearlo', 'How to create one', 'Comment le créer', 'So geht’s', 'Cómo crearlo', 'Como criar'],
   usage: ['Come si usano', 'How to use them', 'Comment les utiliser', 'So werden sie genutzt', 'Cómo se usan', 'Como se utilizam'],
   useVersion: [
-    'Serve AutoGarage 4.0 o successivo (su iPhone in arrivo su App Store).',
-    'Requires AutoGarage 4.0 or later (coming soon to the App Store on iPhone).',
-    'Nécessite AutoGarage 4.0 ou version ultérieure (bientôt sur l’App Store pour iPhone).',
-    'Erfordert AutoGarage 4.0 oder neuer (für iPhone bald im App Store).',
-    'Requiere AutoGarage 4.0 o posterior (próximamente en App Store para iPhone).',
-    'Requer o AutoGarage 4.0 ou posterior (em breve na App Store para iPhone).',
+    'Serve AutoGarage 4.0 o successivo.',
+    'Requires AutoGarage 4.0 or later.',
+    'Nécessite AutoGarage 4.0 ou version ultérieure.',
+    'Erfordert AutoGarage 4.0 oder neuer.',
+    'Requiere AutoGarage 4.0 o posterior.',
+    'Requer o AutoGarage 4.0 ou posterior.',
   ],
   useHa: [
     'Per Home Assistant: l’indirizzo <code>https</code> (per esempio quello di Home Assistant Cloud), un token di accesso di lunga durata (profilo, scheda Sicurezza) e gli ID delle entità.',

@@ -218,7 +218,7 @@ export const fr: Locale = {
         },
       ],
       notes: [
-        'Bientôt sur l’App Store pour iPhone et iPad avec iOS 15 ou ultérieur ; les widgets demandent iOS 17. L’application est en italien.',
+        'Sur l’App Store pour iPhone et iPad avec iOS 15 ou ultérieur ; les widgets demandent iOS 17. L’application est en italien, anglais, français, allemand et espagnol.',
         'Pour lire et commander une voiture, il faut un connecteur, choisi et importé par la personne qui utilise l’application. Les connecteurs écrits par d’autres ne sont pas contrôlés par le développeur.',
         'Application indépendante, sans affiliation ni approbation d’aucun constructeur automobile ; les marques appartiennent à leurs propriétaires.',
         ...(AUTOGARAGE_APK

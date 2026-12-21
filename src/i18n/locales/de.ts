@@ -218,7 +218,7 @@ export const de: Locale = {
         },
       ],
       notes: [
-        'Bald im App Store für iPhone und iPad mit iOS 15 oder neuer; Widgets benötigen iOS 17. Die App ist auf Italienisch.',
+        'Im App Store für iPhone und iPad mit iOS 15 oder neuer; Widgets benötigen iOS 17. Die App gibt es auf Italienisch, Englisch, Französisch, Deutsch und Spanisch.',
         'Zum Auslesen und Steuern eines Autos braucht es einen Konnektor, den die Nutzerin oder der Nutzer selbst auswählt und importiert. Konnektoren von anderen werden vom Entwickler nicht geprüft.',
         'Unabhängige App, weder verbunden mit noch genehmigt von einem Autohersteller; die Marken gehören ihren Inhabern.',
         ...(AUTOGARAGE_APK
