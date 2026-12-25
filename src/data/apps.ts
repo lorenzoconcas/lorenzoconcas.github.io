@@ -72,6 +72,7 @@ export const SUPPORT_EMAIL = 'appstore@lorenzoconcas.it'
 const base = import.meta.env.BASE_URL
 // I pacchetti sono allegati alle GitHub Releases del repository «releases».
 const STRATOS_DMG = 'https://github.com/lorenzoconcas/releases/releases/download/stratos-v1.0.0/Stratos-1.0.0.dmg'
+const LOOM_IOS = 'https://apps.apple.com/it/app/loom-git-client/id6848161656'
 const LOOM_DMG = 'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.2/Loom-1.0.2.dmg'
 const LOOM_WIN =
   'https://github.com/lorenzoconcas/releases/releases/download/loom-v1.0.2/Loom-1.0.2-windows-x64-setup.exe'
@@ -530,17 +531,17 @@ export const apps: AppInfo[] = [
   {
     slug: 'loom',
     name: 'Loom',
-    title: 'Loom – Client Git per macOS e Windows',
+    title: 'Loom – Client Git per macOS, Windows, iPhone e iPad',
     summary:
       'Un client Git per tenere in ordine molti repository: workspace, cartelle, modifiche, cronologia e merge con anteprima.',
-    lead: 'Organizza i repository in workspace e cartelle, fai commit anche per singolo blocco, sfoglia la cronologia e prova un merge prima di eseguirlo. È in versione beta: alcune funzioni potrebbero comportarsi in modo imprevisto.',
+    lead: 'Organizza i repository in workspace e cartelle, fai commit anche per singolo blocco, sfoglia la cronologia e prova un merge prima di eseguirlo. Su iPhone e iPad è disponibile sull’App Store; le versioni per macOS e Windows sono in beta.',
     icon: loomIcon,
     color: '#0a5a80',
-    platforms: ['macOS', 'Windows'],
+    platforms: ['iOS', 'iPadOS', 'macOS', 'Windows'],
     version: '1.0.2 beta',
     disclaimer: {
-      title: 'Versione beta',
-      text: 'Loom è attualmente in fase di sviluppo: alcune funzionalità potrebbero subire modifiche o presentare comportamenti imprevisti. Alcune operazioni, come scartare modifiche o eliminare file e branch, non sono reversibili: prima di eseguirle si consiglia di conservare una copia di backup dei dati. L’app è fornita «così com’è», senza garanzie. Nei limiti consentiti dalla legge, l’autore non risponde di perdite di dati o di altri danni derivanti dall’uso dell’app.',
+      title: 'Versione beta per macOS e Windows',
+      text: 'Le versioni per macOS e Windows sono ancora in fase di sviluppo: alcune funzionalità potrebbero subire modifiche o presentare comportamenti imprevisti. Alcune operazioni, come scartare modifiche o eliminare file e branch, non sono reversibili: prima di eseguirle si consiglia di conservare una copia di backup dei dati. L’app è fornita «così com’è», senza garanzie. Nei limiti consentiti dalla legge, l’autore non risponde di perdite di dati o di altri danni derivanti dall’uso dell’app.',
     },
     features: [
       {
@@ -563,13 +564,19 @@ export const apps: AppInfo[] = [
         title: 'Identità per progetto',
         text: 'Configura identità Git specifiche per workspace, cartella o repository.',
       },
+      {
+        title: 'Su iPhone e iPad',
+        text: 'Clona via HTTPS e SSH, modifica il codice con l’editor integrato, risolvi i conflitti e fai commit. I repository sono visibili nell’app File.',
+      },
     ],
     stores: [
+      { kind: 'ios', href: LOOM_IOS },
       { kind: 'dmg', href: LOOM_DMG },
       { kind: 'win', href: LOOM_WIN },
       { kind: 'winArm', href: LOOM_WIN_ARM },
     ],
     notes: [
+      'iPhone e iPad: richiede iOS o iPadOS 15 o successivo. L’app è a pagamento sull’App Store e include il motore Git.',
       'macOS: richiede macOS 12 o successivo (Apple silicon o Intel) e Git installato, ad esempio tramite gli strumenti da riga di comando di Xcode. La versione per macOS è firmata con un certificato Developer ID e notarizzata da Apple.',
       'Windows: richiede Windows 10 o 11 e Git for Windows installato. Il programma di installazione non è firmato: se SmartScreen lo blocca, scegli «Ulteriori informazioni» e poi «Esegui comunque».',
       'Lingue: italiano e inglese.',
@@ -580,6 +587,7 @@ export const apps: AppInfo[] = [
       { lang: 'en', label: 'English', heading: 'Privacy Policy', html: loomPrivacyEn },
     ],
     homeLinks: [
+      { label: 'App Store', href: LOOM_IOS, external: true },
       { label: 'DMG macOS', href: LOOM_DMG, external: true },
       { label: 'Setup Windows', href: LOOM_WIN, external: true },
     ],

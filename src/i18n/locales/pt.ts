@@ -101,13 +101,13 @@ export const pt: Locale = {
       ],
     },
     loom: {
-      title: 'Loom – Cliente Git para macOS e Windows',
+      title: 'Loom – Cliente Git para macOS, Windows, iPhone e iPad',
       summary:
         'Um cliente Git para manter em ordem muitos repositórios: espaços de trabalho, pastas, alterações, histórico e merges com pré-visualização.',
-      lead: 'Organiza os teus repositórios em espaços de trabalho e pastas, faz commit até de blocos individuais, percorre o histórico e experimenta um merge antes de o executar. Esta versão beta pode ter comportamentos inesperados.',
+      lead: 'Organiza os teus repositórios em espaços de trabalho e pastas, faz commit até de blocos individuais, percorre o histórico e experimenta um merge antes de o executar. No iPhone e no iPad está disponível na App Store; as versões para macOS e Windows estão em beta.',
       disclaimer: {
-        title: 'Versão beta',
-        text: 'O Loom está atualmente em desenvolvimento: algumas funcionalidades podem mudar ou ter comportamentos inesperados. Algumas operações, como descartar alterações ou eliminar ficheiros e ramos, não podem ser anuladas: antes de as executares, guarda uma cópia de segurança dos teus dados. A aplicação é fornecida «tal como está», sem garantias. Na medida permitida por lei, o autor não responde por perdas de dados ou outros danos decorrentes da utilização da aplicação.',
+        title: 'Versão beta para macOS e Windows',
+        text: 'As versões para macOS e Windows ainda estão em desenvolvimento: algumas funcionalidades podem mudar ou ter comportamentos inesperados. Algumas operações, como descartar alterações ou eliminar ficheiros e ramos, não podem ser anuladas: antes de as executares, guarda uma cópia de segurança dos teus dados. A aplicação é fornecida «tal como está», sem garantias. Na medida permitida por lei, o autor não responde por perdas de dados ou outros danos decorrentes da utilização da aplicação.',
       },
       features: [
         {
@@ -130,8 +130,13 @@ export const pt: Locale = {
           title: 'Identidade por projeto',
           text: 'Configura identidades Git específicas para cada espaço de trabalho, pasta ou repositório.',
         },
+        {
+          title: 'No iPhone e no iPad',
+          text: 'Clona por HTTPS e SSH, edita o código no editor integrado, resolve conflitos e faz commit. Os repositórios ficam visíveis na app Ficheiros.',
+        },
       ],
       notes: [
+        'iPhone e iPad: requer o iOS ou iPadOS 15 ou posterior. A app é paga na App Store e inclui o motor Git.',
         'macOS: requer o macOS 12 ou posterior (Apple silicon ou Intel) e o Git instalado, por exemplo através das ferramentas de linha de comandos do Xcode. A versão para macOS está assinada com um certificado Developer ID e notarizada pela Apple.',
         'Windows: requer o Windows 10 ou 11 e o Git for Windows instalado. O instalador não está assinado: se o SmartScreen o bloquear, escolhe «Mais informações» e depois «Executar mesmo assim».',
         'Idiomas: italiano e inglês.',

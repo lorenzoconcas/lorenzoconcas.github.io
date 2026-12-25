@@ -22,7 +22,7 @@ const shots = computed(() =>
 const landscape: Record<string, [number, number]> = { loom: [1800, 1125], stratos: [1200, 750] }
 // Fra quelle orizzontali possono esserci schermate di telefono e tablet, riconoscibili dal nome.
 const size = (path: string): [number, number] | undefined =>
-  path.endsWith('-iphone.webp') ? [600, 1304] : path.endsWith('-ipad.webp') ? [1000, 1451] : landscape[props.slug]
+  path.endsWith('-iphone.webp') ? [600, 1304] : path.endsWith('-ipad.webp') ? [1200, 900] : landscape[props.slug]
 
 const track = ref<HTMLElement | null>(null)
 const atStart = ref(true)

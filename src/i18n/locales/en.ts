@@ -101,13 +101,13 @@ export const en: Locale = {
       ],
     },
     loom: {
-      title: 'Loom – Git client for macOS and Windows',
+      title: 'Loom – Git client for macOS, Windows, iPhone and iPad',
       summary:
         'A Git client to keep many repositories in order: workspaces, folders, changes, history and merges with a preview.',
-      lead: 'Organise your repositories into workspaces and folders, commit even single hunks, browse history and try a merge before running it. It is in beta: some features may behave unexpectedly.',
+      lead: 'Organise your repositories into workspaces and folders, commit even single hunks, browse history and try a merge before running it. On iPhone and iPad it is available on the App Store; the macOS and Windows versions are in beta.',
       disclaimer: {
-        title: 'Beta version',
-        text: 'Loom is currently in development: some features may change or behave unexpectedly. Some operations, such as discarding changes or deleting files and branches, cannot be undone: before running them, keep a backup copy of your data. The app is provided “as is”, without warranty. To the extent permitted by law, the author is not liable for data loss or other damage arising from the use of the app.',
+        title: 'Beta version for macOS and Windows',
+        text: 'The macOS and Windows versions are still in development: some features may change or behave unexpectedly. Some operations, such as discarding changes or deleting files and branches, cannot be undone: before running them, keep a backup copy of your data. The app is provided “as is”, without warranty. To the extent permitted by law, the author is not liable for data loss or other damage arising from the use of the app.',
       },
       features: [
         {
@@ -130,8 +130,13 @@ export const en: Locale = {
           title: 'Identity per project',
           text: 'Configure Git identities specific to a workspace, folder or repository.',
         },
+        {
+          title: 'On iPhone and iPad',
+          text: 'Clone over HTTPS and SSH, edit code in the built-in editor, resolve conflicts and commit. Repositories are visible in the Files app.',
+        },
       ],
       notes: [
+        'iPhone and iPad: requires iOS or iPadOS 15 or later. The app is paid, on the App Store, and includes the Git engine.',
         'macOS: requires macOS 12 or later (Apple silicon or Intel) and Git installed, for example through the Xcode command line tools. The macOS version is signed with a Developer ID certificate and notarised by Apple.',
         'Windows: requires Windows 10 or 11 and Git for Windows installed. The installer is not signed: if SmartScreen blocks it, choose “More info” and then “Run anyway”.',
         'Languages: Italian and English.',
