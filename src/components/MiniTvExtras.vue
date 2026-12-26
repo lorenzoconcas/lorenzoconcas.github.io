@@ -26,6 +26,9 @@ const btn =
 </script>
 
 <template>
+  <p class="mb-0 mt-8">
+    <RouterLink :to="to('/minitv/changelog')" :class="btn">{{ t('changelog.title') }}</RouterLink>
+  </p>
   <details class="mt-5">
     <summary class="cursor-pointer font-medium">{{ t('extras.m3u') }}</summary>
     <pre class="mt-3">{{ m3u }}</pre>

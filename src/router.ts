@@ -18,6 +18,7 @@ export const routes: RouteRecordRaw[] = [
       ...(__ITALIAN_PLAYLISTS__
         ? [{ path: 'minitv/playlists', component: () => import('./views/MiniTvPlaylistsView.vue') }]
         : []),
+      { path: 'minitv/changelog', component: () => import('./views/MiniTvChangelogView.vue') },
       { path: 'minitv/crea-playlist', component: () => import('./views/MiniTvCreatePlaylistView.vue') },
       { path: 'travelbuddy', component: () => import('./views/AppView.vue'), props: { slug: 'travelbuddy' } },
       { path: 'racemap', component: () => import('./views/AppView.vue'), props: { slug: 'racemap' } },

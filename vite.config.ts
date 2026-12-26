@@ -42,6 +42,7 @@ export default defineConfig({
         '/esempi',
         '/esempi/idrovento',
         '/minitv',
+        '/minitv/changelog',
         ...(ITALIAN_PLAYLISTS ? ['/minitv/playlists'] : []),
         '/travelbuddy',
         '/racemap',

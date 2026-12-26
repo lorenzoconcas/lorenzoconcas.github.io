@@ -171,7 +171,7 @@ export const apps: AppInfo[] = [
     icon: minitvIcon,
     color: '#ef4d44',
     platforms: ['iOS', 'iPadOS', 'macOS', 'tvOS', 'Android'],
-    version: '3.2',
+    version: '4.0',
     features: [
       { title: 'Import facile', text: 'Supporto a URL remoti e file locali. Riconosce M3U/M3U8 e il formato JSON.' },
       {
